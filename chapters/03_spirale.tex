@@ -1,0 +1,508 @@
+\chapter{Von Schritten zur Archimedischen Spirale}\label{sec:spirale}
+
+%═══════════════════════════════════════════════════════════════════════════
+\section{Geometrische Motivation: Vom diskreten Schrittmuster zur
+kontinuierlichen Spirale}
+%═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Ausgangssituation und leitende Fragestellung}
+
+In Kapitel~\ref{sec:arithmetik} wurde gezeigt, dass die quadratische Folge
+\[
+  k(n) = \frac{2n^2 + 3n + 1}{6}
+\]
+genau für die Indexwerte $n \equiv 1, 5 \pmod{6}$ ganzzahlige Funktionswerte
+annimmt. Die so entstehende diskrete Punktmenge
+\[
+  \mathcal{P} = \bigl\{(n,\, k(n)) \mid n \equiv 1, 5 \pmod{6},\ n \geq 1\bigr\}
+\]
+besitzt in kartesischen Koordinaten eine parabolische Gestalt, da $k(n)$
+ein Polynom zweiten Grades in $n$ ist. Für die Zielsetzung dieser Arbeit --
+die Einbettung dieser diskreten Struktur in einen geometrisch regulären,
+dreidimensionalen Raum -- ist die kartesische Darstellung jedoch nicht
+geeignet. Sie erlaubt keine natürliche Periodizierung, keine
+Winkelstruktur, und sie lässt die zugrundeliegende modulare Regelmäßigkeit
+des Indexes $n$ geometrisch nicht sichtbar werden.
+
+\begin{tcolorbox}[
+  title={Leitfrage dieses Kapitels},
+  colback=gray!5,
+  colframe=gray!50!black,
+  enhanced,
+  breakable
+]
+\emph{Gibt es eine Partitionierung der Differenzenfolge der Folge $k(n)$
+in gleichlange Blöcke, sodass die resultierenden Blocksummen als Umfänge
+konzentrischer Kreise interpretiert werden können und die entstehende Radienfolge
+eine archimedische Spirale mit geschlossener Steigungskonstante definiert?
+Und falls ja: Ist diese Partitionierung eindeutig bestimmt?}
+\end{tcolorbox}
+
+Die Antwort auf beide Fragen ist, wie wir im Folgenden beweisen werden,
+eindeutig \emph{ja}.
+
+%─────────────────────────────────────────────────────────────────────────
+\subsection{Die Differenzenfolge der ganzzahligen Werte}
+\label{subsec:differenzstruktur}
+
+Wir bezeichnen mit $(n_k)_{k \geq 1}$ die aufsteigende Folge aller
+Indizes mit $n_k \equiv 1, 5 \pmod{6}$:
+\[
+  n_1 = 1,\quad n_2 = 5,\quad n_3 = 7,\quad n_4 = 11,\quad
+  n_5 = 13,\quad n_6 = 17,\quad n_7 = 19,\quad n_8 = 23,\quad \ldots
+\]
+Die zugehörigen Funktionswerte (ganzzahlige Werte der Folge) sind:
+\[
+  p_k = k(n_k)\colon\quad 1,\ 11,\ 20,\ 46,\ 63,\ 105,\ 130,\ 188,\ 221,\ldots
+\]
+Wir definieren die \emph{erste Differenzenfolge} dieser Wertefolge:
+\[
+  \delta_k = p_{k+1} - p_k = k(n_{k+1}) - k(n_k),\qquad k \geq 1.
+\]
+Die ersten Glieder dieser Differenzenfolge sind:
+\[
+  \delta_1 = 10,\quad \delta_2 = 9,\quad \delta_3 = 26,\quad
+  \delta_4 = 17,\quad \delta_5 = 42,\quad \delta_6 = 25,\quad
+  \delta_7 = 58,\quad \delta_8 = 33,\quad \ldots
+\]
+
+\begin{bemerkung}[Alternierendes Wachstum der Differenzen]
+Die Differenzenfolge $(\delta_k)$ zeigt ein klares alternierendes Muster:
+\begin{itemize}
+  \item Die Glieder an \emph{ungeraden} Positionen ($\delta_1, \delta_3, \delta_5, \ldots$)
+        nehmen die Werte $10, 26, 42, 58, \ldots$ an und bilden eine arithmetische Teilfolge
+        mit konstanter zweiter Differenz $16$.
+  \item Die Glieder an \emph{geraden} Positionen ($\delta_2, \delta_4, \delta_6, \ldots$)
+        nehmen die Werte $9, 17, 25, 33, \ldots$ an und bilden eine arithmetische Teilfolge
+        mit konstanter zweiter Differenz $8$.
+\end{itemize}
+Dieses Muster spiegelt direkt die Alternierung der Indexdifferenzen $n_{k+1} - n_k$
+wider, die zwischen $\Delta n = 4$ (für $n_k \equiv 1 \pmod{6}$, \emph{Major Steps})
+und $\Delta n = 2$ (für $n_k \equiv 5 \pmod{6}$, \emph{Minor Steps}) wechselt.
+\end{bemerkung}
+
+%─────────────────────────────────────────────────────────────────────────
+\subsection{Das Gruppenbildungsproblem und sein eindeutiges Ergebnis}
+\label{subsec:gruppenbildung}
+
+Wir stellen die folgende algebraische Frage: Welche Partitionierung der
+Differenzenfolge $(\delta_k)$ in aufeinanderfolgende, gleich lange Blöcke
+der Länge $\ell \in \{1, 2, 3, \ldots\}$ erzeugt eine Folge von Blocksummen,
+die eine \emph{arithmetische Progression} bildet?
+
+Formal definieren wir für eine Blockgröße $\ell \geq 1$ die Folge der
+Blocksummen
+\[
+  S_m^{(\ell)} = \sum_{j=1}^{\ell} \delta_{\ell(m-1)+j},\qquad m \geq 1,
+\]
+und fragen: Für welche Werte von $\ell$ ist $(S_m^{(\ell)})_{m \geq 1}$
+eine arithmetische Folge?
+
+\begin{satz}[Eindeutigkeit der arithmetischen Gruppierung]\label{satz:eindeutigkeit}
+Unter allen Blockgrößen $\ell \in \{1, 2, 3\}$ ist $\ell = 2$ die einzige,
+für die $(S_m^{(\ell)})$ eine arithmetische Progression mit nicht-trivialem
+gemeinsamem Unterschied bildet.
+\end{satz}
+
+\begin{proof}
+Wir untersuchen die drei relevanten Fälle.
+
+\textbf{Fall $\ell = 1$:} Die Blocksummen sind die Differenzen selbst:
+\[
+  S_1^{(1)} = 10,\quad S_2^{(1)} = 9,\quad S_3^{(1)} = 26,\quad
+  S_4^{(1)} = 17,\quad \ldots
+\]
+Die Folge ist nicht monoton ($10, 9, 26, 17, \ldots$) und damit keine
+arithmetische Progression.
+
+\textbf{Fall $\ell = 2$:} Die Blocksummen sind paarweise Summen:
+\begin{align*}
+S_1^{(2)} &= \delta_1 + \delta_2 = 10 + 9 = 19,\\
+S_2^{(2)} &= \delta_3 + \delta_4 = 26 + 17 = 43,\\
+S_3^{(2)} &= \delta_5 + \delta_6 = 42 + 25 = 67,\\
+S_4^{(2)} &= \delta_7 + \delta_8 = 58 + 33 = 91.
+\end{align*}
+Die Differenzen aufeinanderfolgender Blocksummen sind:
+\[
+  43 - 19 = 24,\qquad 67 - 43 = 24,\qquad 91 - 67 = 24.
+\]
+Für den allgemeinen Beweis verwenden wir die in
+Abschnitt~\ref{sec:minor_major_herleitung} hergeleiteten geschlossenen
+Formeln (Satz~\ref{satz:minor_major_formeln}):
+\[
+  \delta_{2m-1} = \Delta_{\mathrm{Major}}(m) = 16m - 6,\qquad
+  \delta_{2m} = \Delta_{\mathrm{Minor}}(m) = 8m + 1.
+\]
+Damit ergibt sich:
+\[
+  S_m^{(2)} = \delta_{2m-1} + \delta_{2m}
+            = (16m-6) + (8m+1)
+            = 24m - 5,
+\]
+und
+\[
+  S_{m+1}^{(2)} - S_m^{(2)}
+  = \bigl[24(m+1)-5\bigr] - \bigl[24m-5\bigr]
+  = 24.
+\]
+Die Folge $(S_m^{(2)})$ ist somit eine arithmetische Progression mit gemeinsamem
+Unterschied $24$.
+
+\textbf{Fall $\ell = 3$:} Die Blocksummen sind:
+\begin{align*}
+S_1^{(3)} &= \delta_1 + \delta_2 + \delta_3 = 10 + 9 + 26 = 45,\\
+S_2^{(3)} &= \delta_4 + \delta_5 + \delta_6 = 17 + 42 + 25 = 84,\\
+S_3^{(3)} &= \delta_7 + \delta_8 + \delta_9 = 58 + 33 + 74 = 165.
+\end{align*}
+Die Differenzen: $84 - 45 = 39$ und $165 - 84 = 81$ sind verschieden.
+Damit ist $(S_m^{(3)})$ keine arithmetische Progression.
+\end{proof}
+
+\begin{bemerkung}[Verbindung zur OEIS]
+	Die Folge der Kreisumfänge $U_m = 24m - 5$ ist in der OEIS
+	unter A350051 verzeichnet~\cite{OEIS} als Teil der Trisektierung
+	von $A017101 = \{3 + 8k\}_{k \geq 0}$. Sie ist kongruent zu
+	$1 \pmod{6}$ -- in Übereinstimmung mit der Kongruenzstruktur
+	der Folge $k(n)$.
+\end{bemerkung}
+
+\begin{anmerkung}[Erweiterung auf alle $\ell \geq 1$]
+Satz~\ref{satz:eindeutigkeit} behandelt explizit $\ell \in \{1,2,3\}$.
+Für allgemeines $\ell \geq 1$ kann man direkt nachrechnen, dass
+\[
+  S_m^{(\ell)} = \sum_{j=1}^{\ell} \delta_{\ell(m-1)+j}
+\]
+genau dann eine arithmetische Progression in $m$ bildet, wenn
+$S_{m+1}^{(\ell)} - S_m^{(\ell)}$ von $m$ unabhängig ist.
+Da die Differenzenfolge $(\delta_j)$ die Periode~$2$ besitzt
+(im Sinne der alternierenden Minor/Major-Struktur), ist die
+Differenz $S_{m+1}^{(\ell)} - S_m^{(\ell)}$ nur dann
+$m$-unabhängig, wenn $\ell$ ein Vielfaches von~$2$ ist.
+Für ungerades $\ell$ enthält jeder Block eine verschiedene Mischung
+aus Minor- und Major-Steps, was zu $m$-abhängigen Differenzen führt.
+Unter allen geraden $\ell$ liefert $\ell = 2$ die minimale und
+geometrisch natürliche Paarung. Ein vollständiger Beweis für alle
+$\ell \geq 4$ über ein allgemeines Paritätsargument bleibt als
+Ergänzung offen.
+\end{anmerkung}
+
+%─────────────────────────────────────────────────────────────────────────
+\subsection{Geometrische Interpretation der Blocksummen als Kreisumfänge}
+\label{subsec:geometrische_interpretation}
+
+Nachdem die paarweisen Blocksummen $S_m^{(2)} = 24m - 5$ eine arithmetische
+Progression bilden, stellen wir die entscheidende geometrische Überlegung an.
+
+Eine archimedische Spirale $r(\varphi) = a\varphi$ hat die definierende
+Eigenschaft der \emph{konstanten Radiendifferenz}: Für jede vollständige
+Umdrehung $\Delta\varphi = 2\pi$ gilt
+\[
+  \Delta r = 2\pi a = \text{const}.
+\]
+Äquivalent dazu: Die Umfänge $U_m = 2\pi R_m$ aufeinanderfolgender
+Spiralwindungen bilden selbst eine arithmetische Progression mit konstantem
+Unterschied $\Delta U = 2\pi \Delta R$.
+\clearpage
+
+\begin{tcolorbox}[
+  title={Begründung der Kreisumfangs-Identifikation},
+  colback=blue!3,
+  colframe=blue!40!black,
+  enhanced,
+  breakable
+]
+Die ganzzahligen Punkte der Folge $k(n)$ zeigen in einer Polardarstellung
+eine radiale Anordnung: Punkte mit $n_k \equiv 1 \pmod{6}$ versammeln sich
+entlang einer bevorzugten Radialrichtung, Punkte mit $n_k \equiv 5 \pmod{6}$
+entlang einer anderen. Diese Struktur legt nahe, je zwei aufeinanderfolgende
+Punkte -- einen Major-Step und einen Minor-Step -- als eine vollständige
+\emph{Periode} der Anordnung aufzufassen, die geometrisch einer Windung
+der Spirale entspricht.
+
+Unter dieser Interpretation entspricht die Summe der Radienzuwächse
+innerhalb einer solchen Periode dem Umfangszuwachs eines Kreises. Die
+Tatsache, dass diese Summe -- und nur diese Paarung -- eine arithmetische
+Progression ergibt (Satz~\ref{satz:eindeutigkeit}), ist der algebraische
+Beweis, dass die Identifikation geometrisch konsistent ist: Nur mit der
+Paarung entsteht eine Spirale mit \emph{konstantem} Windungsabstand.
+\end{tcolorbox}
+
+\begin{definition}[Kreisumfänge der Folge]\label{def:kreisumfaenge}
+Wir identifizieren die paarweisen Blocksummen der Differenzenfolge
+mit den Umfängen einer Folge konzentrischer Kreise:
+\[
+  U_m \coloneqq S_m^{(2)} = \delta_{2m-1} + \delta_{2m} = 24m - 5.
+\]
+\end{definition}
+
+%═══════════════════════════════════════════════════════════════════════════
+\section{Herleitung der Major- und Minor-Step-Formeln}
+\label{sec:minor_major_herleitung}
+%═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Explizite Berechnung der Schrittweiten}
+
+Wir leiten die geschlossenen Formeln für die Major- und Minor-Schrittweiten
+direkt aus der Definition von $k(n)$ her.
+
+Die Indizes der ganzzahligen Werte verlaufen periodisch:
+\[
+  \ldots,\quad 6m-5,\quad 6m-1,\quad 6m+1,\quad 6m+5,\quad 6m+7,\quad\ldots
+\]
+Dabei gilt $6m-5 \equiv 1 \pmod{6}$ und $6m-1 \equiv 5 \pmod{6}$.
+Die Periode $m$ ($m = 1, 2, 3, \ldots$) besteht aus:
+\begin{itemize}
+  \item einem \textbf{Major-Schritt} von $n = 6m-5$ nach $n = 6m-1$
+        (Indexdifferenz $\Delta n = 4$),
+  \item einem \textbf{Minor-Schritt} von $n = 6m-1$ nach $n = 6m+1$
+        (Indexdifferenz $\Delta n = 2$).
+\end{itemize}
+
+\begin{satz}[Explizite Formeln für Major- und Minor-Schritte]\label{satz:minor_major_formeln}
+Für die $m$-te Periode ($m \geq 1$) gilt:
+\begin{align}
+  \Delta_{\mathrm{Major}}(m)
+  &= k(6m-1) - k(6m-5)
+  = 16m - 6,\label{eq:major_formel}\\[6pt]
+  \Delta_{\mathrm{Minor}}(m)
+  &= k(6m+1) - k(6m-1)
+  = 8m + 1.\label{eq:minor_formel}
+\end{align}
+\end{satz}
+
+\begin{proof}
+\textbf{Major-Schritt:} Wir berechnen $k(6m-1) - k(6m-5)$ direkt.
+Mit $k(n) = \frac{2n^2+3n+1}{6}$ gilt:
+\begin{align*}
+  k(6m-1) - k(6m-5)
+  &= \frac{2(6m-1)^2 + 3(6m-1) + 1}{6}
+   - \frac{2(6m-5)^2 + 3(6m-5) + 1}{6} \\[4pt]
+  &= \frac{1}{6}\bigl[2\bigl((6m-1)^2 - (6m-5)^2\bigr)
+     + 3\bigl((6m-1) - (6m-5)\bigr)\bigr].
+\end{align*}
+Wir nutzen die dritte binomische Formel $a^2 - b^2 = (a+b)(a-b)$
+mit $a = 6m-1$ und $b = 6m-5$:
+\begin{align*}
+  (6m-1)^2 - (6m-5)^2
+  &= \bigl[(6m-1)+(6m-5)\bigr]\bigl[(6m-1)-(6m-5)\bigr] \\
+  &= (12m-6)\cdot 4
+  = 48m - 24.
+\end{align*}
+Außerdem: $(6m-1)-(6m-5) = 4$. Einsetzen:
+\begin{align*}
+  k(6m-1) - k(6m-5)
+  &= \frac{1}{6}\bigl[2(48m-24) + 3 \cdot 4\bigr] \\
+  &= \frac{1}{6}\bigl[96m - 48 + 12\bigr] \\
+  &= \frac{96m - 36}{6}
+  = 16m - 6. \checkmark
+\end{align*}
+
+\textbf{Minor-Schritt:} Wir berechnen $k(6m+1) - k(6m-1)$:
+\begin{align*}
+  k(6m+1) - k(6m-1)
+  &= \frac{1}{6}\bigl[2\bigl((6m+1)^2 - (6m-1)^2\bigr)
+     + 3\bigl((6m+1) - (6m-1)\bigr)\bigr].
+\end{align*}
+Mit $a = 6m+1$, $b = 6m-1$:
+\begin{align*}
+  (6m+1)^2 - (6m-1)^2
+  &= (12m)(2) = 24m.
+\end{align*}
+Außerdem: $(6m+1)-(6m-1) = 2$. Einsetzen:
+\begin{align*}
+  k(6m+1) - k(6m-1)
+  &= \frac{1}{6}\bigl[2 \cdot 24m + 3 \cdot 2\bigr]
+  = \frac{48m + 6}{6}
+  = 8m + 1. \checkmark
+\end{align*}
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Schrittweiten der ersten Perioden}
+\begin{tabular}{c|cc|cc|c}
+\toprule
+Periode $m$ & Startwert $n$ & $\Delta_{\mathrm{Major}}$ &
+Zwischenwert $n$ & $\Delta_{\mathrm{Minor}}$ & $U_m$ \\
+\midrule
+1 & 1  & 10 & 5  & 9  & 19 \\
+2 & 7  & 26 & 11 & 17 & 43 \\
+3 & 13 & 42 & 17 & 25 & 67 \\
+4 & 19 & 58 & 23 & 33 & 91 \\
+5 & 25 & 74 & 29 & 41 & 115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Überprüfung der Formeln]
+Für $m=1$: $\Delta_{\mathrm{Major}}(1) = 16\cdot1 - 6 = 10$ ,
+$\Delta_{\mathrm{Minor}}(1) = 8\cdot1 + 1 = 9$ .
+Für $m=2$: $\Delta_{\mathrm{Major}}(2) = 32-6 = 26$ ,
+$\Delta_{\mathrm{Minor}}(2) = 17$ . Die Formeln stimmen
+exakt mit den berechneten Differenzen überein.
+\end{bemerkung}
+
+\subsection{Die vereinheitlichte Generatorfunktion}
+
+Die beiden Teilfolgen lassen sich zu einer einzigen Formel zusammenfassen,
+die alle Schritte der gemischten Folge $(\delta_k)$ erzeugt.
+
+\begin{satz}[Erzeugende Funktion der Differenzenfolge]
+Die vollständige Differenzenfolge $(\delta_k)_{k \geq 1}$ in der natürlichen
+Reihenfolge ab $n = 1$:
+\[
+  \delta_1 = 10,\; \delta_2 = 9,\; \delta_3 = 26,\; \delta_4 = 17,\;
+  \delta_5 = 42,\; \delta_6 = 25,\; \delta_7 = 58,\; \delta_8 = 33,\; \ldots
+\]
+(\textbf{Major, Minor, Major, Minor, \ldots}) wird durch die geschlossene Formel
+\begin{equation}
+  a_k = \frac{1}{2}\bigl[(12k+3) + (-1)^{k+1}(4k+1)\bigr],
+  \qquad k \geq 1,
+\end{equation}
+erzeugt, wobei $a_1 = 10$ dem ersten Major-Schritt (von $n_1 = 1$ nach $n_2 = 5$)
+entspricht.
+\end{satz}
+
+\begin{proof}
+Für $k = 2m-1$ (ungerade Positionen, Major-Schritte):
+\begin{align*}
+  a_{2m-1}
+  &= \frac{1}{2}\bigl[(12(2m-1)+3) + (-1)^{2m}(4(2m-1)+1)\bigr] \\
+  &= \frac{1}{2}\bigl[(24m-9) + (8m-3)\bigr]
+  = \frac{32m-12}{2} = 16m-6.
+\end{align*}
+Dies ist genau $\Delta_{\mathrm{Major}}(m) = 16m-6$. \quad
+Probe: $a_1 = 16\cdot1-6 = 10$. \checkmark
+
+Für $k = 2m$ (gerade Positionen, Minor-Schritte):
+\begin{align*}
+  a_{2m}
+  &= \frac{1}{2}\bigl[(12(2m)+3) + (-1)^{2m+1}(4(2m)+1)\bigr] \\
+  &= \frac{1}{2}\bigl[(24m+3) - (8m+1)\bigr]
+  = \frac{16m+2}{2} = 8m+1.
+\end{align*}
+Dies ist genau $\Delta_{\mathrm{Minor}}(m) = 8m+1$. \quad
+Probe: $a_2 = 8\cdot1+1 = 9$. \checkmark
+
+Die Periodensummen bleiben identisch:
+\[
+  U_m = a_{2m-1} + a_{2m}
+      = (16m-6) + (8m+1)
+      = 24m - 5. \qquad\checkmark
+\]
+\end{proof}
+
+%═══════════════════════════════════════════════════════════════════════════
+\section{Von Schritten zu Kreisumfängen}
+%═══════════════════════════════════════════════════════════════════════════
+
+Mit den in Abschnitt~\ref{sec:minor_major_herleitung} bewiesenen Formeln
+können wir nun die Definitionen der Minor- und Major-Steps einführen.
+
+\begin{definition}[Minor- und Major-Steps]
+Die Schrittweiten der $m$-ten Periode werden wie folgt bezeichnet:
+\begin{align}
+  \Delta_{\mathrm{Minor},m} &= 8m + 1 \quad
+    \text{(Schritt $\Delta n = 2$, von } n\equiv5 \text{ zu } n\equiv1\text{)},\\
+  \Delta_{\mathrm{Major},m} &= 16m - 6 \quad
+    \text{(Schritt $\Delta n = 4$, von } n\equiv1 \text{ zu } n\equiv5\text{)}.
+\end{align}
+\end{definition}
+
+\begin{definition}[Kreisumfänge]
+Je ein Major- und ein Minor-Step bilden zusammen den $m$-ten
+\emph{Kreisumfang}:
+\begin{equation}
+  U_m = \Delta_{\mathrm{Major},m} + \Delta_{\mathrm{Minor},m}.
+\end{equation}
+\end{definition}
+
+\begin{satz}[Arithmetische Folge der Umfänge]
+Die Kreisumfänge bilden eine arithmetische Folge:
+\begin{equation}
+  U_m = \Delta_{\mathrm{Major},m} + \Delta_{\mathrm{Minor},m}
+      = (16m-6) + (8m+1)
+      = 24m - 5,
+\end{equation}
+mit konstanter Differenz
+\[
+  \Delta U = U_{m+1} - U_m = 24.
+\]
+\end{satz}
+
+%═══════════════════════════════════════════════════════════════════════════
+\section{Radienfolge}
+%═══════════════════════════════════════════════════════════════════════════
+
+Aus den Umfängen folgt die Radienfolge durch $U_m = 2\pi R_m$:
+\begin{equation}
+  R_m = \frac{U_m}{2\pi} = \frac{24m - 5}{2\pi}.
+\end{equation}
+
+\begin{satz}[Konstante Radiendifferenz -- Schlüsselresultat]
+\begin{equation}
+  \boxed{\Delta R = R_{m+1} - R_m = \frac{24}{2\pi} = \frac{12}{\pi}
+  \approx 3.819718634205}
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Direkte Berechnung:
+\[
+  R_{m+1} - R_m
+  = \frac{24(m+1)-5}{2\pi} - \frac{24m-5}{2\pi}
+  = \frac{24}{2\pi}
+  = \frac{12}{\pi}.
+\]
+\end{proof}
+
+%═══════════════════════════════════════════════════════════════════════════
+\section{Archimedische Spirale}
+%═══════════════════════════════════════════════════════════════════════════
+
+\begin{definition}
+Eine \emph{Archimedische Spirale} ist eine ebene Kurve in Polarkoordinaten
+der Form
+\[
+  r(\theta) = a\theta,
+\]
+mit Steigungskonstante $a > 0$. Die charakterisierende Eigenschaft dieser
+Kurvenklasse ist die konstante Radiendifferenz zwischen aufeinanderfolgenden
+Windungen: Für jede vollständige Umdrehung $\Delta\theta = 2\pi$ gilt
+\[
+  \Delta r = r(\theta + 2\pi) - r(\theta) = 2\pi a.
+\]
+\end{definition}
+
+Die in Satz~\ref{satz:eindeutigkeit} bewiesene Eindeutigkeit der Paarung
+und das daraus folgende konstante $\Delta R = 12/\pi$ bestimmen die
+Steigungskonstante $a$ eindeutig:
+\begin{align}
+  2\pi a &= \Delta R = \frac{12}{\pi},\\[4pt]
+  a &= \frac{12}{2\pi^2} = \frac{6}{\pi^2}.
+\end{align}
+
+\begin{satz}[Spiralgleichung]
+\begin{equation}
+  \boxed{
+    r(\theta) = \frac{6}{\pi^2}\,\theta
+    \approx 0.607927101854 \cdot \theta
+  }
+\end{equation}
+\end{satz}
+
+\begin{bemerkung}[Verbindung zum Baseler Problem]
+Die Steigungskonstante
+\[
+  a = \frac{6}{\pi^2} = \frac{1}{\zeta(2)},
+  \qquad
+  \zeta(2) = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+\]
+ist der Kehrwert der Riemannschen Zeta-Funktion an der Stelle $s=2$, also
+der Lösung des klassischen Baseler Problems. Der Wert $\zeta(2) = \pi^2/6$
+wurde von Leonhard Euler 1734 bewiesen~\cite{Euler1740,Hardy2008}. Dass die Spiralkonstante,
+die aus rein kombinatorisch-arithmetischen Überlegungen über die
+Differenzenstruktur der Folge $k(n)$ gewonnen wurde, mit $1/\zeta(2)$
+übereinstimmt, ist eine bemerkenswerte strukturelle Verbindung.
+\end{bemerkung}
+

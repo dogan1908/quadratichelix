@@ -1,0 +1,357 @@
+\chapter{Bogenlänge der quadratischen Kurve als periodische Sequenz}
+\label{sec:bogenlaenge_parabel}
+
+In den vorangegangenen Kapiteln wurde die Bogenlänge der archimedischen
+Spirale untersucht. Hier kehren wir zur ursprünglichen quadratischen Kurve
+\[
+  k(n) = \frac{2n^2 + 3n + 1}{6}
+\]
+zurück und berechnen deren Bogenlänge systematisch entlang der ganzzahligen
+Indizes (d.\,h.\ $n \equiv 1, 5 \pmod{6}$, vgl.\ Kapitel~\ref{sec:arithmetik}).
+Das Ergebnis ist eine geschlossene
+Formel, die dieselbe Periodenstruktur aus Twin- und Gap-Zonen reproduziert,
+die bereits in Kapitel~\ref{sec:arithmetik} als Differenzenfolge erschien --
+nun aber als \emph{Bogenlängen-Sequenz} der Parabel.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Herleitung der allgemeinen Bogenlängenformel}
+\label{sec:bl_herleitung}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Bogenlängenelement der Parabel}
+
+Für eine reell-wertige Funktion $k(n)$ ist das Bogenlängenelement
+\[
+  ds = \sqrt{1 + \bigl[k'(n)\bigr]^2}\,dn.
+\]
+Die Ableitung der quadratischen Folge lautet:
+\[
+  k'(n) = \frac{4n+3}{6}.
+\]
+Damit ergibt sich:
+\[
+  ds = \sqrt{1 + \frac{(4n+3)^2}{36}}\,dn
+     = \frac{1}{6}\sqrt{36 + (4n+3)^2}\,dn.
+\]
+
+Die Bogenlänge zwischen zwei Indizes $n_1$ und $n_2$ ist somit:
+\begin{equation}\label{eq:bl_parabel_integral}
+  L(n_1, n_2)
+  = \frac{1}{6}\int_{n_1}^{n_2} \sqrt{36 + (4n+3)^2}\,dn.
+\end{equation}
+
+\subsection{Substitution und geschlossene Form}
+
+Das Integral~\eqref{eq:bl_parabel_integral} wird durch die lineare
+Substitution
+\[
+  u = 4n + 3, \qquad du = 4\,dn
+\]
+auf ein Standardintegral zurückgeführt:
+\[
+  L = \frac{1}{6} \cdot \frac{1}{4}
+      \int_{u_1}^{u_2} \sqrt{u^2 + 36}\,du
+  = \frac{1}{24}\int_{u_1}^{u_2} \sqrt{u^2 + 36}\,du,
+\]
+wobei $u_i = 4n_i + 3$.
+
+Das unbestimmte Integral von $\sqrt{u^2 + a^2}$ ist bekannt:
+\[
+  \int \sqrt{u^2 + a^2}\,du
+  = \frac{1}{2}\Bigl[u\sqrt{u^2 + a^2}
+    + a^2\ln\!\bigl(u + \sqrt{u^2+a^2}\bigr)\Bigr] + C.
+\]
+Mit $a = 6$ und der Identität
+$\ln(u + \sqrt{u^2+36}) = \operatorname{arcsinh}(u/6) + \ln 6$ (Konstante
+fällt beim Auswerten weg) erhält man die Stammfunktion:
+\[
+  G(u) = \frac{1}{2}\Bigl[u\sqrt{u^2+36}
+         + 36\operatorname{arcsinh}\!\left(\frac{u}{6}\right)\Bigr].
+\]
+
+\begin{satz}[Geschlossene Bogenlängenformel der Parabel]\label{satz:bl_geschlossen}
+Sei $u_i = 4n_i + 3$. Die Bogenlänge der Kurve $k(n)$ zwischen $n_1$
+und $n_2$ lautet:
+\begin{equation}\label{eq:bl_geschlossen}
+  L(n_1, n_2)
+  = \frac{1}{48}\Bigl[u\sqrt{u^2+36}
+    + 36\operatorname{arcsinh}\!\left(\frac{u}{6}\right)
+    \Bigr]_{u_1}^{u_2}.
+\end{equation}
+\end{satz}
+
+\begin{bemerkung}[Alternative Schreibweise mit $\operatorname{csch}^{-1}$]
+Da $\operatorname{arcsinh}(x) = \operatorname{csch}^{-1}(1/x)$ gilt, lässt
+sich die Formel auch schreiben als
+\[
+  L = \frac{1}{48}\Bigl[u\sqrt{u^2+36}
+    + 36\operatorname{csch}^{-1}\!\!\left(\frac{6}{u}\right)
+    \Bigr]_{u_1}^{u_2}.
+\]
+Diese Form erscheint natürlich bei hyperbolischen Substitutionen und ist
+in manchen Computeralgebrasystemen die bevorzugte Ausgabe.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Twin-Zone-Sequenz (Minor Steps, \texorpdfstring{$\Delta n = 2$}{Δn = 2})}
+\label{sec:twin_zone_bl}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Herleitung der periodischen Formel}
+
+Die Minor Steps verbinden jeweils $n_1 = 6m-1$ (mit $n_1 \equiv 5 \pmod{6}$)
+und $n_2 = 6m+1$ (mit $n_2 \equiv 1 \pmod{6}$), für $m = 1, 2, 3, \ldots$
+Die zugehörigen $u$-Werte sind:
+\[
+  u_1 = 4(6m-1)+3 = 24m - 1,
+  \qquad
+  u_2 = 4(6m+1)+3 = 24m + 7.
+\]
+
+\begin{satz}[Twin-Zone-Bogenlänge]\label{satz:twin_zone}
+Die Bogenlänge der Parabel $k(n)$ über dem $m$-ten Minor Step
+($n: 6m-1 \to 6m+1$) ist:
+\begin{multline}
+  L_{\mathrm{Twin}}(m)
+  = \frac{1}{48}\Bigl[
+      (24m+7)\sqrt{(24m+7)^2+36}
+    + 36\operatorname{arcsinh}\!\!\left(\frac{24m+7}{6}\right)
+    \\
+    - (24m-1)\sqrt{(24m-1)^2+36}
+    - 36\operatorname{arcsinh}\!\!\left(\frac{24m-1}{6}\right)
+    \Bigr].
+\end{multline}
+\end{satz}
+
+\begin{proof}
+Direkte Anwendung von Satz~\ref{satz:bogenlaenge_geschlossen} mit den Grenzen
+$u_1 = 24m-1$ und $u_2 = 24m+7$.
+\end{proof}
+
+\subsection{Numerische Werte}
+
+\begin{table}[H]
+\centering
+\caption{Twin-Zone-Bogenlängen $L_{\mathrm{Twin}}(m)$ für die ersten
+  sieben Perioden. Die Bogenlänge wächst näherungsweise linear mit $m$,
+  wobei das Verhältnis $L_{\mathrm{Twin}}(m) / \Delta_{\mathrm{Minor}}(m)$
+  monoton gegen 1 konvergiert.}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cccccccc}
+\toprule
+$m$ & $n_1 \to n_2$ & $u_1$ & $u_2$ &
+$\Delta_{\mathrm{Minor}}(m)$ & $L_{\mathrm{Twin}}(m)$ &
+$L / \Delta_{\mathrm{Minor}}$ \\
+\midrule
+1 &  $5 \to  7$ & 23 &  31 &  9 &  9.2210749306 & 1.024564 \\
+2 & $11 \to 13$ & 47 &  55 & 17 & 17.1174799293 & 1.006911 \\
+3 & $17 \to 19$ & 71 &  79 & 25 & 25.0799476641 & 1.003198 \\
+4 & $23 \to 25$ & 95 & 103 & 33 & 33.0605833402 & 1.001836 \\
+5 & $29 \to 31$ & 119 & 127 & 41 & 41.0487686495 & 1.001189 \\
+6 & $35 \to 37$ & 143 & 151 & 49 & 49.0408093942 & 1.000833 \\
+7 & $41 \to 43$ & 167 & 175 & 57 & 57.0350833164 & 1.000615 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Konvergenz gegen den Minor Step]
+Die letzte Spalte zeigt, dass $L_{\mathrm{Twin}}(m) \to \Delta_{\mathrm{Minor}}(m)$
+für $m \to \infty$. Dies ist geometrisch plausibel: Für großes $m$ ist die
+Kurve $k(n)$ in dem kurzen Intervall $[6m-1, 6m+1]$ nahezu geradlinig
+(die Krümmung nimmt ab), sodass die Bogenlänge gegen die Sehnenlänge konvergiert.
+Da für sehr steile Kurven ($k'(n) \gg 1$) die Bogenlänge asymptotisch durch
+den $k'$-Term dominiert wird, gilt:
+\[
+  L_{\mathrm{Twin}}(m) \approx \int_{6m-1}^{6m+1} \frac{4n+3}{6}\,dn
+  = \frac{1}{6}\Bigl[\frac{(4n+3)^2}{8}\Bigr]_{6m-1}^{6m+1}
+  \approx 8m+1 = \Delta_{\mathrm{Minor}}(m).
+\]
+\end{bemerkung}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{bilder/spirale_zoom_bogenlaenge}
+  \caption{Vergrößerte Draufsicht auf die Archimedische Spirale
+    $r = \tfrac{6}{\pi^2}\,\theta$ mit äquidistanter Bogenlängenskalierung
+    ($1 Einheit = 1$). Die kleinen grünen Kreismarken sind im konstanten Bogenabstand~$1$
+    gesetzt und damit direkt zählbar. Die großen schwarzen Hohlpunkte markieren
+    die ganzzahligen Folgewerte $k(n)$ auf der Spirale; die farbigen
+    Hohlpunkte kennzeichnen dieselben Werte auf ihrem jeweiligen Diagonalstrahl.
+    Die gezählten Bogenstücke bestätigen $\Delta_{\mathrm{Minor}}(m)=8m+1$
+    direkt: 1.\ Twin-Zone ($n=5\to7$): \textbf{9 Stücke} $=8\cdot1+1$;
+    2.\ Twin-Zone ($n=11\to13$): \textbf{17 Stücke} $=8\cdot2+1$;
+    3.\ Twin-Zone ($n=17\to19$): \textbf{25 Stücke} $=8\cdot3+1$.
+    Die farbigen Diagonalen bilden das hexagonale Strahlengitter der
+    Kongruenzklassen $n \equiv 1, 5 \pmod{6}$ mit regelmäßigem
+    $60°$-Winkelabstand -- direkte Konsequenz der $6$-periodischen
+    Struktur der Folge $k(n)$.}
+  \label{fig:spirale_zoom_bogenlaenge}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Gap-Zone-Sequenz (Major Steps, \texorpdfstring{$\Delta n = 4$}{Δn = 4})}
+\label{sec:gap_zone_bl}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Herleitung der periodischen Formel}
+
+Die Major Steps verbinden $n_1 = 6m-5$ (mit $n_1 \equiv 1 \pmod{6}$) und
+$n_2 = 6m-1$ (mit $n_2 \equiv 5 \pmod{6}$), für $m = 1, 2, 3, \ldots$
+Die $u$-Werte sind:
+\[
+  u_1 = 4(6m-5)+3 = 24m - 17,
+  \qquad
+  u_2 = 4(6m-1)+3 = 24m - 1.
+\]
+
+\begin{satz}[Gap-Zone-Bogenlänge]\label{satz:gap_zone}
+Die Bogenlänge der Parabel $k(n)$ über dem $m$-ten Major Step
+($n: 6m-5 \to 6m-1$) ist:
+\begin{multline}
+  L_{\mathrm{Gap}}(m)
+  = \frac{1}{48}\Bigl[
+      (24m-1)\sqrt{(24m-1)^2+36}
+    + 36\operatorname{arcsinh}\!\!\left(\frac{24m-1}{6}\right)
+    \\
+    - (24m-17)\sqrt{(24m-17)^2+36}
+    - 36\operatorname{arcsinh}\!\!\left(\frac{24m-17}{6}\right)
+    \Bigr].
+\end{multline}
+\end{satz}
+
+\begin{proof}
+Direkte Anwendung von Satz~\ref{satz:bogenlaenge_geschlossen} mit $u_1 = 24m-17$
+und $u_2 = 24m-1$.
+\end{proof}
+
+\subsection{Numerische Werte}
+
+\begin{table}[H]
+\centering
+\caption{Gap-Zone-Bogenlängen $L_{\mathrm{Gap}}(m)$ für die ersten
+  sieben Perioden.}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccccccc}
+\toprule
+$m$ & $n_1 \to n_2$ & $u_1$ & $u_2$ &
+$\Delta_{\mathrm{Major}}(m)$ & $L_{\mathrm{Gap}}(m)$ \\
+\midrule
+1 &  $1 \to  5$ &  7 & 23 & 10 &  10.8394091489 \\
+2 &  $7 \to 11$ & 31 & 47 & 26 &  26.3101623759 \\
+3 & $13 \to 17$ & 55 & 71 & 42 &  42.1910659377 \\
+4 & $19 \to 23$ & 79 & 95 & 58 &  58.1381553675 \\
+5 & $25 \to 29$ & 103 & 119 & 74 & 74.1082162014 \\
+6 & $31 \to 35$ & 127 & 143 & 90 & 90.0889489962 \\
+7 & $37 \to 41$ & 151 & 167 & 106 & 106.0755084967 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Zusammenhang mit den Euklidischen Distanzen]
+Der Wert $\Delta_{\mathrm{Major}}(m) = 16m-6$ in der Tabelle ist die
+Euklidische Distanz $d = \sqrt{(\Delta n)^2 + (\Delta k)^2}$, \emph{nicht}
+die Bogenlänge. Die Bogenlänge $L_{\mathrm{Gap}}(m)$ liegt stets über dem
+Euklidischen Abstand, konvergiert aber ebenfalls asymptotisch gegen
+$\Delta_{\mathrm{Major}}(m)$ für $m \to \infty$.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Gesamtsequenz und Verbindung zur Differenzenstruktur}
+\label{sec:bl_gesamtsequenz}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Die folgende Tabelle stellt beide Zonen nebeneinander und zeigt die vollständige
+Bogenlängen-Sequenz in der Reihenfolge, in der die Indizes $n \equiv 1,5 \pmod 6$
+aufeinander folgen.
+
+\begin{table}[H]
+\centering
+\caption{Vollständige Bogenlängen-Sequenz der Parabel $k(n)$, alternierend
+  zwischen Gap-Zone (Major, $\Delta n = 4$) und Twin-Zone (Minor, $\Delta n = 2$).
+  Zum Vergleich sind die Differenzwerte $\Delta_{\mathrm{Major}}$ und
+  $\Delta_{\mathrm{Minor}}$ aus Kapitel~\ref{sec:arithmetik} angegeben.}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccccc}
+\toprule
+$n_1 \to n_2$ & Typ & Bogenlänge $L$ & Differenz $\Delta k$ & $L / \Delta k$ \\
+\midrule
+ $1 \to  5$ & Gap  (m=1) & 10.839409 & 10 & 1.0839 \\
+ $5 \to  7$ & Twin (m=1) &  9.221075 &  9 & 1.0246 \\
+ $7 \to 11$ & Gap  (m=2) & 26.310162 & 26 & 1.0119 \\
+$11 \to 13$ & Twin (m=2) & 17.117480 & 17 & 1.0069 \\
+$13 \to 17$ & Gap  (m=3) & 42.191066 & 42 & 1.0045 \\
+$17 \to 19$ & Twin (m=3) & 25.079948 & 25 & 1.0032 \\
+$19 \to 23$ & Gap  (m=4) & 58.138155 & 58 & 1.0024 \\
+$23 \to 25$ & Twin (m=4) & 33.060583 & 33 & 1.0018 \\
+$25 \to 29$ & Gap  (m=5) & 74.108216 & 74 & 1.0015 \\
+$29 \to 31$ & Twin (m=5) & 41.048769 & 41 & 1.0012 \\
+$31 \to 35$ & Gap  (m=6) & 90.088949 & 90 & 1.0010 \\
+$35 \to 37$ & Twin (m=6) & 49.040809 & 49 & 1.0008 \\
+$37 \to 41$ & Gap  (m=7) & 106.075508 & 106 & 1.0007 \\
+$41 \to 43$ & Twin (m=7) & 57.035083 & 57 & 1.0006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[
+  title={Hauptbeobachtung: Bogenlänge $\approx$ Differenzwert},
+  colback=blue!3,
+  colframe=blue!40!black,
+  enhanced,
+  breakable
+]
+Die rechte Spalte zeigt, dass das Verhältnis $L / \Delta k$ für alle Perioden
+nahe bei~$1$ liegt und monoton gegen~$1$ konvergiert. Das bedeutet: Die
+Differenzen $\Delta_{\mathrm{Minor}}(m) = 8m+1$ und
+$\Delta_{\mathrm{Major}}(m) = 16m-6$ der Folge $k(n)$ sind gleichzeitig
+sehr gute Näherungen der Bogenlängen der Parabel auf den jeweiligen
+Teilintervallen.
+
+Sie entsteht daraus, dass die Steigung $k'(n) = (4n+3)/6$ für die relevanten $n$-Werte deutlich
+größer als~$1$ ist, wodurch der Beitrag der horizontalen Komponente
+($\Delta n \leq 4$) zum Bogenlängenelement $\sqrt{1+(k')^2}$ immer
+kleiner wird:
+\[
+  \frac{ds}{dn} = \sqrt{1 + \frac{(4n+3)^2}{36}}
+  \xrightarrow{n \to \infty} \frac{4n+3}{6} = k'(n).
+\]
+Die Bogenlänge nähert sich damit asymptotisch dem Integral von $k'(n)$,
+also der Funktionswertdifferenz $\Delta k$ selbst.
+\end{tcolorbox}
+
+\begin{proposition}[Asymptotische Bogenlängen-Differenz-Äquivalenz]
+\label{prop:bl_aequivalenz}
+Für $m \to \infty$ gilt:
+\[
+  \frac{L_{\mathrm{Twin}}(m)}{\Delta_{\mathrm{Minor}}(m)} \to 1,
+  \qquad
+  \frac{L_{\mathrm{Gap}}(m)}{\Delta_{\mathrm{Major}}(m)} \to 1.
+\]
+\end{proposition}
+
+\begin{proof}
+Für großes $m$ ist $u = 24m + O(1)$ groß, und es gilt die Entwicklung
+$\sqrt{u^2+36} = u\sqrt{1+36/u^2} = u + 18/u + O(u^{-3})$. Damit ist:
+\[
+  G(u_2) - G(u_1)
+  = \frac{1}{2}\Bigl[(u_2^2 - u_1^2)
+    + 36\ln\!\frac{u_2}{u_1}
+    + O(u^{-1})\Bigr].
+\]
+Für die Twin-Zone: $u_2^2 - u_1^2 = (u_2+u_1)(u_2-u_1) = (48m+6)\cdot 8$,
+sodass $L_{\mathrm{Twin}} \approx \frac{1}{48}(48m+6)\cdot 8 \cdot \frac{1}{2}
+= 8m + 1 = \Delta_{\mathrm{Minor}}(m)$.
+Der Logarithmusterm und die Korrekturterme sind $O(\ln m / m)$ und daher
+relativ vernachlässigbar. Analoges gilt für die Gap-Zone.
+\end{proof}
+
+\begin{bemerkung}[Verbindung zur Spiralkonstruktion]
+In Kapitel~\ref{sec:spirale} wurden die Differenzen $\Delta k$ als Kreisumfänge
+interpretiert, was zur archimedischen Spirale führte. Die in diesem Kapitel
+bewiesene asymptotische Äquivalenz $L \approx \Delta k$ liefert eine
+weitere Rechtfertigung für diese Identifikation: Die Differenzen sind
+nicht nur natürliche kombinatorische Größen der Folge, sondern approximieren
+gleichzeitig die geometrische Länge der Kurve auf den jeweiligen Abschnitten.
+Die Konstruktion ist somit in einem doppelten Sinne geometrisch konsistent --
+arithmetisch über die Kongruenzstruktur und analytisch über die Bogenlänge.
+\end{bemerkung}

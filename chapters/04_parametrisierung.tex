@@ -1,0 +1,169 @@
+\chapter{Vereinfachte Parametrisierung der Spirale}
+\section{Begründung für die neue Parametrisierung}
+Die Konstanten \(\frac{6}{\pi\sqrt{3}}\) und \(\frac{\pi}{\sqrt{3}}\) ergeben sich
+direkt aus der asymptotischen Struktur der Bogenlänge der Archimedischen Spirale
+\(r(\theta)=a\theta\). Die exakte Bogenlängenfunktion lautet
+
+
+\[
+L(\theta)=\frac{a}{2}\bigl[\theta\sqrt{\theta^{2}+1}+\operatorname{arcsinh}(\theta)\bigr].
+\]
+
+
+Für große \(\theta\) dominiert der Term \(\theta\sqrt{\theta^{2}+1}\), sodass
+
+
+\[
+L(\theta)\sim \frac{a}{2}\theta^{2}.
+\]
+
+
+Mit \(a=\frac{6}{\pi^{2}}\) folgt die asymptotische Beziehung
+
+
+\[
+L(\theta)\sim \frac{3}{\pi^{2}}\theta^{2}.
+\]
+
+
+
+Wird nun ein Parameter \(p\) eingeführt, der die Bogenlänge repräsentiert, so
+resultiert aus \(p=L(\theta)\) die Umkehrung
+
+
+\[
+\theta(p)\approx \sqrt{\frac{2p}{a}}
+= \frac{\pi}{\sqrt{3}}\sqrt{p}.
+\]
+
+
+Die Konstante \(\sqrt{3}\) entsteht somit unmittelbar aus der quadratischen
+Wachstumsordnung der Bogenlänge und stellt den Skalierungsfaktor dar, der die
+asymptotische Gleichsetzung von Parameter und Bogenlänge gewährleistet.
+
+Da \(r=a\theta\) gilt, folgt für den Radius
+
+
+\[
+r(p)=a\,\theta(p)
+= \frac{6}{\pi^{2}}\cdot\frac{\pi}{\sqrt{3}}\sqrt{p}
+= \frac{6}{\pi\sqrt{3}}\sqrt{p}.
+\]
+
+
+
+Die Konstante \(\sqrt{3}\) besitzt damit eine intrinsische geometrische Bedeutung:
+Sie charakterisiert die natürliche Skalierung, die erforderlich ist, um die
+Spirale so umzuparametrisieren, dass der neue Parameter \(p\) äquidistante
+Bogenlängen erzeugt. Bemerkenswert ist, dass dieselbe Konstante auch in der
+Analyse der quadratischen Funktion
+
+
+\[
+f(x)=\frac{1}{6}(2x^{2}+3x+1)
+\]
+
+
+als horizontaler Streckungsfaktor \(1/\sqrt{a}=\sqrt{3}\) auftritt. Beide Kurven
+weisen somit eine identische Skalierungskonstante auf, die aus ihrer jeweiligen
+Bogenlängenstruktur hervorgeht.
+
+
+\begin{tcolorbox}[
+  title={Warum eine neue Parametrisierung notwendig ist},
+  colback=gray!5,
+  colframe=gray!50!black,
+  enhanced,
+  breakable
+]
+Die Standardparametrisierung der Archimedischen Spirale über den Winkel \(\theta\) beschreibt die Kurve geometrisch korrekt, erzeugt jedoch keine Bogenlängen, die mit der arithmetischen Struktur der Folge \(k(n)\) korrespondieren. Für die vorliegende Anwendung wird ein Parameter benötigt, dessen Zuwachs direkt der entlang der Spirale gemessenen Bogenlänge entspricht. Durch die Einführung des Parameters \(p\), der die Werte von \(k(n)\) durchläuft, entsteht eine äquidistante Bogenlängenskala. Die Spirale bleibt geometrisch unverändert, erhält jedoch eine Parametrisierung, die die arithmetische Struktur der Folge präzise abbildet. \end{tcolorbox}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{bilder/spirale_3d_uebergang}
+  \caption{Übergang von der zweidimensionalen Archimedischen Spirale (unten)
+    zur dreidimensionalen zylindrischen Struktur (oben). Die türkisen Strahlen
+    kennzeichnen den Radiusvektor $r(\theta)$ an den ganzzahligen Punkten der
+    Folge; die orangen Geraden visualisieren die zugehörigen Tangentialrichtungen.
+    Die konzentrisch angeordneten Kreisbögen entsprechen den diskreten
+    Radiuszuwächsen $\Delta r = 12/\pi$, die beim Aufrollen in die vertikalen
+    Abstände der 3D-Fläche übergehen.}
+  \label{fig:spirale_3d_uebergang}
+\end{figure}
+
+\section{Polarform mit Parameter \texorpdfstring{$p$}{p}}
+
+Wir führen einen neuen Parameter $p$ ein, der direkt mit den ganzzahligen
+Funktionswerten der Folge $k(n)$ korrespondiert.
+
+\begin{satz}[Vereinfachte Polardarstellung]
+Die Spirale lässt sich in der Form
+\begin{equation}
+\boxed{
+\begin{aligned}
+r(p) &= \frac{6}{\pi} \cdot \sqrt{\frac{p}{3}} \\
+     &= \frac{6}{\pi\sqrt{3}} \cdot \sqrt{p}, \\[6pt]
+\theta(p) &= \pi \cdot \sqrt{\frac{p}{3}} \\
+          &= \frac{\pi}{\sqrt{3}} \cdot \sqrt{p}
+\end{aligned}
+}
+\end{equation}
+darstellen, wobei $p$ die Werte der Folge $k(n)$ durchläuft.
+\end{satz}
+
+Mit numerischen Werten:
+\begin{align}
+r(p) &= \frac{6}{\pi\sqrt{3}} \cdot \sqrt{p} \approx 1.102657790844 \cdot \sqrt{p}, \\
+\theta(p) &= \frac{\pi}{\sqrt{3}} \cdot \sqrt{p} \approx 1.813799364234 \cdot \sqrt{p}.
+\end{align}
+
+\begin{anmerkung}
+Eine häufige Fehlerquelle ist die Verwechslung der beiden äquivalenten Schreibweisen
+der Radiusfunktion. Es gilt
+\[
+  r(p) = \frac{6}{\pi\sqrt{3}}\,\sqrt{p}
+       = \frac{6}{\pi}\,\sqrt{\frac{p}{3}}.
+\]
+Der Faktor $\frac{6}{\pi} \approx 1.9099$ ist der Koeffizient vor $\sqrt{p/3}$, \emph{nicht} 
+vor $\sqrt{p}$. Wird er direkt mit $\sqrt{p}$ multipliziert, entstehen 
+Koordinaten, die um den Faktor $\sqrt{3} \approx 1.732$ zu groß sind. 
+Für numerische Auswertungen empfiehlt sich daher stets die Form 
+$r(p) = 1.102657790844 \cdot \sqrt{p}$.
+\end{anmerkung}
+
+\section{Parametrische Darstellung in kartesischen Koordinaten}
+
+\begin{equation}
+\begin{aligned}
+x(p) &= r(p)\cos(\theta(p))
+     = \frac{6}{\pi\sqrt{3}}\sqrt{p}\,
+       \cos\!\left(\frac{\pi}{\sqrt{3}}\sqrt{p}\right), \\[6pt]
+y(p) &= r(p)\sin(\theta(p))
+     = \frac{6}{\pi\sqrt{3}}\sqrt{p}\,
+       \sin\!\left(\frac{\pi}{\sqrt{3}}\sqrt{p}\right).
+\end{aligned}
+\end{equation}
+
+\section{Ableitungen}
+
+\begin{satz}[Ableitungen der Polarkoordinaten]
+\begin{equation}
+\begin{aligned}
+\frac{dr}{dp}
+  &= \frac{d}{dp}\left[\frac{6}{\pi\sqrt{3}}\sqrt{p}\right]
+   = \frac{6}{\pi\sqrt{3}} \cdot \frac{1}{2\sqrt{p}}
+   = \frac{\sqrt{3}}{\pi\sqrt{p}}, \\[10pt]
+\frac{d\theta}{dp}
+  &= \frac{d}{dp}\left[\frac{\pi}{\sqrt{3}}\sqrt{p}\right]
+   = \frac{\pi}{\sqrt{3}} \cdot \frac{1}{2\sqrt{p}}
+   = \frac{\pi}{2\sqrt{3}\sqrt{p}}.
+\end{aligned}
+\end{equation}
+\end{satz}
+
+Numerisch:
+\begin{align}
+\frac{dr}{dp} &= \frac{\sqrt{3}}{\pi\sqrt{p}} = \frac{0.551328895422}{\sqrt{p}}, \\[4pt]
+\frac{d\theta}{dp} &= \frac{\pi}{2\sqrt{3}\sqrt{p}} = \frac{0.906899682117}{\sqrt{p}}.
+\end{align}

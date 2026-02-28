@@ -1,0 +1,76 @@
+\chapter{Einleitung}
+
+Quadratische Ganzzahlfolgen spielen eine zentrale Rolle in der Zahlentheorie, 
+insbesondere bei der Untersuchung von Kongruenzeigenschaften, polygonalen Zahlen 
+und Primzahlverteilungen. Die vorliegende Arbeit betrachtet die spezielle 
+quadratische Folge
+\begin{equation}\label{eq:k_main}
+k(n) = \frac{1}{6}(2n^2 + 3n + 1),
+\end{equation}
+die eine bemerkenswerte diophantische Eigenschaft besitzt: Sie nimmt genau dann 
+ganzzahlige Werte an, wenn $n$ in den Kongruenzklassen
+\begin{equation}\label{eq:congruence}
+n \equiv 1, 5 \pmod{6}
+\end{equation}
+liegt.
+
+Diese beiden Klassen sind von fundamentaler zahlentheoretischer Bedeutung, da sie
+sämtliche Primzahlen größer als~$3$ enthalten (Satz~\ref{satz:primzahlen} in
+Kapitel~\ref{sec:arithmetik}).
+
+\section*{Motivation und Zielsetzung}
+
+Die geometrische Visualisierung zahlentheoretischer Strukturen hat eine lange 
+Tradition und führte zu bedeutenden Erkenntnissen. Bekannte Beispiele sind:
+\begin{itemize}[leftmargin=2em]
+\item Die \emph{Ulam-Spirale}~\cite{Stein1964}
+\item Die \emph{Sacks-Spirale}~\cite{Sacks2003}
+\item Quadratische Formen in der Primzahltheorie
+\end{itemize}
+
+Während diese klassischen Konstruktionen primär empirisch motiviert sind, 
+verfolgt die vorliegende Arbeit einen algebraisch-geometrischen Ansatz: 
+Ausgehend von der quadratischen Folge~\eqref{eq:k_main} wird eine geometrische 
+Struktur \emph{hergeleitet}, nicht nur visualisiert.
+
+\clearpage
+
+\section*{Hauptresultate}
+
+Die zentralen Ergebnisse dieser Arbeit sind:
+\begin{enumerate}
+\item Alternierende Minor- und Major-Steps mit geschlossener Formel
+\item Kreisumfänge mit konstanter Radiendifferenz $\Delta R = \frac{12}{\pi}$
+\item Archimedische Spirale $r(\theta) = \frac{6}{\pi^2}\theta$
+\item Parametrisierung über $p$: $r(p)=\frac{6}{\pi}\sqrt{p/3}$, $\theta(p)=\pi\sqrt{p/3}$
+\item Exaktes Bogenlängenintegral
+\item Kegelhelix als 3D-Einbettung
+\item Alle Primzahlen $p>3$ erscheinen als ausgezeichnete diskrete Teilmenge der Helix (Korollar der Kongruenzklassenstruktur)
+\end{enumerate}
+
+\section*{Aufbau der Arbeit}
+
+Die Arbeit gliedert sich in fünf Teile. \textbf{Teil~I}
+(Kapitel~\ref{sec:arithmetik}--\ref{sec:distanz_sequenzen}) entwickelt die
+arithmetischen Grundlagen: Kongruenzbedingung, Differenzenstruktur und
+euklidische Distanzen. \textbf{Teil~II} (Kapitel~\ref{sec:spirale}) leitet
+die archimedische Spirale aus der Eindeutigkeit der Paarung her.
+\textbf{Teil~III} (Kapitel~\ref{sec:bogenlaenge}--\ref{sec:bogenlaenge_parabel})
+behandelt Parametrisierung, Bogenlänge und Taylorapproximation.
+\textbf{Teil~IV} (Kapitel~\ref{sec:kegel}--\ref{ch:primes}) konstruiert die
+Kegelhelix und leitet das Primzahlkorollar her. \textbf{Teil~V}
+(Kapitel~\ref{sec:visualisierung}--\ref{sec:kegelstrahlen}) widmet sich der
+exakten $Q$-Parametrisierung, Visualisierung und Kegelgeometrie.
+Kapitel~\ref{sec:zusammenfassung} fasst zusammen.
+
+\section*{Notation}
+
+\begin{itemize}[leftmargin=2em]
+\item $k(n)$: quadratische Mittelwertfolge
+\item $\Delta_n$: Schrittweiten
+\item $a_n$: Generatorfunktion
+\item $\theta$: Winkelparameter
+\item $p$: Funktionswertparameter
+\item $r(\theta)$: Radiusfunktion
+\item $\gamma(\theta)$: Helixparametrisierung
+\end{itemize}

@@ -1,0 +1,326 @@
+\chapter{Direkte Herleitung der Höhenfunktion aus der quadratischen Folge}
+\section{Einleitung}
+
+Die Konstruktion der Kegelhelix basiert auf einer bemerkenswerten
+Wechselwirkung zwischen arithmetischen und geometrischen Strukturen.
+Ausgangspunkt ist die quadratische Folge
+
+
+\[
+k(n)=\frac{1}{6}(2n^{2}+3n+1),
+\]
+
+
+deren analytische Fortsetzung eine Parabel mit klar ausgeprägter
+Symmetrie und wohldefiniertem Scheitelpunkt besitzt. Diese
+quadratische Struktur liefert nicht nur eine natürliche Ordnung auf den
+ganzzahligen Funktionswerten, sondern bestimmt zugleich die
+Skalierungs- und Verschiebungsparameter, die in der Höhenkomponente der
+Helix auftreten.
+
+Ziel dieses Kapitels ist es, die Höhenfunktion der Kegelhelix
+
+
+\[
+z(\theta)=-\frac{3}{4}+\frac{3}{\pi}\theta
+\]
+
+
+direkt aus den Eigenschaften der Folge abzuleiten. Die Herleitung erfolgt
+ohne Rückgriff auf Zwischenkonstruktionen und zeigt, dass sowohl die
+Verschiebung um \(-\tfrac{3}{4}\) als auch die Steigung \(\tfrac{3}{\pi}\)
+unmittelbare Konsequenzen der zugrunde liegenden quadratischen
+Arithmetik sind. Die additive Konstante reflektiert die Lage des
+Scheitelpunkts der Parabel, während die Steigung aus der
+Restklassenstruktur modulo \(6\) hervorgeht, die eine lineare Kopplung
+zwischen Winkelparameter und arithmetischer Progression erzwingt.
+
+Damit wird sichtbar, dass die Höhenkomponente der Helix eine direkte und strukturell
+notwendige Konsequenz der arithmetischen Eigenschaften der Folge
+\(k(n)\) ist. Dieses Kapitel formuliert diese Verbindung präzise und
+verankert die Helixparametrisierung in der internen Logik der
+quadratischen Folge.
+
+\section{Herleitung aus Parabelfunktion}
+
+Die quadratische Folge
+
+
+\[
+k(n)=\frac{1}{6}(2n^{2}+3n+1)
+\]
+
+
+besitzt als zugrunde liegende stetige Fortsetzung die Parabel
+
+
+\[
+f(x)=\frac{1}{6}(2x^{2}+3x+1).
+\]
+
+
+Der Scheitelpunkt dieser Parabel liegt bei
+
+
+\[
+x_{\mathrm{v}}=-\frac{b}{2a}=-\frac{3}{4},
+\]
+
+
+sodass die Konstante \(-\tfrac{3}{4}\) eine natürliche Referenz für die
+arithmetische Symmetrie der Folge darstellt. Diese Verschiebung bildet den
+Ausgangspunkt für die Höhenkomponente der späteren Helix.
+
+Für die Konstruktion der Kegelhelix wird ein linearer Zusammenhang zwischen
+dem Winkelparameter \(\theta\) und der arithmetischen Skala der Folge
+vorausgesetzt. Die zentrale Forderung lautet, dass eine vollständige
+Umdrehung der Helix (\(\Delta\theta=2\pi\)) einem Zuwachs von \(6\) in der
+zugrunde liegenden ganzzahligen Struktur entspricht. Dies reflektiert die
+Restklassenstruktur modulo \(6\), die für die Folge \(k(n)\) und die
+Primzahlen \(p>3\) charakteristisch ist.
+
+Für eine lineare Höhenfunktion
+
+
+\[
+z(\theta)=\alpha\,\theta+\beta
+\]
+
+
+führt die Bedingung
+
+
+\[
+\alpha\cdot 2\pi = 6
+\]
+
+
+unmittelbar zu
+
+
+\[
+\alpha=\frac{3}{\pi}.
+\]
+
+
+Die additive Konstante \(\beta\) wird so gewählt, dass die arithmetische
+Symmetrie der Parabel erhalten bleibt, woraus
+
+
+\[
+\beta=-\frac{3}{4}
+\]
+
+
+resultiert.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{bilder/Quadratische_kurve2}
+  \caption{Die Parabel $f(x) = \tfrac{1}{6}(2x^2+3x+1)$ im Bereich um den
+    Scheitelpunkt. Eingezeichnet sind die vier geometrisch ausgezeichneten
+    Punkte: der Scheitelpunkt $(-\tfrac{3}{4},\,-\tfrac{1}{48})$, die Nullstelle
+    $(-1,\,0)$, der zweite Schnittpunkt mit der $x$-Achse $(-\tfrac{1}{2},\,0)$
+    sowie der $y$-Achsenabschnitt $(0,\,\tfrac{1}{6})$. Der Scheitelpunkt liefert
+    den Verschiebungsparameter $\beta = -\tfrac{3}{4}$ der Höhenfunktion,
+    während die Nullstelle $(-1,\,0)$ den Vorläuferpunkt der euklidischen
+    Distanzsequenz darstellt.}
+  \label{fig:parabel_scheitel}
+\end{figure}
+
+Damit ergibt sich die Höhenkomponente der Kegelhelix in der Form
+
+
+\[
+z(\theta)
+= -\frac{3}{4} + \frac{3}{\pi}\,\theta,
+\]
+
+
+die sowohl die Lage des Scheitelpunkts der quadratischen Folge als auch die
+arithmetische Periodizität modulo \(6\) geometrisch abbildet. Die Funktion
+\(z(\theta)\) entsteht somit direkt aus der Struktur der Folge
+\(k(n)\), ohne dass eine Zwischenkonstruktion über die Archimedische Spirale
+erforderlich ist.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Verallgemeinerung: Das Konstruktionsschema für beliebige Funktionen}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Die im vorangegangenen Abschnitt entwickelte Herleitung besitzt eine
+bemerkenswerte strukturelle Eigenschaft: Sie ist in ihrem Kern unabhängig
+von der spezifischen Form der Ausgangsfunktion $f(x)$. Die Aufteilung in
+eine radiale Komponente $r(\theta)$, die den Windungscharakter bestimmt,
+und eine axiale Komponente $z(\theta)$, die die Höhensteigung kodiert, gilt
+für jede stetige, monoton wachsende Funktion gleichermaßen. Dieser Abschnitt
+formuliert das allgemeine Konstruktionsschema und zeigt, dass das vorliegende
+Werk als Musterlösung für eine ganze Klasse von Helix-Konstruktionen
+verstanden werden kann.
+
+\subsection{Das allgemeine Parametrisierungsschema}
+
+\begin{definition}[Funktions-Helix]\label{def:funktionshelix}
+Sei $f: \mathbb{R}_{>0} \to \mathbb{R}_{>0}$ eine stetige Funktion,
+$T > 0$ eine frei wählbare Umdrehungsperiode und $\beta \in \mathbb{R}$
+ein Referenzwert. Die zugehörige \emph{Funktions-Helix} ist die
+Raumkurve
+\begin{equation}
+\label{eq:allg_helix}
+\gamma(\theta)
+=
+\begin{pmatrix}
+f\!\left(\dfrac{T}{2\pi}\,\theta\right)\cos\theta\\[8pt]
+f\!\left(\dfrac{T}{2\pi}\,\theta\right)\sin\theta\\[8pt]
+\beta + \dfrac{T}{2\pi}\,\theta
+\end{pmatrix},
+\qquad \theta \geq 0.
+\end{equation}
+\end{definition}
+
+Die Parametrisierung~\eqref{eq:allg_helix} enthält drei strukturell
+voneinander unabhängige Bestandteile, die jeweils einen eigenständigen
+geometrischen Beitrag leisten.
+
+Die \textbf{radiale Komponente} $r(\theta) = f\!\bigl(\tfrac{T}{2\pi}\theta\bigr)$
+bestimmt vollständig den Typ der erzeugenden Spirale in der $xy$-Ebene.
+Die Funktion $f$ legt dabei fest, wie rasch der Abstand von der $z$-Achse
+mit dem Drehwinkel $\theta$ zunimmt. Jede Wahl von $f$ entspricht einem
+klassifizierbaren Spiraltyp.
+
+Die \textbf{axiale Komponente} $z(\theta) = \beta + \alpha\theta$ mit
+$\alpha = T/(2\pi)$ ist dagegen für alle Funktionen $f$ identisch
+aufgebaut. Sie ist eine affin-lineare Funktion von $\theta$, deren Steigung
+$\alpha$ ausschließlich von der gewählten Umdrehungsperiode $T$ abhängt.
+Die Wahl $T = 6$ reproduziert exakt die Steigung $\alpha = 3/\pi$ der
+Kegelhelix. Diese Linearität ist keine Besonderheit der quadratischen
+Ausgangsfunktion, sondern eine universelle Konsequenz der Forderung nach
+konstanter Höhenzunahme pro Umdrehung.
+
+Der \textbf{Verschiebungsparameter} $\beta$ verankert die Kurve am
+ausgezeichneten Referenzpunkt von $f$ -- dem Scheitelpunkt bei einer
+Parabel, dem Inflexionspunkt bei einer Kubik, der Nullstelle bei einem
+Polynom mit vorzeichenwechselnder Ableitung. Er stellt sicher, dass
+$\theta = 0$ geometrisch bedeutungsvoll ist.
+
+\subsection{Die ausgezeichnete Rolle der Parabel}
+
+Innerhalb der durch Definition~\ref{def:funktionshelix} beschriebenen
+Klasse nimmt die Parabel $f(x) = (6/\pi^2)\cdot x$ eine
+ausgezeichnete Stellung ein. Sie ist die \emph{einzige} Funktion, für die
+die Bedingung
+
+\[
+\frac{dz}{dr} = \frac{dz/d\theta}{dr/d\theta} = \text{const}
+\]
+
+erfüllt ist. Da $r(\theta) = (6/\pi^2)\theta$ linear in $\theta$ ist --
+ebenso wie $z(\theta)$ -- ist ihr Quotient konstant:
+
+\[
+\frac{dz}{dr}
+= \frac{3/\pi}{6/\pi^2}
+= \frac{\pi}{2}.
+\]
+
+Diese Konstanz bedeutet geometrisch, dass die Helix auf einem
+\emph{Kreiskegel} liegt. Bei allen anderen Funktionen $f$ variiert
+$dr/d\theta$ mit $\theta$, sodass der Quotient $dz/dr$ ortsabhängig
+wird und die Kurve auf einer gekrümmten Rotationsfläche liegt, nicht
+auf einem Kegel.
+
+\subsection{Klassifikation nach Spiraltyp}
+
+Je nach Wahl der Funktion $f$ entstehen qualitativ verschiedene
+Helixtypen, die sich durch ihr asymptotisches Wachstumsverhalten und
+die zugehörige Rotationsfläche unterscheiden. Die folgende Tabelle
+fasst die wichtigsten Fälle zusammen, jeweils mit der Periode $T = 6$
+und $\alpha = 3/\pi$:
+
+\begin{table}[H]
+\centering
+\caption{Klassifikation von Funktions-Helizes nach Wahl der
+radialen Funktion $f(x)$ bei fester Periode $T = 6$.
+Die axiale Komponente $z(\theta) = \beta + (3/\pi)\theta$ ist
+für alle Fälle strukturell identisch; nur $\beta$ und $f$ ändern sich.}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{llll}
+\toprule
+$f(x)$ & Spiraltyp & Rotationsfläche & $\beta$ \\
+\midrule
+$\dfrac{6}{\pi^2}\,x$\quad (Archimedisch)
+  & Archimedisch, $r \sim \theta$
+  & Kreiskegel $z \sim r$
+  & $-\tfrac{3}{4}$ \\[6pt]
+$x^{1/3}$
+  & Fermat-Spirale, $r \sim \theta^{1/3}$
+  & $z \sim r^3$
+  & $0$ \\[4pt]
+$\sqrt{x}$
+  & Wurzel-Spirale, $r \sim \theta^{1/2}$
+  & $z \sim r^2$ (Paraboloid)
+  & $0$ \\[4pt]
+$\ln x$
+  & Logarithmische Spirale
+  & $z \sim e^r$
+  & $0$ \\[4pt]
+$x^2$
+  & Quadratische Spirale, $r \sim \theta^2$
+  & $z \sim r^{1/2}$
+  & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Universalität der Höhenfunktion]
+Die Tabelle verdeutlicht den zentralen strukturellen Befund: Die
+Höhenfunktion $z(\theta) = \beta + (3/\pi)\theta$ ist für alle
+aufgeführten Helixtypen \emph{identisch} -- abgesehen vom skalaren
+Verschiebungsparameter $\beta$. Sie ist kein Spezifikum der
+quadratischen Folge, sondern eine universelle affin-lineare Funktion,
+die ausschließlich aus der Forderung nach einer konstanten Steigung
+$\Delta z / \Delta\theta = T/(2\pi)$ folgt. Was die vorliegende
+Konstruktion von anderen Helizes unterscheidet, ist nicht die
+Höhenfunktion selbst, sondern die Herkunft ihrer Parameter: $\alpha$
+und $\beta$, die aus der inneren arithmetischen Struktur der Folge $k(n)$ abgeleitet werden. Eben diese
+arithmetische Verankerung macht die Kegelhelix zu einem mathematisch
+privilegierten Objekt innerhalb der durch
+Definition~\ref{def:funktionshelix} beschriebenen Familie.
+\end{bemerkung}
+
+\subsection{Das Konstruktionsschema als Musterlösung}
+
+Die vorstehende Analyse erlaubt es, das in diesem Kapitel entwickelte
+Vorgehen als ein allgemeines Konstruktionsschema zu formulieren, das
+auf beliebige Ausgangsfunktionen übertragen werden kann. Das Schema
+besteht aus drei voneinander unabhängigen Schritten.
+
+\textbf{Schritt 1 -- Wahl der Funktion und des Referenzpunkts.}
+Gegeben sei eine stetige Funktion $f(x)$. Der Referenzpunkt $x_0$ ist
+der ausgezeichnete Punkt von $f$ -- Scheitelpunkt, Inflexionspunkt oder
+Nullstelle -- und liefert den Verschiebungsparameter $\beta = -\alpha\,\varphi$,
+wobei $\varphi$ der Phasenversatz der Winkelkopplung $\theta_{x_0} = 0$
+ist.
+
+\textbf{Schritt 2 -- Wahl der Umdrehungsperiode $T$.}
+Die Periode $T$ legt fest, welchem Zuwachs in $x$ eine vollständige
+Umdrehung entspricht. Sie bestimmt die Steigung $\alpha = T/(2\pi)$
+der Höhenfunktion und die lineare Kopplung $x(\theta) = (T/2\pi)\,\theta$.
+Für die quadratische Folge $k(n)$ ist $T = 6$ durch die
+Kongruenzstruktur $n \equiv 1, 5 \pmod{6}$ ausgezeichnet.
+
+\textbf{Schritt 3 -- Parametrisierung der Helix.}
+Die vollständige Kurve ergibt sich unmittelbar aus
+Gleichung~\eqref{eq:allg_helix}. Der Windungscharakter ist durch $f$
+bestimmt, die Höhensteigung durch $T$, und die Lage im Raum durch $\beta$.
+Keine weiteren Konstruktionsannahmen sind erforderlich.
+
+\begin{bemerkung}[Geometrische Intuition]
+Man kann das Schema intuitiv so verstehen: Die Kurve $y = f(x)$ in der
+Ebene wird als ein flexibler Streifen aufgefasst, der entlang der
+$z$-Achse aufgerollt wird -- ähnlich einem Papierstreifen, der zu einer
+Spirale gewickelt wird. Die Steigung beim Aufwickeln ist $\alpha$, der
+Radius in jeder Höhe folgt aus dem Funktionswert $f(x(\theta))$, und
+der Startpunkt des Aufrollens entspricht $\beta$. Das Ergebnis ist stets
+eine wohlparametrisierte Raumkurve, deren geometrische Eigenschaften
+vollständig durch $f$, $T$ und $\beta$ bestimmt sind.
+\end{bemerkung}

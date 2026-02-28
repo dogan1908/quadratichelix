@@ -1,0 +1,656 @@
+\chapter{Fundamentalidentität, Strahlenstruktur und universelle Parametrisierung}
+\label{sec:visualisierung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Äquidistante Parametrisierung der Spirale}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Auf der Archimedischen Spirale $r(\theta) = \tfrac{6}{\pi^2}\,\theta$
+sollen Punkte platziert werden, die im \emph{konstanten Bogenlängenabstand}
+$\Delta s = 1$ aufeinander folgen. Diese äquidistante Parametrisierung
+führt auf einen charakteristischen geometrischen Skalierungsfaktor.
+
+\subsection{Herleitung des Skalierungsfaktors \texorpdfstring{$\sqrt{3}$}{sqrt(3)}}
+
+Die Bogenlänge der Spirale von $0$ bis $\theta$ beträgt:
+\[
+  s(\theta)
+  = \frac{a}{2}\!\left[\theta\sqrt{\theta^2+1}
+    + \operatorname{arcsinh}(\theta)\right],
+  \qquad a = \frac{6}{\pi^2}.
+\]
+Für große $\theta$ dominiert der quadratische Term:
+\[
+  s(\theta) \;\approx\; \frac{a}{2}\,\theta^2
+           \;=\; \frac{3}{\pi^2}\,\theta^2.
+\]
+Damit der $k$-te Punkt bei $s_k = k$ liegt (Einheitsabstand), muss gelten:
+\[
+  \frac{3}{\pi^2}\,\theta_k^2 = k
+  \;\;\implies\;\;
+  \theta_k = \frac{\pi}{\sqrt{3}}\,\sqrt{k}.
+\]
+Der Winkel wächst also mit der \emph{Wurzel} des Index $k$, und der
+\textbf{Skalierungsfaktor $\sqrt{3}$} ergibt sich direkt aus der
+Geometrie der Spirale als Konsequenz der Bedingung $\Delta s = 1$.
+
+Die zugehörige Radialkoordinate:
+\[
+  r_k
+  = \frac{6}{\pi^2}\cdot\theta_k
+  = \frac{6}{\pi^2}\cdot\frac{\pi\sqrt{k}}{\sqrt{3}}
+  = \frac{6\sqrt{k}}{\pi\sqrt{3}}
+  = \frac{2\sqrt{3k}}{\pi}.
+\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\caption{Tatsächlicher Bogenlängenabstand $\Delta s$ zwischen
+  aufeinanderfolgenden äquidistanten Punkten -- Konvergenz gegen $1$.}
+\begin{tabular}{cccc}
+\toprule
+$k$ & $\theta_k = \pi\sqrt{k}/\sqrt{3}$ & $r_k = 2\sqrt{3k}/\pi$ & $\Delta s_k \to 1$ \\
+\midrule
+   10 & 5{,}7588 &  3{,}6608 & 1{,}01438 \\
+  100 & 18{,}138 & 11{,}531  & 1{,}00151 \\
+ 1000 & 57{,}329 & 36{,}443  & 1{,}00015 \\
+10000 & 181{,}28 & 115{,}24  & 1{,}00002 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{\texorpdfstring{$\sqrt{3}$}{sqrt(3)} als gemeinsamer Streckungsfaktor von \texorpdfstring{$k(n)$}{k(n)} und der Spirale}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Der Skalierungsfaktor $\sqrt{3}$ der äquidistanten
+Konstruktion tritt gleichzeitig als \emph{Streckungsfaktor der
+quadratischen Folge} $k(n)$ auf. Diese Doppelnatur von $\sqrt{3}$
+zeigt einen tiefen gemeinsamen Charakter beider Strukturen.
+
+\subsection{Schritt 1 -- Führungskoeffizient von \texorpdfstring{$k(n)$}{k(n)}}
+
+Die Folge $k(n) = \tfrac{1}{6}(2n^2 + 3n + 1)$ hat den Führungsterm:
+\[
+  k(n) = \frac{1}{3}\,n^2 + \frac{1}{2}\,n + \frac{1}{6}.
+\]
+Der Streckungsfaktor der Parabel ist $\tfrac{1}{3} = \tfrac{1}{(\sqrt{3})^2}$:
+der Faktor $\sqrt{3}$ erscheint im Nenner des quadratischen Koeffizienten.
+
+\subsection{Schritt 2 -- Streckungsfaktor der Bogenlänge}
+
+Die asymptotische Bogenlänge der Spirale lautet:
+\[
+  s(\theta) \approx \frac{3}{\pi^2}\,\theta^2.
+\]
+Hier steht im Zähler der Faktor $3 = (\sqrt{3})^2$ -- genau das
+Reziproke des Parabelkoeffizienten.
+
+\begin{tcolorbox}[
+  colback=blue!3, colframe=blue!40!black, enhanced,
+  title={Reziprokes Verhältnis der Streckungsfaktoren}]
+\[
+  \underbrace{\frac{1}{3}}_{\text{Parabelkoeff. in }k(n)}
+  \;\cdot\;
+  \underbrace{3}_{\text{Bogenlängenkoeff. der Spirale}}
+  \;=\; 1.
+\]
+Beide Strukturen tragen denselben Faktor $\sqrt{3}$, aber in
+\emph{reziproker Rolle}: die Parabel streckt mit $1/(\sqrt{3})^2$,
+die Spirale mit $(\sqrt{3})^2$.
+\end{tcolorbox}
+
+\subsection{Schritt 3 -- \texorpdfstring{$\theta_{k(n)} = \theta_n$}{Winkelübereinstimmung} (asymptotisch)}
+
+Setzt man $k = k(n)$ in die äquidistante Winkelformel ein und
+entwickelt $\sqrt{k(n)}$ nach Taylor:
+\begin{align*}
+  \sqrt{k(n)}
+  &= \sqrt{\frac{n^2}{3} + \frac{n}{2} + \frac{1}{6}}
+   = \frac{n}{\sqrt{3}}\sqrt{1 + \frac{3}{2n} + \frac{1}{2n^2}} \\
+  &\approx \frac{n}{\sqrt{3}}\!\left(1 + \frac{3}{4n}\right)
+   = \frac{n}{\sqrt{3}} + \frac{3}{4\sqrt{3}}.
+\end{align*}
+
+Damit ergibt sich der äquidistante Winkel an der Stelle $k = k(n)$:
+\[
+  \theta_{k(n)}
+  = \frac{\pi}{\sqrt{3}}\cdot\sqrt{k(n)}
+  \approx \frac{\pi}{\sqrt{3}}\!\left(\frac{n}{\sqrt{3}} + \frac{3}{4\sqrt{3}}\right)
+  = \frac{\pi n}{3} + \frac{3\pi}{4 \cdot 3}
+  = \frac{\pi n}{3} + \frac{\pi}{4}.
+\]
+
+Dies ist der tatsächliche Helixwinkel $\theta_n = \tfrac{\pi}{3}n + \tfrac{\pi}{4}$:
+
+\begin{satz}[\texorpdfstring{$\sqrt{3}$}{sqrt(3)}-Invarianz]\label{satz:sqrt3}
+Die äquidistante Spiralparametrisierung, ausgewertet an den
+Stellen $k = k(n)$, reproduziert die Helixwinkel näherungsweise:
+\[
+  \theta_{k(n)}
+  = \frac{\pi}{\sqrt{3}}\,\sqrt{k(n)}
+  \approx \frac{\pi}{3}\,n + \frac{\pi}{4}
+  = \theta_n.
+\]
+Der Fehler ist von der Ordnung $O(1/n)$ und konvergiert gegen~$0$.
+\end{satz}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\caption{Vergleich von $\theta_{k(n)}$ (äquidistant, asymptotisch) und $\theta_n$ (Helix)
+  -- die Differenz konvergiert gegen~$0$.}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $k(n)$ & $\theta_{k(n)}$ & $\theta_n = \frac{\pi n}{3}+\frac{\pi}{4}$ & Differenz \\
+\midrule
+ 5  &  11  &  6{,}015692 &  6{,}021386 & $-$0{,}005694 \\
+11  &  46  & 12{,}301786 & 12{,}304571 & $-$0{,}002785 \\
+19  & 130  & 20{,}680495 & 20{,}682152 & $-$0{,}001657 \\
+47  & 760  & 50{,}002998 & 50{,}003683 & $-$0{,}000685 \\
+97  & 3185 & 102{,}363226 & 102{,}363561 & $-$0{,}000335 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Geometrische Bedeutung]
+Die Aussage $\theta_{k(n)} \approx \theta_n$ bedeutet: wenn man auf der
+Archimedischen Spirale äquidistante Punkte mit Einheitsabstand platziert
+und diese mit dem Index $k = k(n)$ aufruft, landet man näherungsweise
+genau auf denselben Winkeln wie die ganzzahligen Punkte der Helix.
+Die Folge $k(n)$ ist gewissermaßen \emph{die natürliche Indexierung}
+der äquidistanten Spiralparametrisierung durch den gemeinsamen Streckungsfaktor $\sqrt{3}$.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Drei äquivalente Darstellungen in Desmos}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Dieselbe äquidistante Parametrisierung kann in Desmos~\cite{Desmos2024} durch
+verschiedene Formeln ausgedrückt werden. Je nach gewählter Form
+nimmt der Slider-Parameter $h$ einen anderen numerischen Wert an,
+obwohl alle drei Versionen \emph{identische Punkte} auf der Spirale erzeugen:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Drei äquivalente Formelversionen für die äquidistante Parametrisierung.
+  Alle erzeugen bei Einheitsabstand $\Delta s=1$ exakt dieselben Punkte.}
+\begin{tabular}{clcl}
+\toprule
+Form & Formel $\theta_k$ & $h$ für $\Delta s=1$ & Vorkommen \\
+\midrule
+A & $\dfrac{\pi\sqrt{k}}{\sqrt{3}}$
+  & $\sqrt{3} \approx 1{,}732$
+  & Projektstandard (\texttt{Power\_equidistant\_Spiral\_v6}) \\[8pt]
+B & $\dfrac{2\pi\sqrt{k}}{h}$
+  & $2\sqrt{3} \approx 3{,}464$
+  & \texttt{equidistant\_Spiral\_v5} \\[8pt]
+C & $\dfrac{\pi\sqrt{3k}}{h}$
+  & $3$
+  & alternative Schreibweise \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Warum drei verschiedene $h$-Werte?]
+Die drei Formen entstehen durch algebraische Umformung desselben Ausdrucks:
+\[
+  \underbrace{\frac{\pi\sqrt{k}}{\sqrt{3}}}_{\text{Form A}}
+  \;=\; \underbrace{\frac{2\pi\sqrt{k}}{2\sqrt{3}}}_{\text{Form B}}
+  \;=\; \underbrace{\frac{\pi\sqrt{3k}}{3}}_{\text{Form C}}.
+\]
+Das Projekt verwendet \textbf{Form~A} mit dem natürlichen Skalierungsfaktor
+$\sqrt{3}$, da dieser direkt aus der Herleitung hervortritt. Die
+vereinfachte Darstellung $h = \sqrt{3}$ ist damit die geometrisch motivierte Konstante der Spirale.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Strahlenstruktur in Abhängigkeit vom Formelterm}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Die folgende Gegenüberstellung zeigt, wie der visuelle Eindruck der
+Spirale von der Wahl des $h$-Parameters in Form~B abhängt. Der
+Slider-Parameter $h$ verändert den Winkelabstand zwischen den
+platzierten Punkten und damit das Muster der sichtbaren Diagonalen
+(Parastichien).
+
+\begin{center}
+\begin{minipage}[t]{0.65\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{bilder/h_2sqrt3_strahlen}\\[4pt]
+  \small\textbf{$h = 2\sqrt{3}$ (Form B)} \\[2pt]
+  \small \textbf{Projektstandard}: entspricht $h_A = \sqrt{3}$ in Form A.\\
+  \small Bogenlängenabstand $\Delta s \approx 1$, gleichmässige Punktverteilung.
+\end{minipage}
+\end{center}
+
+\vspace{1.4cm}
+
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{bilder/h6_strahlen}\\[4pt]
+  \small\textbf{$h = 6$ (Form B)} \\[2pt]
+  \small Entspricht $h_A = 3$ in Form A. \\
+  \small Bogenlängenabstand $\Delta s \approx 1/3$.\\
+  \small Ganzahldichte verteilt sich auf 5 Parastichien Arme.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{bilder/h11_strahlen}\\[4pt]
+  \small\textbf{$h = 11$ (Form B)} \\[2pt]
+  \small Bogenlängenabstand $\Delta s \approx 12/121 \approx 0{,}1$.\\
+  \small Weitläufige Diagonalstruktur. Ganzzahlen verteilen sich auf 9 Geraden.
+\end{minipage}
+
+\vspace{1.0cm}
+
+\begin{center}
+\small\textit{Alle vier Darstellungen zeigen dieselbe Archimedische Spirale
+$r = \tfrac{6}{\pi^2}\theta$ (Desmos, $N \approx 952$ Punkte).
+Der Slider-Parameter $h$ folgt der Formel~B: $\theta_k = 2\pi\sqrt{k}/h$.
+Der Projektstandard $h_A = \sqrt{3}$ (Form~A) entspricht $h_B = 2\sqrt{3}$
+in diesen Bildern. Die Kreismarken entsprechen den Folgewerten $k(n)$;
+die farbigen Diagonalen verlaufen entlang der Restklassen
+$n \equiv 1,5 \pmod{6}$.}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Direkte Herleitung der Höhenfunktion aus der quadratischen Folge}
+\label{sec:hoehenherleitung}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Zwei Wege -- eine Aussage: Warum beide Herleitungen wertvoll sind}
+
+Im vorangegangenen Abschnitt wurde der Helixwinkel $\theta_n$ durch
+eine Taylor-Entwicklung von $\sqrt{k(n)}$ \emph{asymptotisch} gewonnen
+(Satz~\ref{satz:sqrt3}). Dieser Weg ist bewusst als eigenständige
+Methode erhalten -- denn er funktioniert für \emph{beliebige
+quadratische Polynome}, ohne die spezifische arithmetische Struktur
+von $k(n)$ vorauszusetzen. Das macht ihn zu einem allgemeinen
+Werkzeug für andere Forscher.
+
+\begin{tcolorbox}[
+  colback=green!4, colframe=green!40!black, enhanced,
+  title={Methodischer Hinweis für andere Polynome}]
+Für eine beliebige quadratische Folge $p(n) = an^2 + bn + c$ gilt
+das asymptotische Vorgehen analog:
+\[
+  \sqrt{p(n)} \approx \sqrt{a}\,n + \frac{b}{2\sqrt{a}},
+\]
+woraus sich ein Spiralwinkel $\theta_{p(n)} \approx \tfrac{\pi}{\sqrt{a}}\cdot\sqrt{a}\,n$
+ergibt. Die Näherungsmethode erfordert lediglich die Kenntnis des
+Führungskoeffizienten -- \emph{keine} vollständige quadratische Ergänzung
+und \emph{keine} Ganzzahligkeitseigenschaft. Sie ist daher auf
+wesentlich breitere Klassen von Folgen anwendbar.
+
+Die exakte Methode (folgender Abschnitt) setzt dagegen voraus, dass
+$\deg(p) \cdot \text{(Vorfaktor)} \cdot p(n) + 1$ ein vollständiges
+Quadrat ist -- eine Eigenschaft, die $k(n) = \tfrac{1}{6}(2n^2+3n+1)$
+zufällig besitzt, aber die meisten Polynome nicht.
+\end{tcolorbox}
+
+Im Folgenden wird gezeigt, dass für $k(n)$ selbst eine \emph{exakte}
+Herleitung möglich ist -- ohne Approximation und mit vollständiger
+Fehlerauflösung. Der Schlüssel ist die Umkehrbarkeit von $k(n)$
+und eine versteckte Quadratzahleigenschaft.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Die Folge \texorpdfstring{$k(n)$}{k(n)} und ihre exakte Inverse}
+\label{subsec:inverse}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Ausgangspunkt ist die quadratische Folge
+\begin{equation}\label{eq:k_def}
+  k(n) = \frac{2n^2 + 3n + 1}{6} = \frac{(n+1)(2n+1)}{6},
+  \qquad n \equiv 1, 5 \pmod{6}.
+\end{equation}
+Diese Formel ordnet jedem Index $n$ (der Helixhöhe) einen
+Spiralindex $k$ zu. Die Frage lautet: Wie lautet die
+\emph{Umkehrfunktion} -- also $n$ als Funktion von $k$?
+
+Die naive Antwort via Lösungsformel liefert:
+\begin{equation}\label{eq:lsg_formel}
+  2n^2 + 3n + 1 = 6k
+  \;\implies\;
+  n = \frac{-3 + \sqrt{9 - 8(1-6k)}}{4}
+    = \frac{-3 + \sqrt{48k + 1}}{4}.
+\end{equation}
+Dies ist eine \emph{exakte} Formel -- aber sie enthält eine Wurzel,
+die für allgemeines $k$ irrational ist. Das Bemerkenswerte ist:
+An den ganzzahligen Stellen $k = k(n)$ ist diese Wurzel stets eine
+ganze Zahl.
+
+\subsection{Fundamentale Identität: Die \texorpdfstring{$(4n+3)^2$}{(4n+3)^2}-Relation}
+\label{subsec:fundamentale_identitaet}
+
+\begin{satz}[Fundamentale Identität]\label{satz:fundamental}
+Für alle $n \geq 0$ gilt exakt:
+\begin{equation}\label{eq:fundamental}
+  \boxed{(4n+3)^2 = 48\,k(n) + 1.}
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Direktes Einsetzen von~\eqref{eq:k_def}:
+\[
+  48\,k(n) + 1
+  = 48\cdot\frac{2n^2 + 3n + 1}{6} + 1
+  = 8(2n^2 + 3n + 1) + 1
+  = 16n^2 + 24n + 9
+  = (4n+3)^2. \qedhere
+\]
+\end{proof}
+
+\noindent
+Die Identität erklärt, warum die Formel~\eqref{eq:lsg_formel}
+an den Stellen $k = k(n)$ ganzzahlige Werte liefert: Das Polynom $k(n)$
+ist so konstruiert, dass $48k(n)+1$ stets ein vollständiges Quadrat
+ist, nämlich $(4n+3)^2$.
+
+\begin{bemerkung}[Ableitung als Brücke]
+Die Ableitung $k'(n) = (4n+3)/6$ zeigt denselben Ausdruck $4n+3$.
+Die Identität~\eqref{eq:fundamental} lässt sich daher auch schreiben als:
+\[
+  \bigl[6\,k'(n)\bigr]^2 = 48\,k(n) + 1,
+\]
+d.\,h.\ die Anwachsrate der Folge und ihr Wert sind durch eine exakte
+algebraische Relation verknüpft -- eine Eigenschaft, die für allgemeine
+quadratische Polynome \emph{nicht} gilt.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Exakte Umkehrformel: Höhe aus Spiralindex}
+\label{subsec:umkehrformel}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Aus Satz~\ref{satz:fundamental} ergibt sich die exakte Inverse von $k(n)$
+unmittelbar.
+
+\begin{satz}[Exakte Höhenfunktion]\label{satz:hoehenfunktion}
+Die eindeutige nichtnegative Lösung der Gleichung $k(n) = k$ ist:
+\begin{equation}\label{eq:n_von_k}
+  \boxed{n(k) = \frac{\sqrt{48k + 1} - 3}{4}.}
+\end{equation}
+Dies ist die exakte Höhenfunktion der Helix: $z(k) = n(k)$.
+\end{satz}
+
+\begin{proof}
+Aus $(4n+3)^2 = 48k+1$ folgt $4n+3 = \sqrt{48k+1}$ (da $4n+3 > 0$),
+also $n = (\sqrt{48k+1}-3)/4$.
+\end{proof}
+
+\begin{bemerkung}[Vergleich asymptotisch vs.\ exakt]
+\label{bem:vergleich}
+Die asymptotische Näherung aus dem vorigen Abschnitt lautet
+$n \approx \sqrt{3k} - 3/4$. Der Vergleich mit der exakten Formel
+macht den Unterschied sichtbar und quantifiziert den Fehler:
+\begin{align*}
+  n_{\mathrm{exakt}}(k)
+  &= \frac{\sqrt{48k+1}-3}{4}
+   = \frac{4\sqrt{3k}\sqrt{1+\frac{1}{48k}}-3}{4}
+   = \sqrt{3k}\underbrace{\sqrt{1+\frac{1}{48k}}}_{\approx\,1+\frac{1}{96k}}
+     - \frac{3}{4} \\
+  &= \sqrt{3k} + \underbrace{\frac{\sqrt{3}}{96\sqrt{k}}}_{\text{Korrektursummand}}
+     - \frac{3}{4}, \\[6pt]
+  n_{\mathrm{asympt.}}(k)
+  &= \sqrt{3k} - \frac{3}{4}.
+\end{align*}
+Der absolute Fehler der Näherung beträgt $+\tfrac{\sqrt{3}}{96\sqrt{k}}$
+und ist stets \emph{positiv}: die asymptotische Formel unterschätzt den
+wahren Wert $n$ systematisch. Für $k = k(n)$ ist dieser Fehler von
+der Ordnung $O(n^{-1})$.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Die universelle Größe \texorpdfstring{$Q(k)$}{Q(k)}: Alle Helixgrößen aus einer Wurzel}
+\label{subsec:Q}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Die Fundamentalidentität~\eqref{eq:fundamental} legt es nahe,
+den Ausdruck unter der Wurzel als eigenständige Größe zu betrachten:
+\begin{equation}\label{eq:Q_def}
+  Q(k) \coloneqq \sqrt{48k + 1}.
+\end{equation}
+An den Gitterpunkten $k = k(n)$ nimmt $Q$ stets den ganzzahligen
+Wert $Q(k(n)) = 4n+3$ an. Damit wird $Q$ zur universellen
+Brücke zwischen Spiralindex $k$ und allen geometrischen Größen der Helix.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.45}
+\caption{Alle geometrischen Kenngrößen der Helix als exakte Funktion
+  von $Q(k) = \sqrt{48k+1}$. An den Gitterpunkten $k = k(n)$
+  gilt $Q = 4n+3$ (ganzzahlig); die dritte Spalte gibt den
+  Wert dort direkt an.}
+\begin{tabular}{llll}
+\toprule
+Kenngröße & Exakte Formel in $Q$ & Wert bei $k=k(n)$ & Einheit \\
+\midrule
+Höhe (Inverse von $k$)    & $z = \dfrac{Q-3}{4}$
+    & $n$
+    & --- \\[8pt]
+Radius (Kegel)            & $r = \dfrac{Q}{2\pi}$
+    & $\dfrac{4n+3}{2\pi}$
+    & --- \\[8pt]
+Azimutwinkel (Spirale)    & $\theta = \dfrac{\pi Q}{12}$
+    & $\dfrac{\pi}{3}n+\dfrac{\pi}{4}$
+    & rad \\[8pt]
+Ableitung $k'(n)$         & $k' = \dfrac{Q}{6}$
+    & $\dfrac{4n+3}{6}$
+    & --- \\[8pt]
+Mantellinienlänge         & $\ell = \dfrac{Q}{2\pi}\sqrt{1+\tfrac{\pi^2}{4}}$
+    & $r_n\,|\vec{v}|$
+    & --- \\[8pt]
+\bottomrule
+\end{tabular}
+\label{tab:Q_uebersicht}
+\end{table}
+
+\noindent
+Die Tabelle macht sichtbar, was die asymptotische Methode nur
+\emph{annähernd} erfasst: Die Helix ist vollständig durch die
+\emph{eine} Funktion $Q(k) = \sqrt{48k+1}$ bestimmt. Die
+in Kapitel~\ref{sec:visualisierung} verwendete asymptotische Formel
+$\theta \approx (\pi/\sqrt{3})\sqrt{k}$ ist nichts anderes als
+die führende Näherung von $\theta = \pi Q / 12 \approx \pi \cdot 4\sqrt{3k}/12
+= (\pi/\sqrt{3})\sqrt{k}$ für großes $k$.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Verifikation der Kegel- und Spiralgleichung (exakt)}
+\label{subsec:verifikation}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Beide geometrischen Kernaussagen -- Kegelkonformität und Spiralkonformität
+-- gelten mit der $Q$-Darstellung exakt, nicht nur asymptotisch.
+
+\begin{satz}[Kegelkonformität]\label{satz:kegel}
+Die Helixpunkte $(r(k),\, z(k))$ liegen exakt auf dem Kegel
+$z = -\tfrac{3}{4} + \tfrac{\pi}{2}\,r$:
+\[
+  -\frac{3}{4} + \frac{\pi}{2}\cdot\frac{Q}{2\pi}
+  = -\frac{3}{4} + \frac{Q}{4}
+  = \frac{Q-3}{4}
+  = z(k). \qquad \square
+\]
+\end{satz}
+
+\begin{satz}[Spiralkonformität]\label{satz:spirale}
+Die Helixpunkte $(r(k),\, \theta(k))$ liegen exakt auf der
+archimedischen Spirale $r = \tfrac{6}{\pi^2}\,\theta$:
+\[
+  \frac{6}{\pi^2}\cdot\frac{\pi Q}{12}
+  = \frac{Q}{2\pi}
+  = r(k). \qquad \square
+\]
+\end{satz}
+
+\noindent
+In beiden Fällen verschwindet jede Approximation: die Identitäten sind
+algebraische Folgerungen aus der Struktur von $k(n)$ und gelten für
+alle $k$, nicht nur für $k \to \infty$.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{ODE-Charakterisierung der Höhenfunktion}
+\label{subsec:ode}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Die exakte Formel~\eqref{eq:n_von_k} besitzt eine natürliche
+Interpretation als Lösung einer Differentialgleichung.
+
+\begin{satz}[ODE der Höhenfunktion]\label{satz:ode}
+Die Höhenfunktion $z = z(k)$ ist die eindeutige Lösung des
+Anfangswertproblems
+\begin{equation}\label{eq:ode_hoehe}
+  \frac{dz}{dk} = \frac{6}{4z+3}, \qquad z\!\left(\tfrac{1}{6}\right) = 0.
+\end{equation}
+Die explizite Lösung lautet:
+\begin{equation}\label{eq:ode_loesung}
+  2z^2 + 3z + 1 = 6k,
+\end{equation}
+was nach Auflösung nach $z \geq 0$ exakt mit~\eqref{eq:n_von_k}
+übereinstimmt und nichts anderes als die Folgengleichung $k(z) = k$
+ist.
+\end{satz}
+
+\begin{proof}
+Trennung der Variablen: $(4z+3)\,dz = 6\,dk$,
+Integration: $2z^2 + 3z = 6k + C$.
+Anfangsbedingung $z(1/6) = 0$ ergibt $C = -1$,
+also~\eqref{eq:ode_loesung}.
+\end{proof}
+
+\begin{bemerkung}[Asymptotik der ODE]
+Die Steigung $dz/dk = 6/(4z+3) = 1/k'(z)$ ist der Kehrwert der
+Anwachsrate von $k(n)$. Für großes $z$ nähert sie sich
+$dz/dk \approx 3/(2z)$, woraus $z^2 \approx 3k$, also
+$z \approx \sqrt{3k}$ folgt -- exakt die asymptotische Näherung
+des vorigen Abschnitts. Die ODE macht damit sichtbar, warum die
+Näherung gut ist: sie erfasst das führende Glied des Wachstums
+korrekt.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Numerische Tabelle: Asymptotisch vs.\ exakt}
+\label{subsec:tabelle}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Tabelle~\ref{tab:helix_numerisch} vergleicht beide Methoden
+direkt. Der systematisch negative Fehler der Näherung (sie
+unterschätzt $n$ stets) und seine $O(n^{-1})$-Konvergenz
+sind gut zu erkennen.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\caption{Vergleich von asymptotischer Näherung ($n \approx \sqrt{3k}-\tfrac{3}{4}$)
+  und exakter Formel ($n = (\sqrt{48k+1}-3)/4$) für ausgewählte $n$.
+  Der Fehler ist stets negativ und konvergiert wie $O(n^{-1})$ gegen~$0$.}
+\begin{tabular}{crrrrrr}
+\toprule
+$n$ & $k(n)$ & $Q = 4n+3$ & $n_{\mathrm{exakt}}$ &
+  $n_{\mathrm{asympt.}}$ & Fehler & $\theta_n$ (rad) \\
+\midrule
+ 1 &   1 &   7 &  1{,}0000 &  0{,}9821 & $-$1{,}79\% &  1{,}8326 \\
+ 5 &  11 &  23 &  5{,}0000 &  4{,}9946 & $-$0{,}11\% &  6{,}0214 \\
+ 7 &  20 &  31 &  7{,}0000 &  6{,}9960 & $-$0{,}06\% &  8{,}1158 \\
+11 &  46 &  47 & 11{,}0000 & 10{,}9973 & $-$0{,}02\% & 12{,}3046 \\
+13 &  63 &  55 & 13{,}0000 & 12{,}9977 & $-$0{,}02\% & 14{,}3990 \\
+17 & 105 &  71 & 17{,}0000 & 16{,}9982 & $-$0{,}01\% & 18{,}5878 \\
+19 & 130 &  79 & 19{,}0000 & 18{,}9984 & $-$0{,}01\% & 20{,}6822 \\
+47 & 760 & 191 & 47{,}0000 & 46{,}9993 & $<$0{,}01\% & 50{,}0037 \\
+\bottomrule
+\end{tabular}
+\label{tab:helix_numerisch}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Vollständige exakte Helixparametrisierung}
+\label{subsec:helix_parametrisierung}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Das Ergebnis aller vorangegangenen Schritte lässt sich zu einer
+einzigen geschlossenen Formel zusammenfassen.
+
+\begin{satz}[Exakte Helixparametrisierung]\label{satz:helix}
+Sei $Q(k) = \sqrt{48k+1}$. Die Helix wird für
+$k \in \{k(n) : n \equiv 1,5 \pmod{6}\}$ exakt beschrieben durch:
+\begin{equation}\label{eq:helix_exakt}
+  \boxed{
+  \vec{p}(k)
+  = \begin{pmatrix}
+      \dfrac{Q(k)}{2\pi}\cos\!\Bigl(\dfrac{\pi\,Q(k)}{12}\Bigr)\\[10pt]
+      \dfrac{Q(k)}{2\pi}\sin\!\Bigl(\dfrac{\pi\,Q(k)}{12}\Bigr)\\[10pt]
+      \dfrac{Q(k)-3}{4}
+    \end{pmatrix},
+  \qquad Q(k) = \sqrt{48k+1}.
+  }
+\end{equation}
+Alle drei Koordinaten sind exakte Funktionen des einzigen Parameters $k$.
+\end{satz}
+
+\begin{bemerkung}[Drei Invarianten -- ein Ursprung]
+Die Parametrisierung~\eqref{eq:helix_exakt} fasst drei gleichzeitig
+gültige exakte Invarianten zusammen, die alle aus derselben Grundstruktur
+$Q(k)$ folgen:
+\begin{enumerate}
+  \item \textbf{Arithmetische Invariante}:
+        $(4n+3)^2 = 48\,k(n)+1$ \quad (Satz~\ref{satz:fundamental}),
+  \item \textbf{Kegelinvariante}:
+        $z + \tfrac{3}{4} = \tfrac{\pi}{2}\,r$ \quad (Satz~\ref{satz:kegel}),
+  \item \textbf{Spiralinvariante}:
+        $r = \tfrac{6}{\pi^2}\,\theta$ \quad (Satz~\ref{satz:spirale}).
+\end{enumerate}
+Die Helix ist damit dreifach gesetzmäßig -- und alle drei Gesetze
+sind algebraische Konsequenzen der \emph{quadratischen Folge $k(n)$} allein.
+\end{bemerkung}
+
+\begin{tcolorbox}[
+  title={Zusammenfassung: Beide Herleitungswege im Überblick},
+  colback=blue!3,
+  colframe=blue!40!black,
+  enhanced,
+  breakable
+]
+Die Winkelformel $\theta_n = \tfrac{\pi}{3}n + \tfrac{\pi}{4}$
+lässt sich auf zwei grundsätzlich verschiedenen Wegen herleiten,
+die sich gegenseitig ergänzen:
+
+\medskip
+\textbf{Weg~1 (asymptotisch, allgemein anwendbar):}
+\[
+  \theta_{k(n)} = \frac{\pi}{\sqrt{3}}\sqrt{k(n)}
+  \;\xrightarrow{\;\text{Taylor}\;}\;
+  \frac{\pi n}{3} + \frac{\pi}{4} + O\!\left(\frac{1}{n}\right).
+\]
+Funktioniert für beliebige quadratische $p(n)$. Fehler ist $O(1/n)$.
+
+\medskip
+\textbf{Weg~2 (exakt, spezifisch für $k(n)$):}
+\[
+  (4n+3)^2 = 48\,k(n)+1
+  \;\implies\;
+  Q(k(n)) = 4n+3
+  \;\implies\;
+  \theta = \frac{\pi Q}{12} = \frac{\pi n}{3} + \frac{\pi}{4}.
+\]
+Kein Fehler. Setzt voraus, dass $48k(n)+1$ ein vollständiges Quadrat ist.
+
+\medskip
+Die vier äquivalenten Ausdrucksformen der Höhenfunktion:
+\begin{align*}
+  \text{(algebraisch)} &\quad (4n+3)^2 = 48\,k(n)+1, \\[3pt]
+  \text{(analytisch)}  &\quad n(k) = \tfrac{1}{4}\!\left(\sqrt{48k+1}-3\right), \\[3pt]
+  \text{(differentiell)} &\quad (4z+3)\,\tfrac{dz}{dk} = 6, \quad
+                              z\!\left(\tfrac{1}{6}\right)=0, \\[3pt]
+  \text{(geometrisch)} &\quad z + \tfrac{3}{4} = \tfrac{\pi}{2}\,r
+                              = \tfrac{\pi^2}{12}\,\theta.
+\end{align*}
+Alle vier sind exakt äquivalent. Zusammen zeigen sie: die
+quadratische Folge $k(n) = \tfrac{1}{6}(2n^2+3n+1)$ trägt die
+vollständige geometrische Helixinformation in sich -- codiert
+durch $Q(k) = \sqrt{48k+1}$.
+\end{tcolorbox}

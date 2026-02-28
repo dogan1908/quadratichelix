@@ -1,0 +1,320 @@
+\chapter{Bogenlänge der ebenen Archimedischen Spirale: Zwei Methoden}
+\label{sec:bogenlaenge_spirale}
+
+In diesem Kapitel wird die Bogenlänge der archimedischen Spirale
+$r(\theta) = \frac{6}{\pi^2}\,\theta$ auf zwei vollständig verschiedenen Wegen
+berechnet und die Resultate numerisch verglichen. Dies dient einerseits der
+gegenseitigen Verifikation, andererseits der konzeptionellen Klärung, wie die
+$\theta$-Parametrisierung und die $p$-Parametrisierung miteinander
+zusammenhängen. In den numerischen Tabellen wird durchgängig der
+Dezimalpunkt verwendet.
+
+Die betrachteten Intervalle sind die Minor-Schritte zwischen den
+ganzzahligen Indizes $n \equiv 1, 5 \pmod 6$:
+\[
+(n_1, n_2) \in
+\{(5,7),\;(11,13),\;(17,19),\;(23,25),\;(29,31),\;(35,37),\;(41,43)\}.
+\]
+Jeweils entspricht $n_1 \equiv 5 \pmod 6$ und $n_2 \equiv 1 \pmod 6$, also
+handelt es sich stets um Minor-Schritte mit $\Delta n = 2$.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Methode A: Direkte Berechnung über die geschlossene Bogenlängenformel}
+\label{sec:methode_A}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Herleitung der Formel}
+
+Für eine Kurve in Polarkoordinaten $r = r(\theta)$ lautet das
+Bogenlängenelement
+\[
+ds = \sqrt{r(\theta)^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta.
+\]
+Mit $r(\theta) = a\theta$ und $\frac{dr}{d\theta} = a$ (wobei $a = \frac{6}{\pi^2}$) ergibt sich:
+\[
+ds = \sqrt{a^2\theta^2 + a^2}\,d\theta = a\sqrt{\theta^2 + 1}\,d\theta.
+\]
+
+Das Bogenlängenintegral zwischen zwei Winkeln $\theta_1$ und $\theta_2$ lautet damit:
+\[
+L_A(\theta_1, \theta_2)
+= a\int_{\theta_1}^{\theta_2}\sqrt{\theta^2 + 1}\,d\theta.
+\]
+
+Dieses Integral besitzt eine geschlossene Form. Mit der Standardformel
+\[
+\int \sqrt{u^2+1}\,du
+= \frac{1}{2}\Bigl[u\sqrt{u^2+1} + \operatorname{arcsinh}(u)\Bigr] + C
+\]
+ergibt sich die Stammfunktion $F(\theta) = \frac{a}{2}\bigl[\theta\sqrt{\theta^2+1}
++ \operatorname{arcsinh}(\theta)\bigr]$ und damit die exakte, geschlossene Bogenlänge:
+
+\begin{satz}[Bogenlänge der archimedischen Spirale, geschlossene Form]
+\label{satz:bogenlaenge_geschlossen}
+Für $r(\theta) = a\theta$ mit $a = \frac{6}{\pi^2}$ gilt:
+\begin{equation}
+\boxed{
+L_A(\theta_1, \theta_2)
+= \frac{a}{2}\Bigl[\theta\sqrt{\theta^2+1} + \operatorname{arcsinh}(\theta)\Bigr]_{\theta_1}^{\theta_2}.
+}
+\end{equation}
+\end{satz}
+
+\subsection{Zuordnung der Winkelwerte zu den Indizes}
+
+Die Winkelwerte $\theta_n$ an den ganzzahligen Punkten der Helix sind
+\[
+\theta_n = \frac{\pi}{3}\,n + \frac{\pi}{4} = \frac{(4n+3)\pi}{12}.
+\]
+Als exakte Brüche von $\pi$:
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n_1$ & $\theta_{n_1} = \frac{(4n_1+3)\pi}{12}$ & $n_2$ & $\theta_{n_2} = \frac{(4n_2+3)\pi}{12}$ & $\Delta\theta = \frac{2\pi}{3}$ \\
+\midrule
+ 5 & $\frac{23\pi}{12}$ &  7 & $\frac{31\pi}{12}$ & $\frac{8\pi}{12} = \frac{2\pi}{3}$ \\
+11 & $\frac{47\pi}{12}$ & 13 & $\frac{55\pi}{12}$ & $\frac{2\pi}{3}$ \\
+17 & $\frac{71\pi}{12}$ & 19 & $\frac{79\pi}{12}$ & $\frac{2\pi}{3}$ \\
+23 & $\frac{95\pi}{12}$ & 25 & $\frac{103\pi}{12}$ & $\frac{2\pi}{3}$ \\
+29 & $\frac{119\pi}{12}$ & 31 & $\frac{127\pi}{12}$ & $\frac{2\pi}{3}$ \\
+35 & $\frac{143\pi}{12}$ & 37 & $\frac{151\pi}{12}$ & $\frac{2\pi}{3}$ \\
+41 & $\frac{167\pi}{12}$ & 43 & $\frac{175\pi}{12}$ & $\frac{2\pi}{3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{bemerkung}[Konstanter Winkelabstand]
+Alle Minor-Schritte (d.h. $\Delta n = 2$) erzeugen denselben Winkelabstand
+$\Delta\theta = \frac{2\pi}{3}$, da
+\[
+  \theta_{n+2} - \theta_n
+  = \frac{\pi}{3}(n+2) + \frac{\pi}{4} - \frac{\pi}{3}n - \frac{\pi}{4}
+  = \frac{2\pi}{3}.
+\]
+Die Spirale durchläuft pro Minor-Schritt genau $\frac{1}{3}$ einer vollen
+Umdrehung. Der Winkelabstand ist somit für alle betrachteten Intervalle identisch;
+die Bogenlänge wächst dennoch monoton, da bei gleichem $\Delta\theta$ der
+Bogen auf einem größeren Radius länger ist.
+\end{bemerkung}
+
+\subsection{Numerische Ergebnisse Methode A}
+
+\begin{table}[H]
+\centering
+\caption{Bogenlänge Methode~A: geschlossene Formel
+  $L_A = \frac{a}{2}[\theta\sqrt{\theta^2+1}+\operatorname{arcsinh}(\theta)]_{\theta_1}^{\theta_2}$
+  mit $a = 6/\pi^2$.}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccccc}
+\toprule
+$(n_1, n_2)$ & $\theta_1$ (num.) & $\theta_2$ (num.) & $L_A$ \\
+\midrule
+$( 5,  7)$ & 6.02138592 &  8.11578102 &  9.09026487 \\
+$(11, 13)$ & 12.30457123 & 14.39896633 & 17.04771118 \\
+$(17, 19)$ & 18.58775653 & 20.68215164 & 25.03243246 \\
+$(23, 25)$ & 24.87094184 & 26.96533694 & 33.02456693 \\
+$(29, 31)$ & 31.15412715 & 33.24852225 & 41.01977219 \\
+$(35, 37)$ & 37.43731245 & 39.53170755 & 49.01654352 \\
+$(41, 43)$ & 43.72049776 & 45.81489286 & 57.01422134 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Wachstumsrate der Bogenlänge]
+Die Bogenlängen wachsen näherungsweise proportional zum mittleren $\theta$-Wert.
+Für große $\theta$ dominiert in $\sqrt{\theta^2+1} \approx \theta$ der lineare
+Term, sodass
+\[
+  L_A \approx a\int_{\theta_1}^{\theta_2}\theta\,d\theta
+  = \frac{a}{2}(\theta_2^2 - \theta_1^2)
+  = \frac{a}{2}(\theta_2+\theta_1)\Delta\theta.
+\]
+Mit $\Delta\theta = \frac{2\pi}{3}$ und zunehmendem $\bar\theta = \frac{\theta_1+\theta_2}{2}$
+ergibt sich ein lineares Wachstum in $\bar\theta$. Die Differenz zweier
+aufeinanderfolgender Bogenlängen beträgt daher näherungsweise
+$a \cdot 6\pi \cdot \frac{2\pi}{3} = a \cdot 4\pi^2 \approx 8.0$ pro
+Periode der Indizes (von $n$ zu $n+6$). Numerisch: $25.032 - 17.048 = 7.985$,
+$33.025 - 25.032 = 7.993$ usw.\ -- diese Konvergenz belegt die Asymptotik.
+\end{bemerkung}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Methode B: Bogenlänge über die p-Parametrisierung}
+\label{sec:methode_B}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Herleitung des Integrals}
+
+In Kapitel~\ref{sec:bogenlaenge} wurde das Bogenlängenintegral in der
+$p$-Parametrisierung hergeleitet. Da $r(p) = \frac{6}{\pi\sqrt{3}}\sqrt{p}$ und
+$\theta(p) = \frac{\pi}{\sqrt{3}}\sqrt{p}$, ergibt die Berechnung des
+Bogenlängenelements:
+\[
+\left(\frac{dr}{dp}\right)^2 = \frac{3}{\pi^2 p},
+\qquad
+r^2\!\left(\frac{d\theta}{dp}\right)^2 = 1,
+\]
+und damit:
+\begin{equation}
+\label{eq:bogenlaenge_p}
+L_B(p_1, p_2)
+= \int_{p_1}^{p_2}
+  \frac{1}{\pi}\sqrt{\frac{3}{p} + \pi^2}\,dp.
+\end{equation}
+
+Die Punkte in der $p$-Parametrisierung entsprechen den Funktionswerten $p = k(n)$:
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n_1$ & $p_1 = k(n_1)$ & $n_2$ & $p_2 = k(n_2)$ & $\Delta p = p_2 - p_1$ \\
+\midrule
+ 5 & 11  &  7 & 20  & 9  \\
+11 & 46  & 13 & 63  & 17 \\
+17 & 105 & 19 & 130 & 25 \\
+23 & 188 & 25 & 221 & 33 \\
+29 & 295 & 31 & 336 & 41 \\
+35 & 426 & 37 & 475 & 49 \\
+41 & 581 & 43 & 638 & 57 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{bemerkung}[Wachstum der $\Delta p$-Werte]
+Die Werte $\Delta p = p_2 - p_1$ sind genau die Minor-Schritte der
+Differenzenfolge:
+\[
+\Delta p_m = \Delta_{\mathrm{Minor}}(m) = 8m + 1, \qquad m = 1, 2, 3, \ldots
+\]
+Für $m=1$: $\Delta p = 9$, für $m=2$: $\Delta p = 17$, und so weiter.
+Die Funktionswerte $p$ wachsen dabei quadratisch in $n$, während $\Delta p$
+nur linear wächst. Dies führt dazu, dass für große $p$ der Quotient
+$\Delta p / p$ gegen Null geht -- der Integrand $\frac{3}{p}$ wird dann
+vernachlässigbar gegenüber $\pi^2$, und das Integral nähert sich dem
+euklidischen Wert $\Delta p$.
+\end{bemerkung}
+
+\subsection{Numerische Ergebnisse Methode B}
+
+\begin{table}[H]
+\centering
+\caption{Bogenlänge Methode~B: numerisches Integral
+  $L_B = \int_{p_1}^{p_2} \frac{1}{\pi}\sqrt{\frac{3}{p}+\pi^2}\,dp$.}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cccccc}
+\toprule
+$(n_1, n_2)$ & $p_1 = k(n_1)$ & $p_2 = k(n_2)$ & $\Delta p$ & $L_B$ \\
+\midrule
+$( 5,  7)$ &  11 &  20 &  9 &  9.09039285 \\
+$(11, 13)$ &  46 &  63 & 17 & 17.04772970 \\
+$(17, 19)$ & 105 & 130 & 25 & 25.03243825 \\
+$(23, 25)$ & 188 & 221 & 33 & 33.02456944 \\
+$(29, 31)$ & 295 & 336 & 41 & 41.01977350 \\
+$(35, 37)$ & 426 & 475 & 49 & 49.01654429 \\
+$(41, 43)$ & 581 & 638 & 57 & 57.01422182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Direkter Vergleich: Methode A vs. Methode B}
+\label{sec:methoden_vergleich}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+\centering
+\caption{Vergleich der Bogenlängen: Methode~A (geschlossene $\theta$-Formel)
+  vs.\ Methode~B ($p$-Integral). Die Abweichung $\delta = (L_B - L_A)/L_A$
+  ist stets positiv und nimmt monoton gegen Null ab.}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cccccc}
+\toprule
+$(n_1, n_2)$ & $L_A$ & $L_B$ & $L_B - L_A$ & $\delta$ (\%) \\
+\midrule
+$( 5,  7)$ &  9.09026487 &  9.09039285 & +0.00012798 & +0.00141 \\
+$(11, 13)$ & 17.04771118 & 17.04772970 & +0.00001852 & +0.00011 \\
+$(17, 19)$ & 25.03243246 & 25.03243825 & +0.00000579 & +0.00002 \\
+$(23, 25)$ & 33.02456693 & 33.02456944 & +0.00000251 & +0.00001 \\
+$(29, 31)$ & 41.01977219 & 41.01977350 & +0.00000131 & +0.00000 \\
+$(35, 37)$ & 49.01654352 & 49.01654429 & +0.00000077 & +0.00000 \\
+$(41, 43)$ & 57.01422134 & 57.01422182 & +0.00000048 & +0.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Übereinstimmung der Methoden]
+\label{prop:methoden_uebereinstimmung}
+Die beiden Berechnungsmethoden liefern numerisch nahezu identische Ergebnisse.
+Die relative Abweichung $\delta = (L_B - L_A)/L_A$ ist stets positiv und konvergiert
+monoton gegen Null:
+\[
+\delta(5 \to 7) = 0.00141\,\%,\quad
+\delta(11 \to 13) = 0.00011\,\%,\quad
+\delta(41 \to 43) < 0.000005\,\%.
+\]
+\end{proposition}
+
+\begin{proof}[Erklärung der kleinen positiven Abweichung]
+Die Abweichung rührt aus der Tatsache, dass die $p$-Parametrisierung nur
+\emph{asymptotisch} bogenlängentreu ist: Die Umkehrung $p = L(\theta)$ gilt exakt
+für große $\theta$, nicht für kleine. Für das erste Intervall ($p_1 = 11$,
+$p_2 = 20$) ist der Korrekturbetrag noch messbar; ab $p \gtrsim 100$ ist er
+für alle praktischen Zwecke vernachlässigbar.
+
+Analytisch kann man dies so einordnen: Das Bogenlängenelement in der
+$p$-Parametrisierung ist (wie in Kapitel~\ref{sec:bogenlaenge} hergeleitet)
+\[
+ds = \frac{1}{\pi}\sqrt{\frac{3}{p}+\pi^2}\,dp
+   = \sqrt{1 + \frac{3}{\pi^2 p}}\,dp,
+\]
+was zeigt, dass die Geschwindigkeit für $p \to \infty$ gegen $1$ konvergiert.
+Der Term $\frac{3}{\pi^2 p}$ liefert die positive Restabweichung; er ist für
+$p_1 = 11$ noch $\approx 0.028$, für $p_1 = 581$ dagegen nur $\approx 0.0005$.
+\end{proof}
+
+\subsection{Warum die Äquidistanzparametrisierung funktioniert}
+
+Die zentrale konzeptionelle Aussage dieses Vergleichs ist, dass die
+ganzzahligen Werte $p = k(n)$ der quadratischen Folge bereits eine sehr gute
+Näherung der Bogenlängenwerte der archimedischen Spirale darstellen. Konkret:
+Der Schritt $\Delta p = p_2 - p_1 = \Delta_{\mathrm{Minor}}(m)$ ist numerisch
+fast gleich der Bogenlänge $L_A$ des entsprechenden Spiralbogens:
+
+\begin{table}[H]
+\centering
+\caption{Vergleich $\Delta p$ (arithmetischer Schritt) vs.\  $L_A$ (Bogenlänge).
+  Das Verhältnis $L_A / \Delta p$ konvergiert gegen~1.}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cccccc}
+\toprule
+$(n_1, n_2)$ & $\Delta p$ & $L_A$ & $L_A / \Delta p$ & Abweichung \\
+\midrule
+$( 5,  7)$ &  9 &  9.09026 & 1.01003 & $+1.00\,\%$ \\
+$(11, 13)$ & 17 & 17.04771 & 1.00280 & $+0.28\,\%$ \\
+$(17, 19)$ & 25 & 25.03243 & 1.00130 & $+0.13\,\%$ \\
+$(23, 25)$ & 33 & 33.02457 & 1.00074 & $+0.07\,\%$ \\
+$(29, 31)$ & 41 & 41.01977 & 1.00048 & $+0.05\,\%$ \\
+$(35, 37)$ & 49 & 49.01654 & 1.00034 & $+0.03\,\%$ \\
+$(41, 43)$ & 57 & 57.01422 & 1.00025 & $+0.02\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Geometrische Bedeutung]
+Diese Tabelle ist das numerische Herzstück der gesamten Konstruktion: Sie zeigt,
+dass die arithmetischen Schritte $\Delta p = 8m+1$ der Minor-Differenzenfolge
+nicht nur ganze Zahlen sind, sondern auch zunehmend genaue Näherungen der
+Bogenlängen des entsprechenden Spiralbogens. Für $m \to \infty$ gilt
+$L_A / \Delta p \to 1$ -- die diskrete arithmetische Struktur der Folge $k(n)$
+und die kontinuierliche Geometrie der archimedischen Spirale verschmelzen
+asymptotisch zu einer einzigen Beschreibung.
+
+Anders formuliert: Die Konstruktion gelingt deshalb so elegant, weil die
+Funktionswerte $k(n)$ nicht nur ganzzahlig sind und die richtige Spiralkonstante
+erzwingen, sondern weil sie gleichzeitig approximative Bogenlängenparameter der
+entstehenden Spirale sind. Dies ist eine direkte Konsequenz
+der asymptotischen Bogenlängenformel $L(\theta) \sim \frac{a}{2}\theta^2$ und
+der Wahl $p = k(n) \sim \frac{a}{2}\theta_n^2$.
+\end{bemerkung}

@@ -1,0 +1,208 @@
+\chapter{Die Kegelform als 3D-Hülle der Spirale}\label{sec:kegel}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\textwidth]{bilder/Helix_3d}
+  \caption{Die Kegelhelix: Die rote Spiralkurve windet sich auf dem blauen
+    Kegelmantel $z = -\tfrac{3}{4} + \tfrac{\pi}{2}\,r$ nach oben. Die
+    orangen Punkte markieren die ganzzahligen Werte $k(n)$ bei
+    $n \equiv 1 \pmod{6}$, die grünen Punkte die Werte bei
+    $n \equiv 5 \pmod{6}$. Der Apex des Kegels liegt bei
+    $P_0 = (0,\,0,\,-\tfrac{3}{4})$; das
+    helle Dreieck im Vordergrund zeigt den radialen Schnitt und verdeutlicht
+    die konstante Steigung $\Delta z / \Delta r = \pi/2$ der Mantellinie.}
+  \label{fig:kegelhelix_main}
+\end{figure}
+
+\section{Vom 2D-Modell zur Kegelform}
+
+Die zuvor untersuchte Spirale besitzt eine ausgeprägte arithmetische Struktur:
+Die Punkte $P_n$ liegen auf Radien, deren Abstände durch die quadratische Folge
+\[
+k(n) = \frac{2n^2 + 3n + 1}{6}
+\]
+bestimmt werden. Besonders hervorgehoben sind die Werte
+\[
+n \equiv 1,5 \pmod{6},
+\]
+für die die Mittelwerte $k(n)$ ganzzahlig sind. Diese beiden Klassen bilden ein
+alternierendes Strahlensystem, das sich alle sechs Schritte wiederholt.
+
+Die Beobachtung, dass diese Strahlen in der Ebene eine regelmäßige Struktur
+aufweisen, führt natürlich zur Frage, ob es eine dreidimensionale Form gibt,
+die diese Struktur geometrisch bündelt. Die Antwort ist ein Kegel: Er bildet
+eine Hülle, in der die alternierenden Strahlen als Geraden im Mantel erscheinen
+und die Spirale selbst als räumliche Kurve auf diesem Mantel interpretiert
+werden kann.
+
+\section{3D-Form als Rotationskegel}
+
+Die dreidimensionale Struktur entsteht aus einem geometrisch eindeutigen
+Prozess. Ausgangspunkt ist die zweidimensionale Termkurve
+\[
+r = r(p), \qquad \varphi = \varphi(p),
+\]
+deren Verlauf wir entlang der vertikalen Achse schneiden. Wird dieser
+Kurvenabschnitt senkrecht zur Ebene gestellt und anschließend entlang seiner
+Länge spiralförmig um die $z$-Achse aufgerollt, so entsteht eine
+dreidimensionale Fläche, deren Mantellinie eine Gerade ist -- ein
+\emph{Rotationskegel}.
+
+Dies lässt sich wie folgt begründen:
+
+\begin{itemize}
+  \item Die Radialabstände der Folge sind konstant:
+  \[
+  \Delta r = \frac{12}{\pi}.
+  \]
+  Eine Fläche, auf der gleiche radiale Abstände entlang einer festen Richtung
+  liegen, ist notwendigerweise ein Kegelmantel.
+
+  \item Die Folge besitzt eine periodische Struktur mit
+  \[
+  \Delta n = 6.
+  \]
+  Diese Periodizität wird beim Aufrollen in eine konstante Steigung entlang der
+  Höhe übersetzt.
+
+  \item Beim Aufrollen einer ebenen Kurve mit festem Radialzuwachs entsteht
+  eine Fläche, deren Mantellinie eine Gerade ist. Dies ist genau die definierende
+  Eigenschaft eines Kegels.
+\end{itemize}
+
+Damit ist die dreidimensionale Form eine direkte geometrische Konsequenz des Aufrollens der 2D-Kurve. Die Spirale, die sich auf dieser Fläche ergibt, ist daher eine \emph{Kegelhelix}, und der Kegel
+selbst ist die natürliche Hülle der ursprünglichen zweidimensionalen Struktur.
+
+\section{Radialstruktur und 6er-Periodizität}
+
+Zwischen zwei Strahlen derselben Klasse (also zwei Werten $n$ mit
+$n \equiv 1 \pmod{6}$ oder zwei Werten mit $n \equiv 5 \pmod{6}$) liegt stets
+\[
+\Delta n = 6.
+\]
+
+Der zugehörige radiale Abstand der Spirale beträgt
+\[
+\Delta r = \frac{12}{\pi}.
+\]
+
+Diese beiden Werte sind die Grundlage der Kegelgeometrie: Sie bestimmen die
+Steigung des Kegels und damit seine Öffnung.
+
+\section{Herleitung der Kegelsteigung}
+
+Wir betrachten den Schnitt des Kegels mit einer Ebene durch die Rotationsachse.
+Darin entsteht ein rechtwinkliges Dreieck mit
+\[
+\text{horizontaler Kathete: } \Delta r = \frac{12}{\pi}, \qquad
+\text{vertikaler Kathete: } \Delta z = 6.
+\]
+
+Die Steigung des Kegels ergibt sich aus dem Verhältnis
+\[
+\frac{\Delta z}{\Delta r}
+= \frac{6}{12/\pi}
+= \frac{\pi}{2}.
+\]
+
+Damit besitzt die Mantellinie des Kegels im $(r,z)$-Schnitt die Gleichung
+\[
+z = \frac{\pi}{2}\,r + b.
+\]
+
+\section{Der Vertex der quadratischen Folge als Kegelursprung}
+
+Die Konstante $b$ folgt direkt aus der Struktur der quadratischen Folge.  
+Der Vertex der Parabel
+\[
+k(n) = \frac{2n^2 + 3n + 1}{6}
+\]
+liegt bei
+\[
+n_0 = -\frac{3}{4}.
+\]
+
+Dieser Wert markiert den natürlichen Ursprung der Konstruktion: Er ist der
+Punkt minimaler Steigung der Folge und damit der geometrische Startpunkt der
+Kegelprojektion.
+
+Wir identifizieren
+\[
+z_0 = n_0 = -\frac{3}{4}, \qquad r_0 = 0.
+\]
+
+Der Punkt $(0,-\tfrac{3}{4})$ muss daher auf dem Kegel liegen. Einsetzen in die
+Kegelgleichung liefert
+\[
+-\frac{3}{4} = \frac{\pi}{2}\cdot 0 + b,
+\]
+also
+\[
+b = -\frac{3}{4}.
+\]
+
+Damit ergibt sich die endgültige Kegelgleichung:
+\[
+\boxed{
+z = -\frac{3}{4} + \frac{\pi}{2}\,r
+}
+\]
+
+\section{Kegelmantel und Mantellinie}
+
+Der Kegelmantel ist die Menge aller Punkte $(r,\varphi,z)$, die die lineare
+Beziehung zwischen Radius und Höhe erfüllen:
+\[
+z(r) = -\frac{3}{4} + \frac{\pi}{2}\,r.
+\]
+
+Jede Gerade im Mantel entspricht einer festen Winkelrichtung $\varphi$.  
+Die alternierenden Strahlen der Folge liegen exakt auf solchen Mantellinien.  
+Ihre 6er-Periodizität wird durch die konstante Steigung des Kegels kodiert.
+
+\section{Nachweis: Die Kegelhelix liegt vollständig auf dem Kegelmantel}
+
+\begin{satz}[Helix liegt auf dem Kegel]
+\label{satz:helixaufkegel}
+Die in Kapitel~\ref{sec:helix} definierte Kegelhelix
+\[
+\gamma(\theta)
+= \Bigl(\tfrac{6}{\pi^2}\theta\cos\theta,\;
+        \tfrac{6}{\pi^2}\theta\sin\theta,\;
+        -\tfrac{3}{4}+\tfrac{3}{\pi}\theta\Bigr)
+\]
+liegt für alle $\theta \geq 0$ vollständig auf dem Kegelmantel
+$z = -\tfrac{3}{4} + \tfrac{\pi}{2}\,r$.
+\end{satz}
+
+\begin{proof}
+Wir müssen zeigen, dass die $z$-Koordinate der Helix gleich
+$-\tfrac{3}{4} + \tfrac{\pi}{2}\,r(\theta)$ ist. Es gilt:
+\[
+  r(\theta) = \frac{6}{\pi^2}\,\theta,
+\]
+also
+\[
+  -\frac{3}{4} + \frac{\pi}{2}\,r(\theta)
+  = -\frac{3}{4} + \frac{\pi}{2}\cdot\frac{6}{\pi^2}\,\theta
+  = -\frac{3}{4} + \frac{3}{\pi}\,\theta
+  = z(\theta). \qedhere
+\]
+\end{proof}
+
+\begin{bemerkung}
+Die Gleichheit $\frac{\pi}{2}\cdot\frac{6}{\pi^2} = \frac{3}{\pi}$ ist der
+algebraische Kern des gesamten 3D-Modells: Die Kegelsteigung $\frac{\pi}{2}$
+und der Spiralparameter $a = \frac{6}{\pi^2}$ sind exakt so aufeinander
+abgestimmt, dass die Höhenfunktion $z = \frac{3}{\pi}\theta$ entsteht.
+Dieser Zusammenhang folgt aus der Wahl $\Delta z = 6$ und
+$\Delta r = \frac{12}{\pi}$, denn
+\[
+  \frac{\Delta z}{\Delta r} = \frac{6}{12/\pi} = \frac{\pi}{2}
+  \qquad\text{und}\qquad
+  \frac{\pi}{2}\cdot a = \frac{\pi}{2}\cdot\frac{6}{\pi^2} = \frac{3}{\pi}.
+\]
+In Kapitel~\ref{sec:visualisierung} wird diese Kegelkonformität über die
+universelle Größe $Q(k) = \sqrt{48k+1}$ rein algebraisch verifiziert
+(Satz~\ref{satz:kegel}).
+\end{bemerkung}

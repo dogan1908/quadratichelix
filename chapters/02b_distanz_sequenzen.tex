@@ -1,0 +1,202 @@
+\chapter{Euklidische Distanz-Sequenzen}
+\label{sec:distanz_sequenzen}
+
+Die euklidischen Abstände zwischen aufeinanderfolgenden ganzzahligen Punkten
+$(n_i,\, k(n_i))$ auf der Kurve $k(n) = \frac{1}{6}(2n^2+3n+1)$ lassen sich
+durch geschlossene Formeln vollständig beschreiben. Da $\Delta n$ zwischen
+$2$ (Twin-Zone) und $4$ (Gap-Zone) alterniert, entstehen zwei Teilsequenzen
+mit expliziten Ausdrücken in der Periodenindex~$m$.
+
+%─────────────────────────────────────────────────────────────────────────────
+\subsection{Twin-Zone-Distanzsequenz (\texorpdfstring{$\Delta n = 2$}{Δn=2})}
+%─────────────────────────────────────────────────────────────────────────────
+
+\begin{satz}[Geschlossene Formel für Twin-Distanzen]
+\label{satz:twin_distanz}
+Die euklidische Distanz zwischen dem $m$-ten Twin-Paar
+$(n_1, n_2) = (6m-1,\ 6m+1)$ beträgt:
+\begin{equation}
+  \boxed{
+  d_{\mathrm{Twin}}(m)
+  = \sqrt{4 + (8m+1)^2}
+  = \sqrt{64m^2 + 16m + 5}.
+  }
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Es gilt $\Delta n = 2$ und $\Delta k = k(6m+1)-k(6m-1) = 8m+1$
+(Minor-Step aus Satz~\ref{satz:minor_major_formeln}). Damit:
+\[
+  d^2 = (\Delta n)^2 + (\Delta k)^2
+      = 4 + (8m+1)^2
+      = 64m^2+16m+5.
+\]
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Twin-Zone-Distanzen $d_{\mathrm{Twin}}(m) = \sqrt{4+(8m+1)^2}$.}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccccc}
+\toprule
+$m$ & Paar $(n_1, n_2)$ & $\Delta k = 8m+1$ & $d^2$ & $d_{\mathrm{Twin}}(m)$ \\
+\midrule
+1 & $( 5,  7)$ &  9 &   85 & $\sqrt{85}$   \\
+2 & $(11, 13)$ & 17 &  293 & $\sqrt{293}$  \\
+3 & $(17, 19)$ & 25 &  629 & $\sqrt{629}$  \\
+4 & $(23, 25)$ & 33 & 1093 & $\sqrt{1093}$ \\
+5 & $(29, 31)$ & 41 & 1685 & $\sqrt{1685}$ \\
+6 & $(35, 37)$ & 49 & 2405 & $\sqrt{2405}$ \\
+7 & $(41, 43)$ & 57 & 3253 & $\sqrt{3253}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%─────────────────────────────────────────────────────────────────────────────
+\subsection{Gap-Zone-Distanzsequenz (\texorpdfstring{$\Delta n = 4$}{Δn=4})}
+%─────────────────────────────────────────────────────────────────────────────
+
+\begin{satz}[Geschlossene Formel für Gap-Distanzen]
+\label{satz:gap_distanz}
+Die euklidische Distanz zwischen dem $m$-ten Gap-Paar
+$(n_1, n_2) = (6m-5,\ 6m-1)$ beträgt:
+\begin{equation}
+  \boxed{
+  d_{\mathrm{Gap}}(m)
+  = \sqrt{16 + (16m-6)^2}
+  = 2\sqrt{64m^2 - 48m + 13}.
+  }
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Es gilt $\Delta n = 4$ und $\Delta k = k(6m-1)-k(6m-5) = 16m-6$
+(Major-Step aus Satz~\ref{satz:minor_major_formeln}). Damit:
+\[
+  d^2 = 16 + (16m-6)^2
+      = 16 + 256m^2-192m+36
+      = 4(64m^2-48m+13).
+\]
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Gap-Zone-Distanzen $d_{\mathrm{Gap}}(m) = 2\sqrt{64m^2-48m+13}$.}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccccc}
+\toprule
+$m$ & Paar $(n_1, n_2)$ & $\Delta k = 16m-6$ & $d^2$ & $d_{\mathrm{Gap}}(m)$ \\
+\midrule
+1 & $( 1,  5)$ & 10 &   116 & $\sqrt{116}$  \\
+2 & $( 7, 11)$ & 26 &   692 & $\sqrt{692}$  \\
+3 & $(13, 17)$ & 42 &  1780 & $\sqrt{1780}$ \\
+4 & $(19, 23)$ & 58 &  3380 & $\sqrt{3380}$ \\
+5 & $(25, 29)$ & 74 &  5492 & $\sqrt{5492}$ \\
+6 & $(31, 35)$ & 90 &  8116 & $\sqrt{8116}$ \\
+7 & $(37, 41)$ & 106 & 11252 & $\sqrt{11252}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%─────────────────────────────────────────────────────────────────────────────
+\subsection{Vollständige Distanzsequenz in einem laufenden Index}
+%─────────────────────────────────────────────────────────────────────────────
+
+Werden beide Zonen in der natürlichen Reihenfolge der Indizes
+zusammengeführt und mit dem laufenden Index $x = 1, 2, 3, \ldots$ versehen,
+ergibt sich folgende einheitliche Darstellung in $x$:
+
+\begin{satz}[Distanzsequenz in Gesamtindex $x$]
+\label{satz:distanz_gesamtindex}
+Mit dem Gesamtindex $x = 1, 2, 3, \ldots$ (Gap bei ungeradem, Twin bei
+geradem $x$) gilt:
+\begin{equation}
+  d^2(x) =
+  \begin{cases}
+    64x^2 + 32x + 20 & x \text{ ungerade (Gap-Zone)}, \\[4pt]
+    16x^2 + 8x + 5   & x \text{ gerade (Twin-Zone)}.
+  \end{cases}
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Sei $m = \lceil x/2 \rceil$. Für ungerades $x = 2m-1$:
+\[
+  64x^2+32x+20
+  = 64(2m-1)^2+32(2m-1)+20
+  = 256m^2-192m+52
+  = d_{\mathrm{Gap}}^2(m). \;\checkmark
+\]
+Für gerades $x = 2m$:
+\[
+  16x^2+8x+5
+  = 16(2m)^2+8(2m)+5
+  = 64m^2+16m+5
+  = d_{\mathrm{Twin}}^2(m). \;\checkmark
+\]
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Vollständige Distanzsequenz, alternierend Gap und Twin.
+  Der Vorläuferwert $\sqrt{5}$ (Index $x=0$) entspricht der Distanz
+  vom Nullstellenpunkt $(-1,\,0)$ zum ersten ganzzahligen Punkt $(1,\,1)$,
+  da $k(-1) = 0$.}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccccc}
+\toprule
+$x$ & Paar $(n_1,n_2)$ & Typ & $d^2$ & $d$ \\
+\midrule
+0 & $(-1,\; 1)$ & Vorläufer & $5$ & $\sqrt{5}$ \\
+\midrule
+1  & $( 1,  5)$ & Gap  & 116   & $\sqrt{116}$   \\
+2  & $( 5,  7)$ & Twin & 85    & $\sqrt{85}$    \\
+3  & $( 7, 11)$ & Gap  & 692   & $\sqrt{692}$   \\
+4  & $(11, 13)$ & Twin & 293   & $\sqrt{293}$   \\
+5  & $(13, 17)$ & Gap  & 1780  & $\sqrt{1780}$  \\
+6  & $(17, 19)$ & Twin & 629   & $\sqrt{629}$   \\
+7  & $(19, 23)$ & Gap  & 3380  & $\sqrt{3380}$  \\
+8  & $(23, 25)$ & Twin & 1093  & $\sqrt{1093}$  \\
+9  & $(25, 29)$ & Gap  & 5492  & $\sqrt{5492}$  \\
+10 & $(29, 31)$ & Twin & 1685  & $\sqrt{1685}$  \\
+11 & $(31, 35)$ & Gap  & 8116  & $\sqrt{8116}$  \\
+12 & $(35, 37)$ & Twin & 2405  & $\sqrt{2405}$  \\
+13 & $(37, 41)$ & Gap  & 11252 & $\sqrt{11252}$ \\
+14 & $(41, 43)$ & Twin & 3253  & $\sqrt{3253}$  \\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Vorläuferpunkt und Nullstelle]
+	Die Kurve $k(n)$ besitzt bei $n = -1$ eine Nullstelle:
+	\[
+	k(-1) = \frac{2(-1)^2 + 3(-1) + 1}{6} = \frac{2 - 3 + 1}{6} = 0.
+	\]
+	Da $-1 \equiv 5 \pmod{6}$, erfüllt dieser Wert die Kongruenzbedingung
+	$n \equiv 1, 5 \pmod{6}$ tatsächlich. Er liegt jedoch außerhalb des
+	Definitionsbereichs der Folge ($n \geq 1$) und erscheint deshalb nicht
+	als Folgeglied -- nicht wegen der Restklasse, sondern wegen der
+	Bereichseinschränkung auf positive Indizes.
+	
+	Als geometrischer Vorläuferpunkt liefert $(-1,\, 0)$ dennoch eine
+	natürliche Interpretation: der Abstand zum ersten echten Folgeglied
+	$(1,\, 1)$ beträgt
+	\[
+	d = \sqrt{(1-(-1))^2 + (1-0)^2} = \sqrt{5},
+	\]
+	ein Wert, der in der Sequenz als natürlicher Startwert vor $k(1) = 1$
+	erscheint.
+\end{bemerkung}
+
+\begin{bemerkung}[Wachstumsrate]
+Die Gap-Distanzen wachsen asymptotisch wie $16m \sim 16\cdot\frac{x}{2} = 8x$,
+die Twin-Distanzen wie $8m \sim 4x$. Das Verhältnis
+\[
+  \frac{d_{\mathrm{Gap}}(m)}{d_{\mathrm{Twin}}(m)}
+  \;\xrightarrow{m\to\infty}\; 2,
+\]
+was direkt das Verhältnis der Schrittweiten $\Delta n_{\mathrm{Gap}} /
+\Delta n_{\mathrm{Twin}} = 4/2 = 2$ widerspiegelt.
+\end{bemerkung}

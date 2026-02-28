@@ -1,0 +1,207 @@
+\chapter{Bogenlängenvergleich: Parabel vs.\ Helix}\label{sec:beispiele}
+
+\section{Prinzip des Vergleichs}
+
+Die quadratische Kurve $k(n) = \frac{1}{6}(2n^2 + 3n + 1)$ wurde geometrisch
+auf einen Kegel aufgewickelt und bildet dort die Helix $\gamma(\theta)$.
+Die zentrale Frage ist: Wie genau stimmen die Bogenlängen überein?
+
+
+\textbf{Bogenlänge der Parabel} zwischen $n = n_1$ und $n = n_2$:
+\[
+L_{\text{Parabel}} = \int_{n_1}^{n_2} \sqrt{1 + \left(\frac{dk}{dn}\right)^2}\, dn
+= \int_{n_1}^{n_2} \frac{1}{6}\sqrt{36 + (4n+3)^2}\, dn.
+\]
+
+\textbf{Bogenlänge der Helix} mit direkter $\theta$-Parametrisierung:
+\[
+\gamma(\theta) = \begin{pmatrix}
+\frac{6}{\pi^2}\theta\cos\theta\\[4pt]
+\frac{6}{\pi^2}\theta\sin\theta\\[4pt]
+-\frac{3}{4} + \frac{3}{\pi}\theta
+\end{pmatrix},
+\qquad
+\theta_n = \frac{\pi}{3}n + \frac{\pi}{4}.
+\]
+
+Die Ableitung ergibt:
+\[
+\|\gamma'(\theta)\| = \sqrt{\left(\frac{6}{\pi^2}\right)^2(1 + \theta^2)
++ \left(\frac{3}{\pi}\right)^2}.
+\]
+
+Damit folgt die Bogenlänge:
+\[
+L_{\text{Helix}} = \int_{\theta_{n_1}}^{\theta_{n_2}} \|\gamma'(\theta)\|\, d\theta.
+\]
+
+\section{Numerische Beispiele}
+
+Alle Bogenlängen wurden numerisch mit hoher Genauigkeit berechnet.
+Als ausführliches Beispiel wird der erste Schritt
+($n = 1 \to n = 5$, Major Step / Gap Zone) Schritt für Schritt
+vorgerechnet; die übrigen Ergebnisse fasst
+Tabelle~\ref{tab:bogenlaengenvergleich} zusammen.
+
+% ═══════════════════════════════════════════════════════════════════════
+\subsection{Ausführliches Beispiel: \texorpdfstring{$n = 1 \rightarrow n = 5$}{n = 1 → n = 5}
+ (Major Step)}
+% ═══════════════════════════════════════════════════════════════════════
+
+\textbf{Schritt 1 -- Parameter bestimmen:}
+\[
+n_1 = 1,\quad n_2 = 5,\quad \Delta n = 4,\quad
+\theta_1 = \frac{\pi}{3}\cdot 1 + \frac{\pi}{4} = 1{,}8326,\quad
+\theta_2 = \frac{\pi}{3}\cdot 5 + \frac{\pi}{4} = 6{,}0214.
+\]
+
+\textbf{Schritt 2 -- Bogenlänge der Parabel:}
+\[
+L_{\text{Parabel}}
+= \int_{1}^{5} \frac{1}{6}\sqrt{36 + (4n+3)^2}\, dn
+= \boxed{10{,}839409}.
+\]
+
+\textbf{Schritt 3 -- Bogenlänge der Helix:}
+\[
+L_{\text{Helix}}
+= \int_{1{,}8326}^{6{,}0214}
+  \sqrt{\left(\frac{6}{\pi^2}\right)^2(1 + \theta^2)
+  + \left(\frac{3}{\pi}\right)^2}\, d\theta
+= \boxed{11{,}155199}.
+\]
+
+\textbf{Schritt 4 -- Relative Abweichung:}
+\[
+\varepsilon = \frac{L_{\text{Helix}} - L_{\text{Parabel}}}{L_{\text{Parabel}}}
+= \frac{0{,}316}{10{,}839} = \boxed{+2{,}91\,\%}.
+\]
+
+\begin{bemerkung}
+Die Helix ist \emph{länger} als die Parabel, da die
+Spiralbewegung in der $(x,y)$-Ebene (besonders bei kleinem
+$\theta$) zusätzliche Weglänge erzeugt.
+\end{bemerkung}
+
+% ═══════════════════════════════════════════════════════════════════════
+\subsection{Vergleichstabelle}
+% ═══════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\caption{Bogenlängenvergleich: Parabel vs.\ Helix
+  (echte $\theta$-Parametrisierung).}
+\label{tab:bogenlaengenvergleich}
+\begin{tabular}{clccccr}
+\toprule
+Nr. & $n_1 \to n_2$ & Typ
+  & $L_{\text{Parabel}}$ & $L_{\text{Helix}}$
+  & Diff. & Abw. \\
+\midrule
+1 & $1 \to 5$   & Major
+  & 10{,}839409 & 11{,}155199 & $+0{,}316$ & $+2{,}91\,\%$ \\
+2 & $5 \to 7$   & Minor
+  & 9{,}221075  & 9{,}309137  & $+0{,}088$ & $+0{,}96\,\%$ \\
+3 & $11 \to 13$ & Minor
+  & 17{,}117480 & 17{,}164862 & $+0{,}047$ & $+0{,}28\,\%$ \\
+4 & $17 \to 19$ & Minor
+  & 25{,}079948 & 25{,}112276 & $+0{,}032$ & $+0{,}13\,\%$ \\
+5 & $23 \to 25$ & Minor
+  & 33{,}060583 & 33{,}085105 & $+0{,}025$ & $+0{,}07\,\%$ \\
+6 & $35 \to 37$ & Minor
+  & 49{,}040809 & 49{,}057339 & $+0{,}017$ & $+0{,}03\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ═══════════════════════════════════════════════════════════════════════
+\section{Einheitliche Darstellung über die universelle Größe \texorpdfstring{$Q$}{Q}}
+% ═══════════════════════════════════════════════════════════════════════
+
+Die Konvergenz der Bogenlängen lässt sich analytisch erklären, indem
+man beide Integrale in der universellen Größe
+$Q(k) = \sqrt{48k+1} = 4n+3$ ausdrückt. Mit $dQ = 4\,dn$ und
+$\theta = \pi Q/12$, also $d\theta = (\pi/12)\,dQ$, ergibt sich:
+
+\begin{satz}[$Q$-Parametrisierung der Bogenlängen]\label{satz:q-bogenlaenge}
+Die Bogenelemente der Parabel $k(n)$ und der Kegelhelix lassen sich
+einheitlich als
+\begin{equation}\label{eq:ds-einheitlich}
+  ds = \frac{1}{24}\sqrt{Q^2 + C}\; dQ
+\end{equation}
+schreiben, wobei
+\[
+  C_{\mathrm{Parabel}} = 36,
+  \qquad
+  C_{\mathrm{Helix}} = 36 + \frac{144}{\pi^2} \approx 50{,}59.
+\]
+\end{satz}
+
+\begin{proof}
+\textbf{Parabel.}\; Das Bogenelement der Kurve $(n, k(n))$ ist
+$ds = \sqrt{1 + k'(n)^2}\,dn$ mit $k'(n) = (4n+3)/6$.
+Substitution $Q = 4n+3$, $dn = dQ/4$:
+\[
+  ds = \sqrt{1 + \frac{Q^2}{36}}\;\frac{dQ}{4}
+     = \frac{1}{4}\cdot\frac{\sqrt{36 + Q^2}}{6}\;dQ
+     = \frac{1}{24}\sqrt{Q^2 + 36}\;dQ.
+\]
+
+\textbf{Helix.}\; Mit $a = 6/\pi^2$, $c_1 = 3/\pi$ und
+$\theta = \pi Q/12$ gilt $d\theta = (\pi/12)\,dQ$. Das Bogenelement ist
+$ds = \sqrt{a^2(1+\theta^2) + c_1^2}\,d\theta$. Einsetzen von
+$\theta = \pi Q/12$:
+\begin{align*}
+  a^2(1+\theta^2) + c_1^2
+  &= \frac{36}{\pi^4}\Bigl(1 + \frac{\pi^2 Q^2}{144}\Bigr) + \frac{9}{\pi^2}\\
+  &= \frac{36}{\pi^4} + \frac{Q^2}{4\pi^2} + \frac{9}{\pi^2}
+   = \frac{1}{4\pi^2}\Bigl(Q^2 + 36 + \frac{144}{\pi^2}\Bigr).
+\end{align*}
+Mit $d\theta = (\pi/12)\,dQ$ folgt:
+\[
+  ds = \frac{1}{2\pi}\sqrt{Q^2 + 36 + \frac{144}{\pi^2}}
+       \cdot \frac{\pi}{12}\,dQ
+     = \frac{1}{24}\sqrt{Q^2 + 36 + \frac{144}{\pi^2}}\;dQ.
+     \qedhere
+\]
+\end{proof}
+
+\begin{bemerkung}[Geometrische Bedeutung]
+Der Unterschied $C_{\mathrm{Helix}} - C_{\mathrm{Parabel}} = 144/\pi^2
+\approx 14{,}59$ ist der exakte Beitrag der Spiralbewegung in der
+$(x,y)$-Ebene. Für $Q \to \infty$ dominiert $Q^2$ in beiden Fällen,
+und das Verhältnis der Bogenelemente konvergiert:
+\[
+  \frac{ds_{\mathrm{Helix}}}{ds_{\mathrm{Parabel}}}
+  = \sqrt{\frac{Q^2 + 36 + 144/\pi^2}{Q^2 + 36}}
+  \;\xrightarrow{Q\to\infty}\; 1.
+\]
+Dies erklärt die in Tabelle~\ref{tab:bogenlaengenvergleich}
+beobachtete Konvergenz $\varepsilon \to 0$ analytisch, nicht nur
+numerisch.
+\end{bemerkung}
+
+% ═══════════════════════════════════════════════════════════════════════
+\section{Interpretation der Ergebnisse}
+% ═══════════════════════════════════════════════════════════════════════
+
+\begin{proposition}[Asymptotische Bogenlängenkonvergenz]
+\label{prop:konvergenz}
+Die Helix-Bogenlänge ist konsistent \emph{länger} als die Bogenlänge der
+entsprechenden Parabelabschnitte, wobei der relative Unterschied
+monoton gegen Null konvergiert:
+\[
+\frac{L_{\mathrm{Helix}}(n, n+2) - L_{\mathrm{Parabel}}(n, n+2)}
+{L_{\mathrm{Parabel}}(n, n+2)}
+\xrightarrow{n \to \infty} 0.
+\]
+Dies folgt direkt aus der einheitlichen $Q$-Darstellung
+(Satz~\ref{satz:q-bogenlaenge}), da $C_{\mathrm{Helix}}/Q^2 \to 0$
+und $C_{\mathrm{Parabel}}/Q^2 \to 0$ für $Q \to \infty$.
+\end{proposition}
+
+\begin{korollar}[Praktische Genauigkeit]
+Für alle Primzahlen $p > 11$ (entspricht $n \ge 11$) liegt die Abweichung
+unter $0{,}3\,\%$. Für Anwendungen in der Visualisierung von Primzahlverteilungen
+ist diese Genauigkeit mehr als ausreichend.
+\end{korollar}

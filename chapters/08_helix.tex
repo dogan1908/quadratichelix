@@ -1,0 +1,372 @@
+\chapter{Die Kegelhelix}\label{sec:helix}
+
+\section{Die Helix als Spur auf dem Kegelmantel}
+
+Wird die ursprüngliche Spirale mit der linearen Höhe $z=n$ gekoppelt,
+so entsteht eine räumliche Kurve, die sich entlang des Kegelmantels windet.
+Diese Kurve ist eine \emph{Kegelhelix}: Sie verbindet die radiale Struktur der
+Spirale mit der vertikalen Struktur der Folge und bildet die dreidimensionale
+Gestalt der Konstruktion.
+
+\section{Vollständige Helixparametrisierung}
+
+\begin{satz}[Kegelhelix]
+\begin{equation}
+\boxed{
+\gamma(\theta) =
+\begin{pmatrix}
+\frac{6}{\pi^2}\theta \cos(\theta) \\[8pt]
+\frac{6}{\pi^2}\theta \sin(\theta) \\[8pt]
+-\frac{3}{4} + \frac{3}{\pi}\theta
+\end{pmatrix}
+}
+\end{equation}
+\end{satz}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{bilder/Helix_Integer}
+  \caption{Die Kegelhelix $\gamma(\theta)$ in der Perspektivansicht entlang
+    der $z$-Achse. Die rote Kurve windet sich mit wachsendem Radius von unten
+    nach oben. Die grünen Punkte markieren die ganzzahligen Höhenwerte
+    $z = n$ mit $n \equiv 5 \pmod{6}$, die orangen Punkte die Werte mit
+    $n \equiv 1 \pmod{6}$. Der orange und blaue Vektor im unteren Bereich
+    verdeutlichen die alternierenden Winkelabstände
+    $\Delta\theta_{\text{major}} = 4\pi/3$ und
+    $\Delta\theta_{\text{minor}} = 2\pi/3$ zwischen aufeinanderfolgenden
+    ganzzahligen Punkten.}
+  \label{fig:helix_integer}
+\end{figure}
+
+\section{Herleitung der Geschwindigkeit und des Bogenlängenintegrals}
+
+Wir betrachten die Kegelhelix
+\[
+\gamma(t)
+= \left(
+\frac{6}{\pi^{2}}\,t\cos t,\ 
+\frac{6}{\pi^{2}}\,t\sin t,\ 
+-\frac{3}{4}+\frac{3}{\pi}\,t
+\right),
+\]
+die aus einer linearen Höhenfunktion und einem radial wachsenden Kreisanteil besteht.
+Um die Bogenlänge dieser Kurve zu bestimmen, benötigen wir zunächst die
+Geschwindigkeit $\|\gamma'(t)\|$.
+
+\subsection*{1. Ableitung der Komponenten}
+
+Wir leiten jede Komponente einzeln ab. Dabei verwenden wir für die ersten beiden
+Komponenten die Produktregel, da jeweils ein Produkt aus $t$ und einer
+Trigonometriefunktion vorliegt.
+
+\paragraph{Erste Komponente.}
+\[
+x(t)=\frac{6}{\pi^{2}}\,t\cos t
+\quad\Rightarrow\quad
+x'(t)=\frac{6}{\pi^{2}}(\cos t - t\sin t).
+\]
+
+\paragraph{Zweite Komponente.}
+\[
+y(t)=\frac{6}{\pi^{2}}\,t\sin t
+\quad\Rightarrow\quad
+y'(t)=\frac{6}{\pi^{2}}(\sin t + t\cos t).
+\]
+
+\paragraph{Dritte Komponente.}
+Die Höhenfunktion ist linear, daher ergibt sich:
+\[
+z(t)=-\frac{3}{4}+\frac{3}{\pi}t
+\quad\Rightarrow\quad
+z'(t)=\frac{3}{\pi}.
+\]
+
+\subsection*{2. Geschwindigkeit der Kurve}
+
+Die Geschwindigkeit ist definiert als
+\[
+\|\gamma'(t)\|=\sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}.
+\]
+
+Wir setzen die zuvor berechneten Ableitungen ein:
+\[
+\|\gamma'(t)\|^{2}
+=
+\left(\frac{6}{\pi^{2}}\right)^{2}(\cos t - t\sin t)^{2}
++
+\left(\frac{6}{\pi^{2}}\right)^{2}(\sin t + t\cos t)^{2}
++
+\left(\frac{3}{\pi}\right)^{2}.
+\]
+
+\subsection*{3. Vereinfachung des trigonometrischen Ausdrucks}
+
+Die beiden quadratischen Terme lassen sich durch Ausmultiplizieren vereinfachen.
+
+\[
+(\cos t - t\sin t)^{2}
+= \cos^{2}t - 2t\cos t\sin t + t^{2}\sin^{2}t,
+\]
+
+\[
+(\sin t + t\cos t)^{2}
+= \sin^{2}t + 2t\sin t\cos t + t^{2}\cos^{2}t.
+\]
+
+Addiert man beide Ausdrücke, so heben sich die gemischten Terme auf:
+\[
+-2t\cos t\sin t + 2t\sin t\cos t = 0.
+\]
+
+Damit bleibt:
+\[
+(\cos t - t\sin t)^{2} + (\sin t + t\cos t)^{2}
+= \cos^{2}t + \sin^{2}t + t^{2}(\sin^{2}t + \cos^{2}t).
+\]
+
+Da stets $\cos^{2}t + \sin^{2}t = 1$ gilt, folgt:
+\[
+(\cos t - t\sin t)^{2} + (\sin t + t\cos t)^{2}
+= 1 + t^{2}.
+\]
+
+\subsection*{4. Endform der Geschwindigkeit}
+
+Damit ergibt sich:
+\[
+\|\gamma'(t)\|^{2}
+= \frac{36}{\pi^{4}}(1+t^{2}) + \frac{9}{\pi^{2}}.
+\]
+
+Durch Ausklammern von $\frac{9}{\pi^4}$ und Wurzelziehen erhalten wir die kompakte Form:
+
+\[
+\boxed{
+\|\gamma'(t)\|
+= \frac{3}{\pi^{2}}\sqrt{4(1+t^{2}) + \pi^{2}}
+}.
+\]
+
+Diese Darstellung ist besonders geeignet für die Berechnung der Bogenlänge.
+
+\subsection*{5. Bogenlängenintegral}
+
+Die Bogenlänge zwischen zwei Parametern $t_1$ und $t_2$ lautet damit:
+
+\[
+\boxed{
+L(t_{1},t_{2})
+= \int_{t_{1}}^{t_{2}}
+\frac{3}{\pi^{2}}\sqrt{4(1+t^{2}) + \pi^{2}}\,dt.
+}
+\]
+
+Dieses Integral wird im Folgenden für konkrete Intervalle numerisch ausgewertet.
+%------------
+\section{Bogenlänge der Helix in p-Parametrisierung}
+
+Es ist wichtig zu betonen, dass die in Kapitel~\ref{sec:bogenlaenge} hergeleitete Formel
+\begin{equation}
+L_{\mathrm{Spirale}} = \int_{p_1}^{p_2}
+\frac{1}{\pi}\sqrt{\frac{3}{p} + \pi^2}\, dp
+\end{equation}
+die Bogenlänge der \emph{zweidimensionalen Spirale} in der $p$-Parametrisierung
+berechnet. Die Bogenlänge der dreidimensionalen Helix (mit der obigen
+$\theta$-Parametrisierung) ist eine \emph{andere Größe}, da sie die zusätzliche
+vertikale Komponente $z'(\theta) = 3/\pi$ einschließt. Die in Kapitel~\ref{sec:beispiele}
+beobachteten numerischen Unterschiede zwischen beiden Bogenlängen rühren
+daher, dass es sich um Bogenlängen \emph{verschiedener Kurven} handelt
+(einmal die ebene Spirale, einmal die Raumkurve), nicht aus einem Fehler
+der Parametrisierung.
+
+\section{Bogenlänge zwischen ganzzahligen n-Werten}
+
+Für ganzzahlige $n$ gilt:
+\begin{equation}
+\theta(n) = \frac{\pi n}{3} + \frac{\pi}{4}.
+\end{equation}
+
+Die Bogenlänge auf der Helix ist:
+\begin{equation}
+L = \int_{\theta(n_1)}^{\theta(n_2)}
+\sqrt{
+\left(\frac{dx}{d\theta}\right)^2
++
+\left(\frac{dy}{d\theta}\right)^2
++
+\left(\frac{dz}{d\theta}\right)^2
+}\, d\theta.
+\end{equation}
+
+\section{Beispieltabelle}
+
+\begin{table}[ht]
+\centering
+\caption{Bogenlängen zwischen aufeinanderfolgenden $n$-Werten}
+\begin{tabular}{ccccc}
+\toprule
+$n_1 \to n_2$ & $\Delta n$ & Typ & $\Delta\theta$ & Bogenlänge \\
+\midrule
+$1 \to 5$ & 4 & Major & $\frac{4\pi}{3}$ & 11.155199 \\
+$5 \to 7$ & 2 & Minor & $\frac{2\pi}{3}$ & 9.309137 \\
+$7 \to 11$ & 4 & Major & $\frac{4\pi}{3}$ & 26.434772 \\
+\rowcolor{yellow!30}
+\textbf{11} $\to$ \textbf{13} & \textbf{2} & \textbf{Minor} & $\frac{2\pi}{3}$ & \textbf{17.164862} \\
+$13 \to 17$ & 4 & Major & $\frac{4\pi}{3}$ & 42.268251 \\
+$17 \to 19$ & 2 & Minor & $\frac{2\pi}{3}$ & 25.112276 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Parameterwerte $\theta_n$, reduzierte Winkel und Radien der Kegelhelix.
+  Alle Radien wurden exakt als $r_n = (6/\pi^2)\,\theta_n$ berechnet und
+  auf acht Nachkommastellen gerundet.}
+\begin{tabular}{c c c c c}
+\hline
+$n$ 
+& $\theta_n$ exakt 
+& $\theta_n$ numerisch (rad) 
+& Winkel mod $360^\circ$ 
+& Radius $r_n = \frac{6}{\pi^2}\,\theta_n$ \\
+\hline
+ 5 & $\frac{23\pi}{12}$  & 6.02138592  & $345^\circ$ & 3.66056369 \\
+ 7 & $\frac{31\pi}{12}$  & 8.11578102  & $105^\circ$ & 4.93380324 \\
+11 & $\frac{47\pi}{12}$  & 12.30457123 & $345^\circ$ & 7.48028233 \\
+13 & $\frac{55\pi}{12}$  & 14.39896633 & $105^\circ$ & 8.75352187 \\
+17 & $\frac{71\pi}{12}$  & 18.58775653 & $345^\circ$ & 11.30000096 \\
+19 & $\frac{79\pi}{12}$  & 20.68215164 & $105^\circ$ & 12.57324050 \\
+23 & $\frac{95\pi}{12}$  & 24.87094184 & $345^\circ$ & 15.11971959 \\
+25 & $\frac{103\pi}{12}$ & 26.96533694 & $105^\circ$ & 16.39295914 \\
+29 & $\frac{119\pi}{12}$ & 31.15412715 & $345^\circ$ & 18.93943823 \\
+31 & $\frac{127\pi}{12}$ & 33.24852225 & $105^\circ$ & 20.21267777 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Vollständige Umdrehung der Helix}
+
+Eine vollständige Umdrehung um die $z$-Achse entspricht $\Delta\theta = 2\pi$.
+\begin{equation}
+L_{360^\circ}
+= \int_{0}^{2\pi}
+\sqrt{
+\left(\frac{6}{\pi^2}\right)^2(1+\theta^2)
++ \left(\frac{3}{\pi}\right)^2
+}\, d\theta
+= \boxed{14.5506631745728146863}.
+\end{equation}
+
+\subsection{Steigung pro Umdrehung}
+
+\begin{equation}
+\Delta z = \frac{3}{\pi} \cdot 2\pi = 6.
+\end{equation}
+
+Die Helix steigt also um genau 6 Einheiten pro Umdrehung.
+
+\section{Geometrische Eigenschaften der Helix}
+
+\subsection{Tangentialvektor}
+
+\begin{equation}
+\gamma'(\theta) =
+\begin{pmatrix}
+\frac{6}{\pi^2}(\cos\theta - \theta\sin\theta) \\[8pt]
+\frac{6}{\pi^2}(\sin\theta + \theta\cos\theta) \\[8pt]
+\frac{3}{\pi}
+\end{pmatrix}
+\end{equation}
+
+\subsection{Krümmung}
+
+\begin{bemerkung}[Ebene Spiralkrümmung als Näherung]
+Die Krümmung einer Raumkurve $\gamma(t)$ ist definiert als
+$\kappa = |\gamma' \times \gamma''| \, / \, |\gamma'|^3$~\cite{doCarmo1976,Struik1988} und hängt im Fall der
+Kegelhelix von der Höhenkomponente $z'(\theta) = 3/\pi$ ab. Als
+handhabbare Näherung kann die Formel der ebenen archimedischen Spirale
+herangezogen werden, die für große $\theta$ rasch gegen die exakte
+3D-Krümmung konvergiert (Abweichung unter 2\,\%):
+\end{bemerkung}
+
+\begin{equation}
+\kappa(\theta)
+= \frac{\theta^2 + 2}{a\,(\theta^2 + 1)^{3/2}},
+\qquad
+a = \frac{6}{\pi^2}.
+\end{equation}
+
+Beispielwerte an den ersten Integer-Punkten (jeweils $\theta = \theta_n$):
+\begin{align}
+\kappa(\theta_{11}) &= \kappa\!\left(\tfrac{47\pi}{12}\right) \approx 0.134120, \\
+\kappa(\theta_{13}) &= \kappa\!\left(\tfrac{55\pi}{12}\right) \approx 0.114512.
+\end{align}
+
+Die Krümmung nimmt mit wachsendem $\theta$ monoton ab -- die Helix wird
+in ihrem Verlauf zunehmend gestreckter.
+
+\begin{satz}[Exakte 3D-Krümmung und Torsion]\label{satz:3d-kruemmung}
+Für die Kegelhelix $\gamma(\theta) = \bigl(a\theta\cos\theta,\;
+a\theta\sin\theta,\; c_0 + c_1\theta\bigr)$ mit $a = 6/\pi^2$ und
+$c_1 = 3/\pi$ gelten die exakten Formeln
+\begin{align}
+\kappa_{\mathrm{3D}}(\theta)
+  &= \frac{a\,\sqrt{\,c_1^2\,(\theta^2+4) + a^2\,(\theta^2+2)^2\,}}
+          {\bigl(a^2(1+\theta^2) + c_1^2\bigr)^{3/2}},
+\label{eq:kappa3d}\\[6pt]
+\tau(\theta)
+  &= \frac{c_1\,(\theta^2 + 6)}
+          {c_1^2\,(\theta^2+4) + a^2\,(\theta^2+2)^2}.
+\label{eq:torsion}
+\end{align}
+\end{satz}
+
+\begin{proof}
+Die Ableitungen der Parametrisierung sind
+\begin{align*}
+\gamma'  &= \bigl(a(\cos\theta - \theta\sin\theta),\;
+             a(\sin\theta + \theta\cos\theta),\; c_1\bigr),\\
+\gamma'' &= \bigl(-a(2\sin\theta + \theta\cos\theta),\;
+             a(2\cos\theta - \theta\sin\theta),\; 0\bigr),\\
+\gamma'''&= \bigl(a(-3\cos\theta + \theta\sin\theta),\;
+             a(-3\sin\theta - \theta\cos\theta),\; 0\bigr).
+\end{align*}
+Durch direkte Berechnung des Kreuzprodukts ergibt sich
+\[
+  \gamma' \times \gamma''
+  = \bigl(-ac_1(2\cos\theta - \theta\sin\theta),\;
+          -ac_1(2\sin\theta + \theta\cos\theta),\;
+          a^2(\theta^2+2)\bigr)
+\]
+mit Betrag $|\gamma' \times \gamma''|^2 = a^2\bigl[c_1^2(\theta^2+4) +
+a^2(\theta^2+2)^2\bigr]$ und $|\gamma'|^2 = a^2(1+\theta^2) + c_1^2$.
+Die Krümmung folgt aus $\kappa = |\gamma' \times \gamma''|/|\gamma'|^3$.
+
+Für die Torsion liefert das Spatprodukt
+$(\gamma' \times \gamma'') \cdot \gamma''' = a^2 c_1(\theta^2+6)$,
+woraus $\tau = (\gamma' \times \gamma'') \cdot \gamma''' \,/\,
+|\gamma' \times \gamma''|^2$ folgt.
+\end{proof}
+
+\begin{bemerkung}
+Für $\theta \to \infty$ gilt asymptotisch
+$\kappa_{\mathrm{3D}}(\theta) \sim 1/(a\theta)$ und
+$\tau(\theta) \sim c_1/a^2 = \pi^3/12$, d.\,h.\ die Torsion
+konvergiert gegen eine von null verschiedene Konstante --
+im Gegensatz zur planaren Spirale, deren Torsion identisch
+verschwindet.
+\end{bemerkung}
+
+\section{Integer-Punkte auf der Helix}
+
+Löse $z(\theta_n) = n$:
+\begin{align}
+-\frac{3}{4} + \frac{3}{\pi}\theta_n &= n, \\
+\theta_n &= \frac{\pi}{3}\left(n + \frac{3}{4}\right), \\
+\theta_n &= \frac{\pi}{3}n + \frac{\pi}{4}.
+\end{align}
+
+Damit liegen alle $n \equiv 1,5 \pmod{6}$ als diskrete Punkte auf der
+Helix. Die vollständige Analyse dieser Integer-Punkte -- einschließlich
+des Primzahlkorollars -- folgt in Kapitel~\ref{ch:primes}.

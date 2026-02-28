@@ -1,0 +1,381 @@
+% ============================================================
+%  Von der quadratischen Folge zur Kegelhelix
+%  Dogan Balban — Februar 2026
+% ============================================================
+
+\documentclass[12pt,a4paper]{report}
+
+% ── Encoding und Sprache ─────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{csquotes}           % Für \enquote{} und biblatex
+
+% ── Bibliografie ─────────────────────────────────────────────
+\usepackage[
+  backend=biber,
+  style=alphabetic,
+]{biblatex}
+\addbibresource{references.bib}
+
+% ── Mathematik ───────────────────────────────────────────────
+\usepackage{mathtools}          % Erweitert amsmath
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% ── Seitenlayout ─────────────────────────────────────────────
+\usepackage{geometry}
+\geometry{
+  left   = 2.5cm,
+  right  = 2.5cm,
+  top    = 3.0cm,
+  bottom = 3.0cm
+}
+
+% ── Hyperlinks ───────────────────────────────────────────────
+% Alle Links unsichtbar (keine farbigen Boxen),
+% aber klickbar im PDF-Viewer.
+\usepackage[
+  colorlinks = true,
+  linkcolor  = black,   % Interne Links (TOC, \ref)
+  citecolor  = black,   % Zitierungen
+  urlcolor   = blue     % Externe URLs bleiben blau
+]{hyperref}
+
+% ── Grafiken und Farben ───────────────────────────────────────
+\usepackage{graphicx}
+\graphicspath{{bilder/}}
+\usepackage[table]{xcolor}      % xcolor mit Tabellenunterstützung
+                                % MUSS vor tcolorbox geladen werden
+
+% ── Boxen ────────────────────────────────────────────────────
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ── Tabellen ─────────────────────────────────────────────────
+\usepackage{booktabs}           % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}           % Tabellen mit variablen Spaltenbreiten
+\usepackage{array}              % Erweiterte Spaltenformate
+\usepackage{float}              % [H] für feste Abbildungsposition
+
+% ── Einheiten und Zahlen ─────────────────────────────────────
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {.}}
+
+% ── Listen ───────────────────────────────────────────────────
+\usepackage{enumitem}
+
+% ── Sonstige ─────────────────────────────────────────────────
+\usepackage{textcomp}
+\usepackage{gensymb}            % \degree
+
+% ============================================================
+%  THEOREM-UMGEBUNGEN
+%  Verwendete Umgebungen in den Kapiteldateien:
+%    \begin{satz}        Satz 1.1
+%    \begin{lemma}       Lemma 1.2
+%    \begin{theorem}     Theorem 1.3
+%    \begin{proposition} Proposition 1.4
+%    \begin{korollar}    Korollar 1.5
+%    \begin{definition}  Definition 1.6
+%    \begin{beispiel}    Beispiel 1.7
+%    \begin{bemerkung}   Bemerkung 1.8
+%    \begin{anmerkung}   Anmerkung 1.9
+% ============================================================
+
+\theoremstyle{plain}
+\newtheorem{satz}{Satz}[chapter]
+\newtheorem{lemma}[satz]{Lemma}
+\newtheorem{theorem}[satz]{Theorem}
+\newtheorem{proposition}[satz]{Proposition}
+\newtheorem{korollar}[satz]{Korollar}
+
+\theoremstyle{definition}
+\newtheorem{definition}[satz]{Definition}
+\newtheorem{beispiel}[satz]{Beispiel}
+
+\theoremstyle{remark}
+\newtheorem{bemerkung}[satz]{Bemerkung}
+\newtheorem{anmerkung}[satz]{Anmerkung}
+
+% ============================================================
+%  TITELEI
+% ============================================================
+
+\title{%
+  \textbf{Von der quadratischen Folge zur Kegelhelix}\\[0.8em]
+  \large
+  Eine induktive Herleitung:\\
+  Algebraische Geometrie der Kongruenzklassen $1,5\pmod{6}$
+}
+\author{Dogan Balban}
+\date{Februar 2026}
+
+% ============================================================
+%  DOKUMENT
+% ============================================================
+
+\begin{document}
+
+\maketitle
+
+% ── Frontmatter (unnummeriert) ────────────────────────────────
+\input{chapters/abstract}
+\input{chapters/vorwort}
+
+\tableofcontents
+\clearpage
+
+\chapter*{Danksagung}
+\addcontentsline{toc}{chapter}{Danksagung}
+
+Diese Arbeit entstand in zahlreichen Stunden intensiver Beschäftigung
+mit einem Thema, das mit jeder neuen Erkenntnis weitere unerwartete
+Dimensionen eröffnete. Was als überschaubare Analyse begann, wurde zu
+einer Reise, deren Länge und Tiefe nicht vorherzusehen war.
+
+Meiner Familie gilt mein tiefster Dank. Sie ertrug mich geduldig, wenn
+ich in Gedanken versunken war, und war nachsichtig, wenn ich weniger
+präsent war, als ich es mir gewünscht hätte.
+
+Ich danke auch jenen, die mich mit kritischen Fragen herausforderten
+und damit zwangen, meine Gedanken zu schärfen~-- manche dieser
+Anmerkungen führten zu den produktivsten Stunden dieser Arbeit.
+
+\clearpage
+
+% ============================================================
+%  HAUPTTEIL
+%
+%  Die Kapitelreihenfolge folgt der Entdeckungsreihenfolge:
+%  Jedes Objekt (Parabel → Spirale → Kegel → Helix) wird
+%  vollständig untersucht, bevor das nächste eingeführt wird.
+%  Am Ende steht die direkte Lösung ohne Zwischenschritte.
+%
+%  Übergang zwischen Teilen:
+%    TEIL I  → TEIL II:  Δk-Muster, Minor/Major-Formeln
+%    TEIL II → TEIL III: Parametrisierung p, Δr = 12/π
+%    TEIL III→ TEIL IV:  Höhenfunktion z(θ), Kegelgleichung
+%    TEIL IV → TEIL V:   θ_n = (π/3)n + π/4, Q(k)
+% ============================================================
+
+% ────────────────────────────────────────────────────────────
+\part{Die Parabel — Ausgangspunkt}
+% ────────────────────────────────────────────────────────────
+%
+% Der erste Teil folgt dem tatsächlichen Beginn der Arbeit über die Tabellenwerte. Die quadratische
+% Folge k(n) wird aus den Zahlenfolgen ausgearbeitet — Im Nachhinein wird die
+% algebraische Form bestätigt.
+%
+% MITNAHME IN TEIL II: Die Differenzstruktur Δk (Minor/Major),
+% die Schrittweiten-Formeln 16m−6 und 8m+1, sowie die
+% Erkenntnis, dass je zwei aufeinanderfolgende Schritte
+% eine arithmetische Folge bilden.
+
+% Kap. 1 — Einleitung
+\include{chapters/01_einleitung}
+
+% ─────────────────────────────────────────────────────────
+% Kap. 2 — Die quadratische Folge aus Tabellenwerten
+\include{chapters/02_arithmetik}
+% ─────────────────────────────────────────────────────────
+% Arithmetische Grundlagen, Kongruenzbedingung, Differenzen,
+% Generating Function, Wertetabellen.
+%
+% Kap. 3 — Euklidische Abstände zwischen Kurvenpunkten
+% ─────────────────────────────────────────────────────────
+% Die Kurve k(n) als geometrisches Objekt in der Ebene:
+% Abstände zwischen ganzzahligen Punkten, Distanzformeln
+% für Minor/Major-Schritte.
+\include{chapters/02a_distances}
+
+% Kap. 4 — Geschlossene Formeln für die Distanzsequenzen
+% ─────────────────────────────────────────────────────────
+\include{chapters/02b_distanz_sequenzen}
+% ────────────────────────────────────────────────────────────
+\part{Die Archimedische Spirale — Vom Muster zur Kurve}
+% ────────────────────────────────────────────────────────────
+%
+% Die Differenzstruktur aus Teil I wird geometrisch
+% interpretiert: Blocksummen als Kreisumfänge, konstante
+% Radiendifferenz, archimedische Spirale. Die Parametrisierung
+% über p = k(n) verbindet die diskrete Folge mit der
+% kontinuierlichen Kurve.
+%
+% MITNAHME IN TEIL III: Spiralparameter a = 6/π²,
+% Parametrisierung r(p) und θ(p), Bogenlängenintegral,
+% und die Erkenntnis Δr = 12/π als Grundlage der Kegelsteigung.
+
+% Kap. 5 — Von den Schrittweiten zu Kreisen und zur Spirale
+% ─────────────────────────────────────────────────────────
+% Beweis der Eindeutigkeit der Paarung, Kreisumfänge U_m = 24m−5,
+% Radienfolge, archimedische Spirale, Verbindung zu ζ(2).
+% Entspricht: 03_spirale.tex
+\include{chapters/03_spirale}
+
+% Kap. 6 — Vereinfachte Parametrisierung über p
+% ─────────────────────────────────────────────────────────
+% Warum der Winkelparameter θ nicht ideal ist, und wie p = k(n)
+% eine äquidistante Bogenlängenskala erzeugt.
+\include{chapters/04_parametrisierung}
+
+% Kap. 7 — Das Bogenlängenelement der Spirale
+% ─────────────────────────────────────────────────────────
+% Herleitung des exakten Integrals in der p-Parametrisierung.
+% Kurzkapitel — bildet die Grundlage für Kap. 8 und 9.
+\include{chapters/05_bogenlaenge}
+
+% Kap. 8 — Bogenlänge der Spirale: Zwei Methoden im Vergleich
+% ─────────────────────────────────────────────────────────
+% Methode A (θ-Parametrisierung, geschlossene Form mit arcsinh)
+% vs. Methode B (p-Parametrisierung, numerisches Integral).
+% Vergleich zeigt: Δp ≈ Bogenlänge für große p.
+\include{chapters/05a_bogenlaenge_spirale}
+
+% Kap. 9 — Bogenlänge der Parabel als periodische Sequenz
+% ─────────────────────────────────────────────────────────
+% Rückkehr zur quadratischen Kurve k(n): exakte Bogenlänge
+% zwischen ganzzahligen Punkten als Twin/Gap-Sequenz.
+\include{chapters/05b_bogenlaenge_parabel}
+
+% Kap. 10 — Taylorentwicklung der Bogenlänge
+% ─────────────────────────────────────────────────────────
+% Approximationsformel: L ≈ Δp + (3/2π²)·ln(p₂/p₁) + ...
+% Konvergenznachweis: Bogenlänge → euklidische Distanz für p→∞.
+% Entspricht: 06_taylor.tex
+\include{chapters/06_taylor}
+
+% ────────────────────────────────────────────────────────────
+\part{Der Kegel — Die dreidimensionale Hülle}
+% ────────────────────────────────────────────────────────────
+%
+% Die Spirale aus Teil II wird in den dreidimensionalen Raum
+% gehoben. Der Kegel folgt aus Δr = 12/π und der 6er-Periodizität der Folge.
+% Die Kegelgleichung z = −3/4 + (π/2)r ergibt sich direkt
+% aus dem Scheitelpunkt der Parabel.
+%
+% MITNAHME IN TEIL IV: Kegelgleichung, Öffnungswinkel
+% α = arctan(2/π), Mantellinien-Richtungsvektoren,
+% Höhenfunktion z(θ) = −3/4 + (3/π)θ.
+
+% Kap. 11 — Die Kegelform als geometrische Hülle der Spirale
+% ─────────────────────────────────────────────────────────
+% Herleitung der Kegelgleichung aus Δr und Δz=6,
+% Nachweis dass die Helix auf dem Kegelmantel liegt.
+\include{chapters/07_kegel}
+
+% Kap. 12 — Geometrie der Kegelstrahlen
+% ─────────────────────────────────────────────────────────
+% Mantellinien als Strahlen, Winkel zwischen ihnen im Raum,
+% Dreiecksebenen, lineare Wachstumsrate der Radien.
+\include{chapters/14_kegelstrahlen}
+
+% ────────────────────────────────────────────────────────────
+\part{Die Kegelhelix — Vollständige Kurvendiskussion}
+% ────────────────────────────────────────────────────────────
+%
+% Die Helix als vollständiges geometrisches Objekt:
+% Parametrisierung, Bogenlänge, Geschwindigkeit, Krümmung,
+% Torsion, ganzzahlige Punkte. Das Hauptresultat: alle
+% Primzahlen p > 3 erscheinen als diskrete Teilmenge.
+%
+% MITNAHME IN TEIL V: θ_n = (π/3)n + π/4 als exakte
+% Winkelformel, die später durch Q(k) algebraisch erklärt wird.
+
+% Kap. 13 — Die Kegelhelix: Parametrisierung und Eigenschaften
+% ─────────────────────────────────────────────────────────
+% Vollständige Kurvendiskussion: γ(θ), Ableitung, Geschwindigkeit
+% ‖γ'(θ)‖, Bogenlängenintegral, Krümmung κ(θ), Torsion τ(θ),
+% Tangentialvektor, ganzzahlige Punkte θ_n.
+\include{chapters/08_helix}
+
+% Kap. 14 — Primzahlen auf der Helix
+% ─────────────────────────────────────────────────────────
+% Hauptresultat: alle Primzahlen p > 3 liegen als diskrete
+% Punkte auf der Helix. Beweis, Winkelabstandsmuster,
+% asymptotische Dichte, Vergleich mit Ulam-Spirale.
+\include{chapters/08a_helixprimes}
+
+% Kap. 15 — Bogenlängenvergleich: Parabel vs. Helix
+% ─────────────────────────────────────────────────────────
+% Numerischer Vergleich der Bogenlängen beider Kurven
+% über denselben Intervallen. Konvergenz der Abweichung
+% gegen 0 für wachsendes n.
+\include{chapters/09_beispiele}
+
+% ────────────────────────────────────────────────────────────
+\part{Die direkte Lösung — Von der Parabel zur Helix}
+% ────────────────────────────────────────────────────────────
+%
+% Die Frage: Kann man die Helix direkt aus der Parabel
+% herleiten — ohne den Umweg über Spirale und Kegel?
+% Die Antwort ist ja, und sie führt auf eine einzige Funktion:
+% Q(k) = √(48k+1), die alle geometrischen Koordinaten
+% der Helix algebraisch in sich trägt.
+%
+% Dieses Teil zeigt auch: die Entdeckungsreise war notwendig,
+% nicht umständlich. Ohne sie wäre Q(k) nicht zu verstehen.
+
+% Kap. 16 — Äquidistante Parametrisierung und die Größe Q(k)
+% ─────────────────────────────────────────────────────────
+% Äquidistante Spiralpunkte, √3 als gemeinsamer Skalierungsfaktor,
+% Fundamentalidentität (4n+3)² = 48k(n)+1,
+% exakte Umkehrformel n(k) = (√(48k+1)−3)/4,
+% alle Helixgrößen als Funktionen von Q(k),
+% ODE-Charakterisierung der Höhenfunktion,
+% exakte Helixparametrisierung ohne Zwischenschritte.
+\include{chapters/13_visualisierung}
+
+% Kap. 17 — Das allgemeine Konstruktionsschema
+% ─────────────────────────────────────────────────────────
+% Verallgemeinerung: Welche Helices entstehen aus anderen
+% Funktionen? Klassifikation nach Spiraltyp und Rotationsfläche.
+% Die Parabel als ausgezeichneter Spezialfall (Kegel = const. dz/dr).
+\include{chapters/08b_parabelhelix}
+
+% ────────────────────────────────────────────────────────────
+%  ABSCHLUSS
+% ────────────────────────────────────────────────────────────
+
+% Kap. 18 — Zusammenfassung und Ausblick
+% ─────────────────────────────────────────────────────────
+% Übersicht aller Hauptresultate, methodische Bedeutung,
+% offene Fragen und weiterführende Perspektiven.
+\include{chapters/11_zusammenfassung}
+
+% ────────────────────────────────────────────────────────────
+%  ANHANG
+% ────────────────────────────────────────────────────────────
+
+\appendix
+
+% Anhang A — Formelsammlung
+% ─────────────────────────────────────────────────────────
+% Kompakte Übersicht aller zentralen Formeln der Arbeit,
+% nach Themenbereichen geordnet. Dient als Nachschlagewerk.
+\include{chapters/10_formelsammlung}
+
+% Anhang B — Abbildungen und Grafiken
+% ─────────────────────────────────────────────────────────
+% Galerie aller relevanten Abbildungen in voller Größe.
+% Entspricht: 12_grafiken.tex
+% Die Bilder in diesem Kapitel sind bereits in den
+% jeweiligen Fachkapiteln eingebunden, hier in voller Seitengröße.
+\include{chapters/12_grafiken}
+
+% Anhang C — Numerische Berechnungen: Python-Code
+% ─────────────────────────────────────────────────────────
+% Python-Code zur Reproduktion aller numerischen Werte
+% (Bogenlängen, Krümmung, Torsion, Differenzenfolge).
+% Entspricht: appendix.tex
+\include{chapters/appendix}
+
+% ────────────────────────────────────────────────────────────
+%  LITERATURVERZEICHNIS
+% ────────────────────────────────────────────────────────────
+
+\printbibliography[heading=bibintoc]
+% bibintoc: Literaturverzeichnis erscheint im Inhaltsverzeichnis
+
+\end{document}

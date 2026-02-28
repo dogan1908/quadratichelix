@@ -1,0 +1,195 @@
+\chapter{Primzahlen auf der Helix}\label{ch:primes}
+
+Dieses Kapitel zeigt, wie die Kegelhelix eine natürliche geometrische Einbettung der Kongruenzklassen $n \equiv 1,5\pmod{6}$ liefert. Da alle Primzahlen $p > 3$ in genau diesen Klassen liegen (Satz~\ref{satz:primzahlen}), erscheinen sie als ausgezeichnete Teilmenge der ganzzahligen Helixpunkte.
+
+\section{Ganzzahlige Punkte auf der Helix}
+
+Wir beginnen damit zu bestimmen, bei welchen Winkeln $\theta$ die Helix ganzzahlige Höhen $z = n$ schneidet.
+
+\begin{satz}[Ganzzahlige Punkte]\label{thm:integer-points}
+Die Helix
+\[
+\gamma(\theta) = \begin{pmatrix}
+\frac{6}{\pi^2}\theta\cos\theta\\
+\frac{6}{\pi^2}\theta\sin\theta\\
+-\frac{3}{4} + \frac{3}{\pi}\theta
+\end{pmatrix}
+\]
+schneidet die Ebene $z = n$ beim Winkel
+\begin{equation}\label{eq:theta-n}
+\boxed{\theta_n = \frac{\pi}{3}n + \frac{\pi}{4}}
+\end{equation}
+für alle $n$, die $n \equiv 1, 5 \pmod{6}$ erfüllen.
+\end{satz}
+
+\begin{proof}
+Wir lösen die Gleichung $z(\theta_n) = n$:
+\begin{align}
+-\frac{3}{4} + \frac{3}{\pi}\theta_n &= n\\
+\frac{3}{\pi}\theta_n &= n + \frac{3}{4}\\
+\theta_n &= \frac{\pi}{3}\left(n + \frac{3}{4}\right)\\
+\theta_n &= \frac{\pi}{3}n + \frac{\pi}{4}
+\end{align}
+
+Diese Formel gilt für alle $n \in \mathbb{R}$. Allerdings entsprechen die Punkte auf der Helix den ganzzahligen Werten der ursprünglichen Folge $k(n)$ nur dann, wenn $n \equiv 1, 5 \pmod{6}$ gilt.
+\end{proof}
+
+\begin{beispiel}[Erste ganzzahlige Punkte]
+Die ersten ganzzahligen Punkte sind:
+\begin{align*}
+n = 1 &: \theta_1 = \frac{\pi}{3} + \frac{\pi}{4} = \frac{7\pi}{12} \approx 1.833\\
+n = 5 &: \theta_5 = \frac{5\pi}{3} + \frac{\pi}{4} = \frac{23\pi}{12} \approx 6.021\\
+n = 7 &: \theta_7 = \frac{7\pi}{3} + \frac{\pi}{4} = \frac{31\pi}{12} \approx 8.117\\
+n = 11 &: \theta_{11} = \frac{11\pi}{3} + \frac{\pi}{4} = \frac{47\pi}{12} \approx 12.305\\
+n = 13 &: \theta_{13} = \frac{13\pi}{3} + \frac{\pi}{4} = \frac{55\pi}{12} \approx 14.398
+\end{align*}
+\end{beispiel}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{bilder/kegelhelix}
+  \caption{Zwei überlagerte Kegelhelizes: Die blaue Kurve verbindet die
+    ganzzahligen Punkte mit $n \equiv 1 \pmod{6}$ (Major-Steps,
+    $\Delta\theta = 4\pi/3$), die orangefarbene Kurve die Punkte mit
+    $n \equiv 5 \pmod{6}$ (Minor-Steps, $\Delta\theta = 2\pi/3$).
+    Die orangen Kugeln markieren alle ganzzahligen Werte $k(n)$ auf der
+    Helix; Primzahlen und zusammengesetzte Zahlen der Folge sind beide
+    vertreten. Die unterschiedliche Windungsdichte der beiden Kurven
+    spiegelt das alternierende Gap-Twin-Muster der Folge wider.}
+  \label{fig:kegelhelix_twin_gap}
+\end{figure}
+
+\section{Das Winkelabstands-Muster}
+
+\begin{proposition}[Alternierendes Muster]\label{prop:angular-spacing}
+Die Winkelabstände zwischen aufeinanderfolgenden ganzzahligen Punkten folgen einem alternierenden Muster:
+\begin{align}
+\Delta\theta_{\text{major}} &= \theta_{n+4} - \theta_n = \frac{4\pi}{3} \approx 4.189 \quad \text{(für } n \equiv 1 \pmod{6}\text{)}\\
+\Delta\theta_{\text{minor}} &= \theta_{n+2} - \theta_n = \frac{2\pi}{3} \approx 2.094 \quad \text{(für } n \equiv 5 \pmod{6}\text{)}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Direkte Rechnung:
+\begin{align}
+\theta_{n+4} - \theta_n &= \left(\frac{\pi}{3}(n+4) + \frac{\pi}{4}\right) - \left(\frac{\pi}{3}n + \frac{\pi}{4}\right) = \frac{4\pi}{3}\\
+\theta_{n+2} - \theta_n &= \left(\frac{\pi}{3}(n+2) + \frac{\pi}{4}\right) - \left(\frac{\pi}{3}n + \frac{\pi}{4}\right) = \frac{2\pi}{3}
+\end{align}
+\end{proof}
+
+\begin{bemerkung}
+Dieses alternierende Muster aus $\frac{4\pi}{3}$ und $\frac{2\pi}{3}$ entspricht geometrisch den alternierenden „großen Schritten“ und „kleinen Schritten“ in der ursprünglichen Differenzfolge.
+\end{bemerkung}
+
+\section{Geometrisches Korollar: Alle Primzahlen auf der Helix}
+
+Wir formulieren nun das zentrale geometrische Korollar der vorangehenden Konstruktion.
+
+\begin{satz}[Primzahlen als Teilmenge der Helix]\label{thm:main-result}
+Alle Primzahlen $p > 3$ liegen als diskrete Punkte auf der konischen Helix bei Winkeln
+\begin{equation}\label{eq:prime-angles}
+\boxed{\theta_p = \frac{\pi}{3}p + \frac{\pi}{4}}
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Der Beweis ist ein direktes Korollar zweier bekannter Resultate:
+
+\textbf{Schritt 1 (Klassische Zahlentheorie, Satz~\ref{satz:primzahlen}).} 
+Alle Primzahlen $p > 3$ erfüllen $p \equiv 1$ oder $5 \pmod{6}$.
+
+\textbf{Schritt 2 (Geometrische Konstruktion, Satz~\ref{thm:integer-points}).}
+Die Helix schneidet die Ebene $z = n$ beim Winkel $\theta_n = \frac{\pi}{3}n + \frac{\pi}{4}$
+für alle $n \equiv 1, 5 \pmod{6}$.
+
+\textbf{Schlussfolgerung.} Da jede Primzahl $p > 3$ die Bedingung aus Schritt~1 erfüllt,
+und die Helix nach Schritt~2 bei genau diesen Kongruenzklassen ganzzahlige Höhen schneidet,
+liegt jede Primzahl $p > 3$ bei dem Winkel $\theta_p = \frac{\pi}{3}p + \frac{\pi}{4}$
+auf der Helix. 
+
+\textbf{Wichtige Einschränkung.} Die Umkehrung gilt nicht: Nicht jeder
+ganzzahlige Punkt der Helix entspricht einer Primzahl (siehe
+Abschnitt~\ref{sec:nicht_prim}).
+\end{proof}
+
+\begin{beispiel}[Erste Primzahlen auf der Helix]
+Die ersten Primzahlen größer als 3 und ihre Positionen:
+\begin{align*}
+p = 5 &: \theta_5 = \frac{5\pi}{3} + \frac{\pi}{4} = \frac{23\pi}{12} \approx 6.021\\
+p = 7 &: \theta_7 = \frac{7\pi}{3} + \frac{\pi}{4} = \frac{31\pi}{12} \approx 8.117\\
+p = 11 &: \theta_{11} = \frac{11\pi}{3} + \frac{\pi}{4} = \frac{47\pi}{12} \approx 12.305\\
+p = 13 &: \theta_{13} = \frac{13\pi}{3} + \frac{\pi}{4} = \frac{55\pi}{12} \approx 14.398\\
+p = 17 &: \theta_{17} = \frac{17\pi}{3} + \frac{\pi}{4} = \frac{71\pi}{12} \approx 18.587\\
+p = 19 &: \theta_{19} = \frac{19\pi}{3} + \frac{\pi}{4} = \frac{79\pi}{12} \approx 20.682\\
+p = 23 &: \theta_{23} = \frac{23\pi}{3} + \frac{\pi}{4} = \frac{95\pi}{12} \approx 24.870
+\end{align*}
+\end{beispiel}
+
+\section{Geometrische Interpretation}
+
+\begin{korollar}[Primverteilung auf der Helix]
+Die Primzahlen größer als 3 bilden eine diskrete Teilmenge der Helix, deren Abstände durch die Primzahllücken in den Kongruenzklassen $1, 5 \pmod{6}$ bestimmt werden.
+\end{korollar}
+
+\begin{bemerkung}[Bezug zu Primzahllücken]
+Wenn $p$ und $q$ aufeinanderfolgende Primzahlen mit $p, q > 3$ sind, hängt die Bogenlänge entlang der Helix zwischen diesen beiden Punkten von der Primzahllücke $q - p$ ab.
+
+Für Zwillingsprimzahlen ($q = p + 2$):
+\[
+\Delta\theta = \theta_q - \theta_p = \frac{2\pi}{3}
+\]
+
+Für Cousin-Primzahlen ($q = p + 4$):
+\[
+\Delta\theta = \theta_q - \theta_p = \frac{4\pi}{3}
+\]
+\end{bemerkung}
+
+\section{Nicht-Primzahlen auf der Helix}\label{sec:nicht_prim}
+
+Die Helix enthält nicht nur Primzahlen. Da sie alle Indizes der
+Kongruenzklassen $1$ und $5$ modulo~$6$ geometrisch einbettet, liegen
+auch sämtliche zusammengesetzten Zahlen dieser Klassen auf der Kurve.
+
+\begin{beispiel}[Erste zusammengesetzte Zahl auf der Helix]
+Die erste zusammengesetzte Zahl auf der Helix ist $n = 25 = 5^2$:
+\[
+\theta_{25} = \frac{25\pi}{3} + \frac{\pi}{4} = \frac{103\pi}{12} \approx 26.964
+\]
+\end{beispiel}
+
+\begin{bemerkung}[Vollständige Charakterisierung]
+Die Helix enthält genau die Menge $\{n \in \mathbb{Z}_{>0} : n \equiv 1, 5 \pmod{6}\}$.
+Die Primzahlen $p > 3$ bilden darin eine ausgezeichnete, aber nicht
+isolierbare Teilmenge. Die Zahlen $2$, $3$ sowie alle $n$ mit
+$n \equiv 0, 2, 3, 4 \pmod{6}$ liegen nicht auf der Helix.
+\end{bemerkung}
+
+\section{Asymptotische Dichte}
+
+\begin{proposition}[Dichte der Primzahlen auf der Helix]
+Nach dem Primzahlsatz nähert sich die Dichte der Primzahlen unter den ganzzahligen Punkten der Helix asymptotisch gegen Null:
+\[
+\lim_{N \to \infty} \frac{\#\{p \leq N : p \text{ prim}, p > 3\}}{\#\{n \leq N : n \equiv 1, 5 \pmod{6}\}} = 0
+\]
+\end{proposition}
+
+\begin{proof}
+Der Zähler wächst wie $\sim \frac{N}{\ln N}$ (Primzahlsatz), während der Nenner wie $\sim \frac{N}{3}$ wächst (da genau $\frac{1}{3}$ aller Zahlen $n \equiv 1, 5 \pmod{6}$ erfüllen). Somit:
+\[
+\frac{N/\ln N}{N/3} = \frac{3}{\ln N} \to 0 \quad\text{für } N \to \infty
+\]
+\end{proof}
+
+\section{Visualisierung}
+
+\begin{bemerkung}[Vergleich mit anderen Primspiralen]
+Im Gegensatz zur Ulam-Spirale oder Sacks-Spirale, die empirisch entdeckte Muster darstellen, ist unsere Helix aus den arithmetischen Eigenschaften einer spezifischen quadratischen Folge \emph{abgeleitet}. Das Auftreten aller Primzahlen $> 3$ ist ein \emph{Theorem}, keine Beobachtung.
+\end{bemerkung}
+
+\section{Offene Fragen}
+
+\begin{enumerate}
+\item Kann die Helixstruktur Einblicke in Primzahllücken oder die Verteilung von Zwillingsprimzahlen liefern?
+\item Gibt es eine natürliche Erweiterung auf andere kongruenzbasierte Folgen?
+\end{enumerate}

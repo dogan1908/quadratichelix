@@ -1,0 +1,325 @@
+\chapter{Arithmetische Grundlagen}\label{sec:arithmetik}
+
+In diesem Kapitel untersuchen wir die zahlentheoretischen Eigenschaften der Folge~\eqref{eq:k_main} und leiten die Struktur ihrer Differenzen her.
+
+\section{Herleitung über Mittelwerte von Quadratsummen}
+
+Die Folge $k(n)$ entsteht natürlich aus der klassischen Summenformel für Quadratzahlen. Für die Summe der ersten $n$ Quadrate gilt bekanntlich
+\begin{equation}\label{eq:quadratsumme}
+S_n = \sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}.
+\end{equation}
+
+Der arithmetische Mittelwert dieser Quadrate lautet
+\begin{equation}
+M_n = \frac{S_n}{n} = \frac{(n+1)(2n+1)}{6} = \frac{2n^2 + 3n + 1}{6} = k(n).
+\end{equation}
+
+\begin{bemerkung}
+Die Folge $k(n)$ gibt somit den \emph{durchschnittlichen Wert} der ersten $n$ Quadratzahlen an. Es ist die parabolische Interpolationsform des arithmetischen Mittels. Diese Interpretation ist für das Verständnis der späteren geometrischen Konstruktion wichtig, da sie die Verbindung zwischen diskreter Summation und kontinuierlicher Geometrie herstellt.
+\end{bemerkung}
+
+Die folgende Tabelle illustriert die Struktur der Quadratsummen und ihrer Mittelwerte für die ersten fünfzehn Werte:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{c|S[table-format=1.0]*{14}{>{\raggedleft\arraybackslash}X}} 
+\toprule
+$n$ & \textbf{1}& 2 & 3 & 4 & \textbf{5} & 6 & \textbf{7} & 8 & 9 & 10 & \textbf{11} & 12 & \textbf{13} & 14 & 15 \\
+\midrule
+$n^{2}$ & 1& 4 & 9 & 16 & 25 & 36 & 49 & 64 & 81 & 100 & 121 & 144 & 169 & 196 & 225 \\
+\midrule
+$\smash{\textstyle\sum_{k=1}^{n} k^2}$ & 1& 5 & 14 & 30 & 55 & 91 & 140 & 204 & 285 & 385 & 506 & 650 & 819 & 1015 & 1240 \\
+\midrule
+$M_n$ & \textbf{1} & {\scriptsize 2.5} & {\scriptsize $4.\overline{6}$} & {\scriptsize 7.5} & \textbf{11} & {\scriptsize $15.1\overline{6}$} & \textbf{20} & {\scriptsize 25.5} & {\scriptsize $31.\overline{6}$} & {\scriptsize 38.5} & \textbf{46} & {\scriptsize $54.1\overline{6}$} & \textbf{63} & {\scriptsize 72.5} & {\scriptsize $82.\overline{6}$} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Die fettgedruckten Werte zeigen die ganzzahligen Mittelwerte, die genau für $n \equiv 1, 5 \pmod{6}$ auftreten.
+
+\begin{bemerkung}[Verbindung zur OEIS: A164576]
+	Die Folge der ganzzahligen Mittelwerte
+	\[
+	1,\; 11,\; 20,\; 46,\; 63,\; 105,\; 130,\; 188,\;\ldots
+	\]
+	ist in der OEIS unter \href{https://oeis.org/A164576}{A164576}~\cite{OEIS}
+	verzeichnet als \emph{„Integer averages of the set of the first positive
+		squares up to some $n^2$"} -- exakt die Folge $k(n)$, deren Entdeckung
+	am Anfang dieser Arbeit steht.
+	
+	Die OEIS-Formel (Colin Barker, 2015) lautet:
+	\[
+	a(j) = \frac{1}{4}\bigl(12j^2 - 6j + (-1)^j(4j-1) + 1\bigr),
+	\qquad j = 1, 2, 3, \ldots
+	\]
+	Sie verwendet einen \emph{laufenden} Index $j$, der die ganzzahligen
+	Stellen $n \equiv 1, 5 \pmod{6}$ der Reihe nach durchnummeriert.
+	Der Faktor $(-1)^j$ ist ein \emph{Quasi-Polynom der Periode~$2$}:
+	Er kodiert beide Kongruenzklassen in einem einzigen Ausdruck -- für
+	ungerades $j$ (also $n \equiv 1 \pmod{6}$) und gerades $j$
+	(also $n \equiv 5 \pmod{6}$) nimmt er abwechselnd die Werte
+	$+1$ und $-1$ an.
+	
+	Die Verbindung zu $k(n)$ ergibt sich durch Substitution von
+	$A007310(j)$ -- der Folge der zu $6$ teilerfremden positiven
+	ganzen Zahlen~\cite{OEIS}:
+	\[
+	a(j) = k\!\bigl(A007310(j)\bigr),
+	\]
+	wobei die beiden Zweige exakt:
+	\[
+	k(A007310(j)) =
+	\begin{cases}
+		\dfrac{(2j-1)(3j-1)}{2} & j \text{ ungerade } (n \equiv 1 \pmod{6}), \\[8pt]
+		\dfrac{j(6j-1)}{2}      & j \text{ gerade }   (n \equiv 5 \pmod{6})
+	\end{cases}
+	\]
+	ergeben. Die vorliegende Formel $k(n) = \tfrac{1}{6}(2n^2+3n+1)$
+	ist einfacher und direkter: Sie arbeitet mit den tatsächlichen
+	$n$-Werten statt mit einem laufenden Index und benötigt daher
+	keinen $(-1)^n$-Korrekturterm.
+\end{bemerkung}
+
+\clearpage
+
+\section{Kongruenzbedingung für ganzzahlige Werte}
+
+\begin{satz}
+Die Folge $k(n)$ nimmt genau dann ganzzahlige Werte an, wenn
+\begin{equation}
+n \equiv 1, 5 \pmod{6}.
+\end{equation}
+\end{satz}
+
+\begin{proof}
+Wir untersuchen $2n^2 + 3n + 1 \pmod{6}$ für alle Restklassen:
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n \pmod{6}$ & $n^2 \pmod{6}$ & $2n^2 \pmod{6}$ & $3n \pmod{6}$ & Summe $\pmod{6}$ \\
+\midrule
+0 & 0 & 0 & 0 & 1 \\
+1 & 1 & 2 & 3 & 0 \\
+2 & 4 & 2 & 0 & 3 \\
+3 & 3 & 0 & 3 & 4 \\
+4 & 4 & 2 & 0 & 3 \\
+5 & 1 & 2 & 3 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{satz}[Primzahleigenschaft]\label{satz:primzahlen}
+Alle Primzahlen $p > 3$ liegen in den Klassen $n \equiv 1, 5 \pmod{6}$.
+\end{satz}
+
+\begin{proof}
+Jede Primzahl $p > 3$ ist teilerfremd zu~$6$, da sie weder durch~$2$ noch
+durch~$3$ teilbar ist. Die zu~$6$ teilerfremden Restklassen sind genau
+$1$ und $5$ modulo~$6$~\cite[Kap.\,1]{IrelandRosen1990}.
+\end{proof}
+
+\section{Wertetabelle}
+
+\begin{table}[htbp]
+\centering
+\caption{Ganzzahlige Punkte der Kurve}
+\begin{tabular}{*{16}{c}}
+\toprule
+$n$ & 1 & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 25 & 29 & 31 & 35 & 37 & 41 & 43 \\
+\midrule
+$k(n)$ & 1 & 11 & 20 & 46 & 63 & 105 & 130 & 188 & 221 & 295 & 336 & 426 & 475 & 581 & 638 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{bilder/Quadratische_kurve1}
+  \caption{Die quadratische Kurve $k(n) = \tfrac{1}{6}(2n^2+3n+1)$ als stetige
+    Parabel mit ihrer numerischen Wertetabelle. Die orangen Punkte markieren die
+    ganzzahligen Werte bei $n \equiv 1,5 \pmod{6}$; die violetten Punkte
+    entsprechen den nicht-ganzzahligen Zwischenwerten. Das Wachstum der Folge
+    ist bereits bei den ersten Werten $(1,\,1),\,(5,\,11),\,(7,\,20)$ deutlich
+    erkennbar.}
+  \label{fig:quadratische_kurve}
+\end{figure}
+
+\section{Differenzen: Minor und Major Steps}
+
+\begin{table}[htbp]
+\centering
+\caption{Differenzen der ganzzahligen Werte}
+\begin{tabular}{*{15}{c}}
+\toprule
+$\Delta k$ & 10 & 9 & 26 & 17 & 42 & 25 & 58 & 33 & 74 & 41 & 90 & 49 & 106 & 57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Generating Function der Folge \texorpdfstring{$k(n)$}{k(n)}}
+
+Wir betrachten die Folge der quadratischen Mittelwerte
+
+
+\[
+  k(n) \coloneqq \frac{1}{n}\sum_{j=1}^{n} j^{2}
+  = \frac{2n^{2} + 3n + 1}{6}, \qquad n \ge 1.
+\]
+
+
+
+Zu dieser Folge definieren wir die gewöhnliche Generating Function
+
+
+\[
+  K(x) \coloneqq \sum_{n=1}^{\infty} k(n)\,x^{n}.
+\]
+
+
+
+\begin{satz}
+Die Generating Function von $k(n)$ ist eine rationale Funktion und hat die Form
+
+
+\[
+  K(x)
+  = \frac{1}{6}\left(
+      2\,\frac{x(1+x)}{(1-x)^{3}}
+      + 3\,\frac{x}{(1-x)^{2}}
+      + \frac{x}{1-x}
+    \right),
+\]
+
+
+insbesondere also
+
+
+\[
+  K(x) = \sum_{n=1}^{\infty} \frac{2n^{2} + 3n + 1}{6}\,x^{n}.
+\]
+
+
+\end{satz}
+
+\begin{proof}
+Aus der expliziten Darstellung
+
+
+\[
+  k(n) = \frac{2n^{2} + 3n + 1}{6}
+\]
+
+
+folgt zunächst
+
+
+\[
+  K(x)
+  = \sum_{n=1}^{\infty} k(n)\,x^{n}
+  = \frac{1}{6}\sum_{n=1}^{\infty} (2n^{2} + 3n + 1)\,x^{n}.
+\]
+
+
+Wir zerlegen die Summe in drei Standardreihen:
+
+
+\[
+  K(x)
+  = \frac{1}{6}\left(
+      2\sum_{n=1}^{\infty} n^{2}x^{n}
+      + 3\sum_{n=1}^{\infty} n x^{n}
+      + \sum_{n=1}^{\infty} x^{n}
+    \right).
+\]
+
+
+Für diese Reihen sind die geschlossenen Formen bekannt:
+
+
+\[
+  \sum_{n=1}^{\infty} x^{n} = \frac{x}{1-x}, \qquad
+  \sum_{n=1}^{\infty} n x^{n} = \frac{x}{(1-x)^{2}}, \qquad
+  \sum_{n=1}^{\infty} n^{2} x^{n} = \frac{x(1+x)}{(1-x)^{3}},
+\]
+
+
+wobei alle Reihen für $|x|<1$ konvergieren. Einsetzen liefert
+
+
+\[
+  K(x)
+  = \frac{1}{6}\left(
+      2\,\frac{x(1+x)}{(1-x)^{3}}
+      + 3\,\frac{x}{(1-x)^{2}}
+      + \frac{x}{1-x}
+    \right).
+\]
+
+
+Damit ist die angegebene Darstellung gezeigt.
+\end{proof}
+
+\begin{bemerkung}
+Die rationale Struktur von $K(x)$ spiegelt wider, dass $k(n)$ durch ein Polynom zweiten Grades in $n$ beschrieben wird. Aus der Darstellung von $K(x)$ lässt sich etwa eine lineare Rekurrenz für $k(n)$ gewinnen, indem man den gemeinsamen Nenner $(1-x)^{3}$ betrachtet und die Koeffizienten von $x^{n}$ vergleicht. 
+
+Zugleich entsteht $K(x)$ als Linearkombination der Generating Functions von $n$, $n^{2}$ und der konstanten Folge $1$. Damit fügt sich $k(n)$ natürlich in den Kontext einfacher linearer und quadratischer Folgen ein. Die Generating Function bietet eine alternative, analytische Sicht auf dieselbe Struktur, die in den kongruenztheoretischen Überlegungen (Satz~\ref{satz:primzahlen}) bereits diskret sichtbar wird.
+\end{bemerkung}
+
+\subsection{Lineare Rekurrenz aus der Generating Function}
+
+Aus der rationalen Darstellung von $K(x)$ lässt sich unmittelbar eine lineare Rekurrenz für die Folge $k(n)$ gewinnen. Dazu schreiben wir
+
+
+\[
+  K(x) = \sum_{n=1}^{\infty} k(n)\,x^{n}
+\]
+
+
+und betrachten den Faktor $(1-x)^{3}$:
+
+
+\[
+  (1-x)^{3} K(x)
+  = (1 - 3x + 3x^{2} - x^{3}) \sum_{n=1}^{\infty} k(n)\,x^{n}.
+\]
+
+
+Entwickelt man das Produkt und vergleicht die Koeffizienten von $x^{n}$ für hinreichend große $n$, so erhält man
+
+
+\[
+  k(n) - 3k(n-1) + 3k(n-2) - k(n-3) = 0 \qquad \text{für } n \ge 4.
+\]
+
+
+Damit gilt die lineare Rekurrenz
+
+
+\[
+  k(n) = 3k(n-1) - 3k(n-2) + k(n-3), \qquad n \ge 4,
+\]
+
+
+mit Anfangswerten
+
+
+\[
+  k(1) = 1,\quad k(2) = \frac{5}{2},\quad k(3) = \frac{14}{3}.
+\]
+
+
+
+\begin{bemerkung}
+Die Rekurrenz spiegelt die Tatsache wider, dass $k(n)$ durch ein Polynom zweiten Grades in $n$ gegeben ist: Eine Folge, die von einem Polynom vom Grad $d$ beschrieben wird, erfüllt stets eine lineare Rekurrenz konstanter Ordnung $d+1$ mit konstanten Koeffizienten. Im vorliegenden Fall ist $d=2$, und die Ordnung der Rekurrenz ist $3$.
+
+Zusammen mit der expliziten Darstellung
+
+
+\[
+  k(n) = \frac{2n^{2} + 3n + 1}{6}
+\]
+
+
+und der kongruenztheoretischen Bedingung für ganzzahlige Werte (Abschnitt~\ref{sec:arithmetik}) liefert die Generating Function damit eine alternative, analytische Sicht auf dieselbe Struktur. Sie verknüpft die diskrete Summenformel, die quadratische Gestalt von $k(n)$ und die arithmetischen Muster der Folge in einem gemeinsamen Rahmen.
+\end{bemerkung}

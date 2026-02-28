@@ -1,0 +1,346 @@
+\chapter{Geometrie der Kegelstrahlen: Ebenen, Winkel und Wachstum}
+\label{sec:kegelstrahlen}
+
+\section{Überblick}
+
+Die ganzzahligen Punkte der Folge $k(n)$ liegen auf diskreten
+Mantellinien des Kegels. Je zwei benachbarte Mantellinien spannen eine
+Dreiecksfläche auf, deren Lage im Raum vollständig durch die
+Kegelparameter bestimmt ist. In diesem Kapitel werden die Ebenengleichung,
+der Kippwinkel, die Winkel zwischen den Strahlen sowie die
+Wachstumsrate der Radien hergeleitet. Als konkretes Beispiel wird
+die Dreiecksfläche bei $n = 19$ berechnet.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Grundlagen: Mantellinien des Kegels}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Der Kegel ist durch die Gleichung
+\[
+  z = -\frac{3}{4} + \frac{\pi}{2}\,r
+\]
+definiert, mit Spitze im Punkt $P_0 = (0, 0, -\tfrac{3}{4})$.
+Eine Mantellinie bei Azimutwinkel $\varphi$ verläuft von $P_0$ in Richtung
+\[
+  \vec{v}(\varphi)
+  = \begin{pmatrix}\cos\varphi\\ \sin\varphi\\ \pi/2\end{pmatrix}.
+\]
+Der Faktor $\pi/2$ in der $z$-Komponente ergibt sich direkt aus der
+Kegelsteigung $dz/dr = \pi/2$.
+
+Die Länge dieses Richtungsvektors (pro Einheit $\Delta r = 1$) ist:
+\[
+  |\vec{v}| = \sqrt{1^2 + \left(\frac{\pi}{2}\right)^2}
+            = \sqrt{1 + \frac{\pi^2}{4}}
+            \approx 1{,}86209589.
+\]
+
+\subsection*{Ganzzahlige Punkte und ihre Radien}
+
+Bei Höhe $z = n$ liegt der Punkt auf der Mantellinie bei Radius
+\[
+  r_n = \frac{z + \tfrac{3}{4}}{\pi/2}
+      = \frac{2}{\pi}\!\left(n + \frac{3}{4}\right)
+      = \frac{2n}{\pi} + \frac{3}{2\pi}.
+\]
+Der Radius wächst \emph{linear} in $n$ mit der Rate
+
+\begin{equation}\label{eq:wachstumsrate}
+  \frac{dr_n}{dn} = \frac{2}{\pi} \approx 0{,}63661977.
+\end{equation}
+
+Die folgende Tabelle zeigt die Radien für die ersten ganzzahligen
+Indizes $n \equiv 1, 5 \pmod{6}$:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\caption{Radien $r_n = \tfrac{2}{\pi}n + \tfrac{3}{2\pi}$ der ganzzahligen
+  Folgewerte auf dem Kegel.}
+\begin{tabular}{ccc}
+\toprule
+$n$ & $r_n = \tfrac{2n}{\pi}+\tfrac{3}{2\pi}$ & $r_n$ (numerisch) \\
+\midrule
+ 1  & $\tfrac{2}{\pi}+\tfrac{3}{2\pi} = \tfrac{7}{2\pi}$  &  1{,}11408460 \\
+ 5  & $\tfrac{10}{\pi}+\tfrac{3}{2\pi} = \tfrac{23}{2\pi}$ &  3{,}66056369 \\
+ 7  & $\tfrac{14}{\pi}+\tfrac{3}{2\pi} = \tfrac{31}{2\pi}$ &  4{,}93380324 \\
+11  & $\tfrac{22}{\pi}+\tfrac{3}{2\pi} = \tfrac{47}{2\pi}$ &  7{,}48028233 \\
+13  & $\tfrac{26}{\pi}+\tfrac{3}{2\pi} = \tfrac{55}{2\pi}$ &  8{,}75352187 \\
+17  & $\tfrac{34}{\pi}+\tfrac{3}{2\pi} = \tfrac{71}{2\pi}$ & 11{,}30000096 \\
+19  & $\tfrac{38}{\pi}+\tfrac{3}{2\pi} = \tfrac{79}{2\pi}$ & 12{,}57324050 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Lineare Wachstumsrate]
+Die Radialdifferenz zwischen zwei aufeinanderfolgenden Mantellinien
+ist konstant:
+\[
+  \Delta r_{\text{Minor}} = \frac{2}{\pi}\cdot 2 = \frac{4}{\pi}
+  \approx 1{,}27324000,
+  \qquad
+  \Delta r_{\text{Major}} = \frac{2}{\pi}\cdot 4 = \frac{8}{\pi}
+  \approx 2{,}54647909.
+\]
+Dies ist eine direkte Konsequenz der Linearität~\eqref{eq:wachstumsrate}.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Winkelabstände der Mantellinien in der \texorpdfstring{$xy$}{xy}-Ebene}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Die Azimutwinkel der ganzzahligen Punkte folgen aus
+$\theta_n = \tfrac{\pi}{3}n + \tfrac{\pi}{4}$. Aufeinanderfolgende
+Punkte unterscheiden sich um:
+
+\begin{align*}
+  \Delta\varphi_{\text{Minor}} &= \frac{\pi}{3}\cdot 2 = \frac{2\pi}{3}
+    = 120^\circ, \\
+  \Delta\varphi_{\text{Major}} &= \frac{\pi}{3}\cdot 4 = \frac{4\pi}{3}
+    = 240^\circ.
+\end{align*}
+
+Beide zusammen ergeben eine vollständige Umdrehung
+$\Delta\varphi_{\text{Minor}} + \Delta\varphi_{\text{Major}} = 2\pi$.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Winkel zwischen zwei Mantellinien im Raum}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Zwei Mantellinien mit Azimutdifferenz $\Delta\varphi$ haben die
+Richtungsvektoren
+\[
+  \vec{v}_1 = \begin{pmatrix}1\\0\\\pi/2\end{pmatrix},
+  \qquad
+  \vec{v}_2 = \begin{pmatrix}\cos\Delta\varphi\\\sin\Delta\varphi\\\pi/2\end{pmatrix}.
+\]
+
+Das Skalarprodukt lautet:
+\[
+  \vec{v}_1 \cdot \vec{v}_2
+  = \cos\Delta\varphi + \left(\frac{\pi}{2}\right)^2
+  = \cos\Delta\varphi + \frac{\pi^2}{4}.
+\]
+
+Da $|\vec{v}_1| = |\vec{v}_2| = \sqrt{1+\pi^2/4}$, ergibt sich:
+\[
+  \cos\theta
+  = \frac{\cos\Delta\varphi + \pi^2/4}{1 + \pi^2/4}.
+\]
+
+Für Minor und Major Steps gilt $\cos(120^\circ) = \cos(240^\circ) = -\tfrac{1}{2}$,
+also:
+\[
+  \cos\theta
+  = \frac{-\tfrac{1}{2} + \tfrac{\pi^2}{4}}{1 + \tfrac{\pi^2}{4}}
+  = \frac{\pi^2 - 2}{\pi^2 + 4}
+  \approx 0{,}56739934.
+\]
+
+\begin{satz}[Winkel zwischen den Mantellinien]
+Der räumliche Winkel zwischen zwei aufeinanderfolgenden Mantellinien
+(sowohl Minor als auch Major Step) beträgt:
+\begin{equation}
+  \theta = \arccos\!\left(\frac{\pi^2 - 2}{\pi^2 + 4}\right)
+  \approx 55{,}43092771^\circ.
+\end{equation}
+\end{satz}
+
+\begin{bemerkung}
+Obwohl die Azimutwinkel $120^\circ$ und $240^\circ$ verschieden sind, ist der
+räumliche Winkel zwischen den Mantellinien in beiden Fällen gleich.
+Der Grund: $\cos(120^\circ) = \cos(240^\circ) = -\tfrac{1}{2}$, sodass
+die $z$-Komponente $\pi/2$ in beiden Fällen denselben Einfluss hat
+und die unterschiedlichen Öffnungswinkel in der Ebene auf denselben
+räumlichen Winkel führt.
+\end{bemerkung}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Ebenengleichung und Kippwinkel der Dreiecksfläche}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Zwei Mantellinien spannen eine Dreiecksfläche auf. Deren
+Normalvektor erhält man durch das Kreuzprodukt:
+\[
+  \vec{n}
+  = \vec{v}_1 \times \vec{v}_2
+  = \begin{vmatrix}\vec{e}_x & \vec{e}_y & \vec{e}_z\\
+      1 & 0 & \pi/2\\
+      \cos\Delta\varphi & \sin\Delta\varphi & \pi/2
+    \end{vmatrix}.
+\]
+
+Ausmultiplizieren liefert:
+\begin{align*}
+  n_x &= 0\cdot\tfrac{\pi}{2} - \tfrac{\pi}{2}\cdot\sin\Delta\varphi
+       = -\frac{\pi}{2}\sin\Delta\varphi, \\
+  n_y &= \tfrac{\pi}{2}\cdot\cos\Delta\varphi - 1\cdot\tfrac{\pi}{2}
+       = \frac{\pi}{2}(\cos\Delta\varphi - 1), \\
+  n_z &= 1\cdot\sin\Delta\varphi - 0\cdot\cos\Delta\varphi
+       = \sin\Delta\varphi.
+\end{align*}
+
+Für $\Delta\varphi = 120^\circ$ ($\sin 120^\circ = \tfrac{\sqrt{3}}{2}$,
+$\cos 120^\circ = -\tfrac{1}{2}$):
+\[
+  \vec{n}
+  = \begin{pmatrix}
+      -\dfrac{\pi\sqrt{3}}{4}\\[6pt]
+      -\dfrac{3\pi}{4}\\[6pt]
+      \dfrac{\sqrt{3}}{2}
+    \end{pmatrix}
+  \approx
+  \begin{pmatrix}-1{,}36034952\\-2{,}35619449\\0{,}86602540\end{pmatrix},
+  \qquad
+  |\vec{n}| \approx 2{,}85520635.
+\]
+
+Der Kippwinkel der Dreiecksfläche zur $xy$-Ebene ist der Winkel
+zwischen $\vec{n}$ und der $z$-Achse:
+\[
+  \gamma
+  = \arccos\!\left(\frac{|n_z|}{|\vec{n}|}\right)
+  = \arccos\!\left(\frac{\sqrt{3}/2}{|\vec{n}|}\right)
+  \approx \arccos(0{,}30331447).
+\]
+
+\begin{satz}[Kippwinkel der Dreiecksfläche]
+\begin{equation}
+  \gamma = \arccos\!\left(\frac{|{n}_z|}{|\vec{n}|}\right)
+  \approx 72{,}34321285^\circ.
+\end{equation}
+Die Dreiecksfläche steht also fast senkrecht zur $xy$-Ebene,
+was dem Bild des steil aufragenden Kegels entspricht.
+\end{satz}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Fläche des Dreiecks bei \texorpdfstring{$n = 19$}{n=19}}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Als konkretes Beispiel berechnen wir die Dreiecksfläche, die von den
+zwei Mantellinien der Twin-Zone bei $n = 19$ aufgespannt wird.
+
+\subsection*{Schritt 1 — Eckpunkte bestimmen}
+
+Der Radius bei $z = 19$:
+\[
+  r_{19}
+  = \frac{2\cdot 19}{\pi} + \frac{3}{2\pi}
+  = \frac{79}{2\pi}
+  \approx 12{,}57324050.
+\]
+
+Die drei Eckpunkte des Dreiecks (Spitze $A$, und zwei Punkte $B$, $C$
+auf der Kegeloberfläche mit $\Delta\varphi = 120^\circ$):
+\begin{align*}
+  A &= \left(0,\; 0,\; -\tfrac{3}{4}\right), \\
+  B &= \left(r_{19},\; 0,\; 19\right)
+     \approx (12{,}573241,\; 0,\; 19), \\
+  C &= \left(r_{19}\cos 120^\circ,\; r_{19}\sin 120^\circ,\; 19\right)
+     \approx (-6{,}286621,\; 10{,}888746,\; 19).
+\end{align*}
+
+\subsection*{Schritt 2 — Seitenlängen bestimmen}
+
+\textbf{Seiten $|AB|$ und $|AC|$} (Mantellinien):
+
+Da beide Mantellinien zur selben Höhe $z = 19$ führen, gilt
+$|AB| = |AC|$. Die Mantellinienlänge berechnet sich als:
+\[
+  |AB|
+  = r_{19}\cdot|\vec{v}|
+  = \frac{79}{2\pi}\cdot\sqrt{1+\frac{\pi^2}{4}}
+  \approx 12{,}573241\cdot 1{,}862096
+  \approx 23{,}41257946.
+\]
+
+\textbf{Basis $|BC|$} (Kreissehne bei Radius $r_{19}$ und Winkel $120^\circ$):
+\[
+  |BC|
+  = 2\,r_{19}\sin\!\left(\frac{120^\circ}{2}\right)
+  = 2\,r_{19}\sin 60^\circ
+  = 2\,r_{19}\cdot\frac{\sqrt{3}}{2}
+  = r_{19}\sqrt{3}
+  = \frac{79\sqrt{3}}{2\pi}
+  \approx 21{,}77749137.
+\]
+
+\subsection*{Schritt 3 — Fläche über Kreuzprodukt}
+
+Die Kantenvektoren vom Punkt $A$ aus:
+\[
+  \overrightarrow{AB} = B - A
+  = \begin{pmatrix}r_{19}\\0\\19+\tfrac{3}{4}\end{pmatrix}
+  = \begin{pmatrix}79/(2\pi)\\0\\79/4\end{pmatrix},
+  \qquad
+  \overrightarrow{AC} = C - A
+  = \begin{pmatrix}-r_{19}/2\\ r_{19}\sqrt{3}/2\\79/4\end{pmatrix}.
+\]
+
+Das Kreuzprodukt:
+\[
+  \overrightarrow{AB}\times\overrightarrow{AC}
+  \approx (-215{,}052727,\; -372{,}482250,\; 136{,}906818),
+  \qquad
+  \left|\overrightarrow{AB}\times\overrightarrow{AC}\right|
+  \approx 451{,}36922682.
+\]
+
+Die Fläche des Dreiecks:
+\[
+  F
+  = \frac{1}{2}\left|\overrightarrow{AB}\times\overrightarrow{AC}\right|
+  \approx \frac{451{,}369}{2}.
+\]
+
+\begin{satz}[Dreiecksfläche bei $n=19$]
+\begin{equation}
+  \boxed{F_{19} = \frac{1}{2}\left|\overrightarrow{AB}\times\overrightarrow{AC}\right|
+  \approx 225{,}68461341}
+\end{equation}
+\end{satz}
+
+\subsection*{Kontrolle mit der Heronschen Formel}
+
+Mit den Seitenlängen
+$a = |BC| \approx 21{,}77749137$,
+$b = |AC| \approx 23{,}41257946$,
+$c = |AB| \approx 23{,}41257946$ und
+$s = \tfrac{a+b+c}{2} \approx 34{,}30132515$:
+\[
+  F = \sqrt{s(s-a)(s-b)(s-c)}
+  \approx \sqrt{34{,}301\cdot 12{,}524\cdot 10{,}889\cdot 10{,}889}
+  \approx 225{,}68461341 \quad\checkmark
+\]
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Zusammenfassung aller Winkel und Maße}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Geometrische Kenngrößen der Kegelstrahlen.}
+\begin{tabular}{lll}
+\toprule
+Größe & Exakte Form & Numerisch \\
+\midrule
+Kegelsteigung & $dz/dr = \pi/2$ & $1{,}57079633$ \\
+Länge Mantellinie pro $\Delta r=1$ & $\sqrt{1+\pi^2/4}$ & $1{,}86209589$ \\
+Wachstumsrate $dr/dn$ & $2/\pi$ & $0{,}63661977$ \\
+$\Delta r$ Minor-Step & $4/\pi$ & $1{,}27323954$ \\
+$\Delta r$ Major-Step & $8/\pi$ & $2{,}54647909$ \\
+Azimutwinkel Minor & $2\pi/3$ & $120^\circ$ \\
+Azimutwinkel Major & $4\pi/3$ & $240^\circ$ \\
+Winkel zwischen Strahlen (beide) &
+  $\arccos\!\bigl(\tfrac{\pi^2-2}{\pi^2+4}\bigr)$ & $55{,}43092771^\circ$ \\
+Kippwinkel Dreiecksfläche &
+  $\arccos\!\bigl(\tfrac{|n_z|}{|\vec{n}|}\bigr)$ & $72{,}34321285^\circ$ \\
+\midrule
+Radius bei $n=19$ & $79/(2\pi)$ & $12{,}57324050$ \\
+Mantellinienlänge bei $n=19$ & $\tfrac{79}{2\pi}\sqrt{1+\pi^2/4}$ & $23{,}41257946$ \\
+Basisseite $|BC|$ bei $n=19$ & $\tfrac{79\sqrt{3}}{2\pi}$ & $21{,}77749137$ \\
+Dreiecksfläche bei $n=19$ & $\tfrac{1}{2}|\vec{AB}\times\vec{AC}|$ & $225{,}68461341$ \\
+\bottomrule
+\end{tabular}
+\end{table}

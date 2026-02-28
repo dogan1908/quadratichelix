@@ -1,0 +1,238 @@
+\chapter{Euklidische Distanzen zwischen Funktionswerten}
+
+Dieses Kapitel untersucht die geometrischen Abstände zwischen aufeinanderfolgenden
+ganzzahligen Punkten auf der Kurve $k(n) = \frac{1}{6}(2n^2 + 3n + 1)$.
+
+\section{Motivation}
+
+Die Funktion nimmt für alle $n \equiv 1, 5 \pmod{6}$ ganzzahlige Werte an. Diese
+Eigenschaft ermöglicht es, diskrete Punkte $(n, k(n))$ auf der Kurve zu betrachten.
+Eine natürliche Frage ist: \textbf{Wie groß sind die euklidischen Abstände zwischen
+aufeinanderfolgenden ganzzahligen Punkten?}
+
+\section{Punktabstände in der Ebene}
+
+\subsection{Definition}
+
+Für zwei ganzzahlige Argumente $n_1, n_2$ mit $n_1, n_2 \equiv 1, 5 \pmod{6}$
+liegen die Punkte $(n_1, k(n_1))$ und $(n_2, k(n_2))$ auf der Kurve.
+
+\begin{definition}[Euklidische Distanz zwischen Kurvenpunkten]
+Die euklidische Distanz zwischen zwei Punkten auf der Kurve ist:
+\begin{equation}
+d(n_1, n_2) = \sqrt{(n_2 - n_1)^2 + (k(n_2) - k(n_1))^2}
+\end{equation}
+\end{definition}
+
+\subsection{Numerische Beispiele}
+
+\begin{beispiel}[Distanzen zwischen ganzzahligen Punkten]
+Die folgende Tabelle zeigt die euklidischen Distanzen für die ersten
+ganzzahligen Wertepaare:
+
+\begin{table}[H]
+	\centering
+	\caption{Euklidische Distanzen zwischen aufeinanderfolgenden Punkten
+		der Folge $n \equiv 1,5 \pmod{6}$ (P\,=\,Primzahl, K\,=\,zusammengesetzt)}
+	\begin{tabular}{ccccccc}
+		\toprule
+		$(n_1, n_2)$ & $\Delta n$ & $k(n_1)$ & $k(n_2)$ & Distanz $d$ & Exakter Wert \\
+		\midrule
+		$( 1,  5)$ & 4 &   1 &  11 &  10.770 & $\sqrt{116}$  \\
+		$( 5,  7)$ & 2 &  11 &  20 &   9.220 & $\sqrt{85}$   \\
+		$( 7, 11)$ & 4 &  20 &  46 &  26.306 & $\sqrt{692}$  \\
+		$(11, 13)$ & 2 &  46 &  63 &  17.117 & $\sqrt{293}$  \\
+		$(13, 17)$ & 4 &  63 & 105 &  42.190 & $\sqrt{1780}$ \\
+		$(17, 19)$ & 2 & 105 & 130 &  25.080 & $\sqrt{629}$  \\
+		$(19, 23)$ & 4 & 130 & 188 &  58.138 & $\sqrt{3380}$ \\
+		$(23, 25)$ & 2 & 188 & 221 &  33.061 & $\sqrt{1093}$ \\  % 25 = 5² zusammengesetzt
+		$(25, 29)$ & 4 & 221 & 295 &  74.108 & $\sqrt{5492}$ \\
+		$(29, 31)$ & 2 & 295 & 336 &  41.049 & $\sqrt{1685}$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\end{beispiel}
+
+\section{Geschlossene Formeln}
+
+\subsection{Exakte Distanzformel}
+
+\begin{proposition}[Geschlossene Formel für die Distanz]
+Mit $k(n) = \frac{1}{6}(2n^2 + 3n + 1)$ und $\Delta n = n_2 - n_1$ gilt:
+\begin{align}
+k(n_2) - k(n_1) &= \frac{\Delta n}{6}(4n_1 + 2\Delta n + 3)
+\end{align}
+
+Somit:
+\begin{equation}
+d(n_1, n_1 + \Delta n) = \Delta n \cdot \sqrt{1 + \frac{1}{36}(4n_1 + 2\Delta n + 3)^2}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Direkte Berechnung:
+\begin{align}
+k(n_2) - k(n_1) &= \frac{1}{6}[2(n_2^2 - n_1^2) + 3(n_2 - n_1)]\\
+&= \frac{1}{6}[2(n_2 - n_1)(n_2 + n_1) + 3(n_2 - n_1)]\\
+&= \frac{\Delta n}{6}[2(2n_1 + \Delta n) + 3]\\
+&= \frac{\Delta n}{6}(4n_1 + 2\Delta n + 3)
+\end{align}
+
+Einsetzen in die Distanzformel ergibt die Behauptung.
+\end{proof}
+
+
+\subsection{Spezialfälle}
+
+% ── Δn = 2 und Δn = 4 nebeneinander ─────────────────────────
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+
+\subsubsection{Fall $\Delta n = 2$}
+
+\begin{equation}
+d(n, n+2) = 2\sqrt{1 + \frac{1}{36}(4n + 7)^2}
+\end{equation}
+
+\begin{beispiel}[Numerische Werte für $\Delta n = 2$]
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\toprule
+$n_1$ & Distanz $d$ \\
+\midrule
+5  & 9{,}2210  \\
+11 & 17{,}1175 \\
+17 & 25{,}0799 \\
+23 & 33{,}0606 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{beispiel}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+
+\subsubsection{Fall $\Delta n = 4$}
+
+\begin{equation}
+d(n, n+4) = 4\sqrt{1 + \frac{1}{36}(4n + 11)^2}
+\end{equation}
+
+\begin{beispiel}[Numerische Werte für $\Delta n = 4$]
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\toprule
+$n_1$ & Distanz $d$ \\
+\midrule
+1  & 10{,}770 \\
+7  & 26{,}306 \\
+13 & 42{,}190 \\
+19 & 58{,}138 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{beispiel}
+
+\end{minipage}
+% ─────────────────────────────────────────────────────────────
+
+\subsubsection{Fall $\Delta n = 6$}
+
+\begin{equation}
+d(n, n+6) = 6\sqrt{1 + \frac{1}{36}(4n + 15)^2}
+\end{equation}
+
+\begin{bemerkung}
+Der Fall $\Delta n = 6$ entspricht einer vollen Periode in der Kongruenzstruktur
+modulo $6$. Geometrisch bedeutet dies einen Sprung über beide Kongruenzklassen hinweg.
+\end{bemerkung}
+
+\section{Vergleich: Distanz vs.\ Bogenlänge}
+
+Die euklidische Distanz $d$ zwischen zwei Punkten ist stets kleiner oder gleich der
+Bogenlänge $L$ entlang der Kurve, da die Verbindungsgerade den kürzestmöglichen Weg
+darstellt. Dies ist eine fundamentale metrische Eigenschaft.
+
+\begin{proposition}[Distanz als untere Schranke]
+Für $n_1 < n_2$ gilt stets:
+\begin{equation}
+d(n_1, n_2) \leq L[n_1, n_2]
+\end{equation}
+wobei $L[n_1, n_2] = \int_{n_1}^{n_2} \sqrt{1 + [k'(x)]^2}\, dx$ die Bogenlänge ist.
+\end{proposition}
+
+\begin{beispiel}[Vergleich: Distanz vs.\ Bogenlänge]
+\begin{table}[H]
+\centering
+\caption{Euklidische Distanz verglichen mit Bogenlänge}
+\begin{tabular}{cccc}
+\toprule
+Intervall & Distanz $d$ & Bogenlänge $L$ & Verhältnis $d/L$ \\
+\midrule
+$[1, 5]$   & 10.770 & 10.839 & 0.9936 \\
+$[5, 7]$   & 9.220  & 9.221  & 0.9999 \\
+$[7, 11]$  & 26.306 & 26.310 & 0.9998 \\
+$[11, 13]$ & 17.117 & 17.117 & 1.0000 \\
+$[13, 17]$ & 42.190 & 42.191 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Beobachtung:} Das Verhältnis $d/L$ ist in allen Fällen $\leq 1$, wie
+es die Proposition garantiert. Für kleine Intervalle ($\Delta n = 2$) sind Distanz
+und Bogenlänge nahezu identisch, da die Kurve lokal fast geradlinig ist.
+Die Abweichung ist für kleine $n$ (stärker gekrümmter Bereich) etwas größer
+und nähert sich für große $n$ dem Wert~$1$.
+\end{beispiel}
+
+\section{Distanz-Sequenz}
+
+Betrachten wir die Sequenz aller aufeinanderfolgenden Abstände:
+
+\begin{definition}[Distanz-Sequenz]
+Sei $\{n_k\}$ die aufsteigende Folge aller ganzzahligen Argumente von $k(n)$
+(d.\,h.\ $n_k \equiv 1, 5 \pmod{6}$, vgl.\ Kapitel~\ref{sec:arithmetik}).
+Dann definieren wir:
+\begin{equation}
+\{d_k\} = \{d(n_k, n_{k+1})\}_{k=1}^{\infty}
+\end{equation}
+\end{definition}
+
+\begin{beispiel}[Die ersten Glieder]
+Mit $n_1 = 1, n_2 = 5, n_3 = 7, n_4 = 11, \ldots$ ergibt sich:
+\[
+\{d_k\} = \{10.770,\ 9.220,\ 26.306,\ 17.117,\ 42.190,\ 25.080,\ \ldots\}
+\]
+\end{beispiel}
+
+\begin{bemerkung}[Irregularität]
+Die Sequenz $\{d_k\}$ ist nicht monoton, da die Abstände $\Delta n_k = n_{k+1} - n_k$
+zwischen $2$ und $4$ alternieren. Die Sequenz zeigt jedoch ein klares Wachstumsmuster:
+Sowohl die lokalen Maxima als auch die lokalen Minima wachsen monoton mit $k$.
+\end{bemerkung}
+
+\section{Zusammenfassung}
+
+\begin{table}[H]
+\centering
+\caption{Distanz-Eigenschaften nach $\Delta n$}
+\begin{tabular}{ccc}
+\toprule
+$\Delta n$ & Typ & Distanz-Formel \\
+\midrule
+2 & Benachbarte Werte (Minor) & $2\sqrt{1 + \frac{(4n+7)^2}{36}}$ \\
+4 & Kongruenzklassen-Wechsel (Major) & $4\sqrt{1 + \frac{(4n+11)^2}{36}}$ \\
+6 & Volle Periode & $6\sqrt{1 + \frac{(4n+15)^2}{36}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{bemerkung}[Bedeutung]
+Die Distanzanalyse zeigt, dass die geometrischen Abstände zwischen ganzzahligen
+Funktionswerten ein klares Muster aufweisen, das direkt mit der Kongruenzstruktur
+modulo $6$ zusammenhängt. Für große $n$ wachsen alle Distanzen proportional zu $n$,
+wobei der Proportionalitätsfaktor von $\Delta n$ abhängt.
+\end{bemerkung}

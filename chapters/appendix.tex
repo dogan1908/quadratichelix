@@ -1,0 +1,146 @@
+\appendix
+\chapter{Anhang}
+
+\section{Numerische Berechnungen: Python-Code}
+
+Der folgende Python-Code reproduziert die numerischen Werte dieser Arbeit
+(Bogenlängen, Torsion, Krümmung). Er kann direkt ausgeführt werden und
+erfordert nur die Standardbibliotheken \texttt{numpy} und \texttt{scipy}.
+
+\begin{verbatim}
+import numpy as np
+from scipy import integrate
+
+# -------------------------------------------------
+# Grundfunktionen
+# -------------------------------------------------
+def k(n):
+    """Quadratische Mittelwertfolge."""
+    return (2*n**2 + 3*n + 1) / 6
+
+def theta_n(n):
+    """Winkelparameter fuer ganzzahlige Punkte auf der Helix."""
+    return (np.pi / 3) * n + (np.pi / 4)
+
+# Helixparameter
+a = 6 / np.pi**2   # Spiralsteigung
+b = 3 / np.pi      # Hoehensteigung
+
+# -------------------------------------------------
+# Bogenlaenge der Spirale (p-Parametrisierung)
+# -------------------------------------------------
+def bogenlaenge_spirale(p1, p2):
+    """Exaktes Bogenlängenintegral der Spirale."""
+    integrand = lambda p: (1/np.pi) * np.sqrt(3/p + np.pi**2)
+    L, _ = integrate.quad(integrand, p1, p2)
+    return L
+
+def bogenlaenge_spirale_taylor(p1, p2):
+    """Taylor-Approximation der Bogenlänge."""
+    return ((p2 - p1)
+            + (3 / (2*np.pi**2)) * np.log(p2/p1)
+            + (9 / (8*np.pi**4)) * (1/p1 - 1/p2))
+
+# -------------------------------------------------
+# Bogenlaenge der Helix (theta-Parametrisierung)
+# -------------------------------------------------
+def bogenlaenge_helix(t1, t2):
+    """Bogenlängenintegral der Kegelhelix."""
+    integrand = lambda t: (3/np.pi**2) * np.sqrt(4*(1+t**2) + np.pi**2)
+    L, _ = integrate.quad(integrand, t1, t2)
+    return L
+
+def bogenlaenge_parabel(n1, n2):
+    """Bogenlänge der quadratischen Parabel k(n)."""
+    integrand = lambda n: (1/6) * np.sqrt(36 + (4*n+3)**2)
+    L, _ = integrate.quad(integrand, n1, n2)
+    return L
+
+# -------------------------------------------------
+# Kruemmung und Torsion
+# -------------------------------------------------
+def kruemmung(t):
+    """Ebene Spiralkrümmung (2D-Näherung, vgl. Bemerkung in Kap. 13)."""
+    return (np.pi**2 * (t**2 + 2)) / (6 * (t**2 + 1)**1.5)
+
+def kruemmung_3d(t):
+    """Exakte 3D-Krümmung der Kegelhelix (Satz 13.9)."""
+    c1 = 3 / np.pi
+    num = a * np.sqrt(c1**2 * (t**2 + 4) + a**2 * (t**2 + 2)**2)
+    den = (a**2 * (1 + t**2) + c1**2)**1.5
+    return num / den
+
+def torsion(t):
+    """Torsion der Kegelhelix."""
+    num = np.pi**3 * (6 + t**2)
+    den = 3 * (np.pi**2 * (4 + t**2) + 4*(2 + t**2)**2)
+    return num / den
+
+# -------------------------------------------------
+# Beispielausgaben
+# -------------------------------------------------
+if __name__ == "__main__":
+    print("=== Differenzenfolge (Major/Minor Steps) ===")
+    for m in range(1, 6):
+        maj = 16*m - 6
+        mi  = 8*m + 1
+        Um  = maj + mi
+        print(f"m={m}: Major={maj}, Minor={mi}, U_m={Um}")
+
+    print("\n=== Bogenlängenvergleich Parabel vs Helix ===")
+    pairs = [(1,5),(5,7),(11,13),(17,19),(23,25),(35,37)]
+    for n1, n2 in pairs:
+        t1 = theta_n(n1)
+        t2 = theta_n(n2)
+        Lp = bogenlaenge_parabel(n1, n2)
+        Lh = bogenlaenge_helix(t1, t2)
+        abw = (Lh - Lp) / Lp * 100
+        print(f"n={n1}->{n2}: L_Parabel={Lp:.6f}, L_Helix={Lh:.6f}, "
+              f"Abw={abw:+.2f}%")
+
+    print("\n=== Krümmung und Torsion an Primzahlwinkeln ===")
+    primes = [5, 7, 11, 13, 17, 19, 23]
+    for p in primes:
+        t = theta_n(p)
+        print(f"p={p:3d}: theta={t:.4f}, "
+              f"kappa_2D={kruemmung(t):.6f}, "
+              f"kappa_3D={kruemmung_3d(t):.6f}, "
+              f"tau={torsion(t):.6f}")
+\end{verbatim}
+
+\section{Numerische Verifikationen}
+
+Die folgenden Tabellen ergänzen den obigen Python-Code durch unabhängige
+Vergleiche, die die analytischen Formeln aus den jeweiligen Hauptkapiteln
+bestätigen.
+
+\subsection{Torsionsformel (Satz~\ref{satz:3d-kruemmung})}
+
+Die Torsionsformel
+\[
+\tau(t) = \frac{\pi^3(6+t^2)}{3[\pi^2(4+t^2)+4(2+t^2)^2]}
+\]
+wurde durch direkten Vergleich mit der numerischen Berechnung über das
+Kreuzprodukt $(\gamma' \times \gamma'') \cdot \gamma''' / |\gamma' \times \gamma''|^2$
+verifiziert. Die folgenden Werte stimmen auf mindestens $10$ Dezimalstellen überein:
+
+\begin{table}[h]
+\centering
+\caption{Verifikation der Torsion an ausgewählten Punkten}
+\begin{tabular}{ccc}
+\toprule
+$t$ & $\tau_{\text{Formel}}$ & $\tau_{\text{numerisch}}$ \\
+\midrule
+$5$  & $0.100055070\ldots$ & $0.100055070\ldots$ \\
+$10$ & $0.025691658\ldots$ & $0.025691658\ldots$ \\
+$20$ & $0.006451662\ldots$ & $0.006451662\ldots$ \\
+$47$ & $0.001169444\ldots$ & $0.001169444\ldots$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Differenzformeln (Satz~\ref{satz:minor_major_formeln})}
+
+Die Formeln $\Delta_{\mathrm{major},m} = 16m-6$ und $\Delta_{\mathrm{minor},m} = 8m+1$
+wurden durch direkte Berechnung aus $k(6m-1)-k(6m-5)$ und $k(6m+1)-k(6m-1)$
+verifiziert für $m = 1, \ldots, 20$ (vollständige Übereinstimmung).
